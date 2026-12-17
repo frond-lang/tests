@@ -1,0 +1,28 @@
+// EXPECT-EXIT 0
+// A distinct expression for each overwrite catches stale SSA roots that
+// would be hidden if the exact same instruction ran on every iteration.
+fun chunk(n: u8): u8[] {
+    [n, ..4194304]
+}
+
+fun verify(a: u8[], b: u8[]): bool {
+    a[0] == 1u8 && a[4194303] == 1u8 && b[0] == 12u8 && b[4194303] == 12u8
+}
+
+fun main(): i32 {
+    var data = chunk(1u8)
+    val keep = data
+    data = chunk(2u8)
+    data = chunk(3u8)
+    data = chunk(4u8)
+    data = chunk(5u8)
+    data = chunk(6u8)
+    data = chunk(7u8)
+    data = chunk(8u8)
+    data = chunk(9u8)
+    data = chunk(10u8)
+    data = chunk(11u8)
+    data = chunk(12u8)
+    if !verify(keep, data) { return 1 }
+    0
+}

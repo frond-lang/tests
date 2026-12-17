@@ -6,6 +6,7 @@
 // (递归帧值表重叠)修复的回归锚,见 BUG_REPORT。
 import std.json
 import std.core.types
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

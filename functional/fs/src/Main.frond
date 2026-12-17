@@ -5,6 +5,7 @@ import std.io.Fs
 import std.io.File
 import std.io.Dir
 import std.io.File.{remove as delete_file}
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

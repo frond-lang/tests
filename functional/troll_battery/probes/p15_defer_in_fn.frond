@@ -1,4 +1,5 @@
 // defer 在普通函数里执行,main 调用
+import std.io.Console.{println}
 var log: str = ""
 
 fun withDefer(): void {

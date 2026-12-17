@@ -1,4 +1,5 @@
 // EXPECT: function 'fnv1a' exists in module(s) [std.core.hash.Hash] — import it explicitly
+import std.io.Console.{println}
 fun main(): void {
     val h = fnv1a(42)
     println("{h}")

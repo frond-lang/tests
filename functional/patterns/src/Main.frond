@@ -1,4 +1,5 @@
 // 功能验证：模式匹配（嵌套构造器/or-pattern/guard/字面量/解构/通配）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {
@@ -37,6 +38,28 @@ type Shape =
 
 type Pt = Pt(x: i32, y: i32)
 type Seg = Seg(a: Pt, b: Pt)
+
+// 两个变体的首字段有不同的可空性。只有 TreeValue 才能按 Tree 匹配。
+type Payload = | TreeValue(Tree) | OptionalNumber(i32?)
+fun payloadValue(value: Payload): i32 {
+    match value {
+        TreeValue(Node(n, _, _)) => n
+        TreeValue(Leaf) => -1
+        OptionalNumber(_) => -2
+    }
+}
+
+// known 在循环内不变，但只有进入非空分支才允许执行断言。
+fun findKnown(known: str?, values: str[]): i32 {
+    var i: usize = 0
+    while i < values.len() {
+        if known != null {
+            if values[i] == known! { return i as i32 }
+        }
+        i = i + 1
+    }
+    -1
+}
 
 // 嵌套构造器解构
 fun deepNest(t: Tree): i32 {
@@ -91,6 +114,11 @@ fun main(): void {
     check(deepNest(Node(7, Leaf, Leaf)) == 7, "Node Leaf Leaf")
     check(deepNest(Node(7, Leaf, Node(1, Leaf, Leaf))) == 700, "Node _ _")
     check(deepNest(Leaf) == -1, "Leaf")
+    check(payloadValue(OptionalNumber(null)) == -2, "skip nested test for a different variant")
+    check(payloadValue(TreeValue(Node(7, Leaf, Leaf))) == 7, "matched variant supplies the payload")
+    check(payloadValue(TreeValue(Leaf)) == -1, "nullary constructor in the matched variant")
+    check(findKnown(null, ["a", "b"]) == -1, "keep assertion inside the guarded loop branch")
+    check(findKnown("b", ["a", "b"]) == 1, "guarded assertion returns its value")
 
     // or-pattern + guard
     check(classify(0) == "small", "or-pattern 0")

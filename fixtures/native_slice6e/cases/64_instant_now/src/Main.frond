@@ -1,0 +1,27 @@
+// EXPECT-EXIT 0
+import std.time.Instant
+import std.time.Duration
+
+fun main(): i32 {
+    val start = Instant.now()
+    var previous = start.ns()
+    var i = 0
+    // Two consecutive readings may be equal at the platform's clock resolution.
+    while i < 4096 {
+        val current = Instant.now().ns()
+        if current < previous { return 1 }
+        previous = current
+        i = i + 1
+    }
+    val finish = Instant.now()
+    if finish.ns() < previous || finish.ns() <= start.ns() { return 2 }
+    val delta = finish.ns() - start.ns()
+    if finish.duration_since(start).as_nanos() != delta { return 3 }
+    if start.duration_since(finish).as_nanos() != -delta { return 4 }
+    if start.elapsed().as_nanos() < delta { return 5 }
+    val shift = Duration.from_nanos(1000000001)
+    val later = start.add_duration(shift)
+    if later.ns() - start.ns() != 1000000001i128 { return 6 }
+    if later.sub_duration(shift).ns() != start.ns() { return 7 }
+    0
+}

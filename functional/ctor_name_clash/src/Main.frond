@@ -4,6 +4,7 @@
 // 字符串表拿错条目静默产 void(0 号案:frondc loadmany/check 崩溃)。
 import A
 import B
+import std.io.Console.{println}
 
 type TDef = TDef(pub name: str, pub kind: A.TDK, pub tp: str[],
     pub t1: str?, pub t2: i64?, pub m: str[], pub bases: str[])

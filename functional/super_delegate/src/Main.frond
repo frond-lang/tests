@@ -3,6 +3,7 @@
 // this = 从派发顶端动态找（类型自身 → trait 默认）
 // super = 静态指向本类型上该方法绑定的 trait 默认层
 // 多 trait 同名冲突在声明点用 `= Trait.m` 绑定解决
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

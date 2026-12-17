@@ -1,5 +1,6 @@
 // EXPECT: constructor 'Instant.Instant' has private fields
 import std.time.Instant
+import std.io.Console.{println}
 
 fun main(): void {
     // Bare (unqualified) constructor call: the ctor gate must also catch this

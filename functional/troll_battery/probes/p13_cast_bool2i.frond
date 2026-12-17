@@ -1,4 +1,5 @@
 // bool -> i32 转换
+import std.io.Console.{println}
 fun main(): void {
     val b: bool = true
     val i: i32 = b as i32

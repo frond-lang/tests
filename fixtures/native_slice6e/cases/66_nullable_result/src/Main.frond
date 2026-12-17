@@ -1,0 +1,48 @@
+// EXPECT-EXIT 0
+import std.collections.Map
+
+var fallbacks: i32 = 0
+var calls: i32 = 0
+
+fun fallback(): i64 {
+    fallbacks = fallbacks + 1
+    1337i64
+}
+
+type Probe = Probe(pub value: i64) {
+    pub fun lookup(hit: bool): i64? {
+        calls = calls + 1
+        if !hit { return null }
+        value
+    }
+
+    pub fun flag(): bool? { false }
+
+    pub fun forward(v: i64?): i64? { v }
+}
+
+fun escaped(p: Probe): i64? { p.lookup(true) }
+
+fun main(): i32 {
+    val a = Probe(0)
+    val b = Probe(19)
+    if (a.lookup(true) ?? fallback()) != 0 || fallbacks != 0 { return 1 }
+    if (b.lookup(false) ?? fallback()) != 1337 || fallbacks != 1 { return 2 }
+    if (a.lookup(false) ?? (b.lookup(true) ?? fallback())) != 19 { return 3 }
+    if calls != 4 || fallbacks != 1 { return 4 }
+    if a.flag() ?? true { return 5 }
+    val saved = escaped(b)
+    if (a.forward(saved) ?? fallback()) != 19 { return 6 }
+    val m = Map.empty<str, i64>()
+    m.set("x", 7)
+    val old = m.get("x")
+    var i: i64 = 0
+    while i < 2048 {
+        m.set("x", i)
+        if (m.get("x") ?? fallback()) != i { return 7 }
+        i = i + 1
+    }
+    if (old ?? fallback()) != 7 || (saved ?? fallback()) != 19 { return 8 }
+    if (m.get("missing") ?? fallback()) != 1337 || fallbacks != 2 { return 9 }
+    0
+}

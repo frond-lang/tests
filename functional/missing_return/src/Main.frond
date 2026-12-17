@@ -3,6 +3,7 @@
 // 运行时返回垃圾（i32 → 2.71875f16、str → Ok(void)）。修复后这类声明报编译错误
 // （负向用例见 tests/negative/cases/missing_return_*.frond）；本文件覆盖所有
 // 必须继续编译通过的合法形态。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

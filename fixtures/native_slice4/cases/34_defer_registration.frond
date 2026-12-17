@@ -1,0 +1,40 @@
+// EXPECT-EXIT 0
+// An exit before a loop's defer site can still see earlier iterations.
+var log: str = ""
+
+fun read(n: i32): Throw<i32, str> {
+    if n == 3 { throw "error {n}" }
+    Ok(n)
+}
+
+fun run(enabled: bool): void {
+    defer { log = log + "a" }
+    if enabled { defer { log = log + "b" } }
+    read(3)?
+    log = log + "bad"
+}
+
+fun repeat(): Throw<i32, str> {
+    defer { log = log + "c" }
+    var i: i32 = 1
+    while i <= 3 {
+        val n = read(i)?
+        defer {
+            log = log + "{n}"
+            read(3)?
+            log = log + "bad"
+        }
+        i = i + 1
+    }
+    Ok(0)
+}
+
+fun main(): i32 {
+    run(false)
+    if log != "a" { return 1 }
+    run(true)
+    if log != "aba" { return 2 }
+    val err = match repeat() { Ok(_) => "bad", Err(e) => e }
+    if err != "error 3" || log != "aba21c" { return 3 }
+    0
+}

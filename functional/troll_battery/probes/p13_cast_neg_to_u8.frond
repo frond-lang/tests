@@ -1,4 +1,5 @@
 // 负数转 u8
+import std.io.Console.{println}
 fun main(): void {
     val neg: i32 = -1i32
     val u: u8 = neg as u8

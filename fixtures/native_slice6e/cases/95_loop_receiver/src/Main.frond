@@ -1,0 +1,25 @@
+// EXPECT-EXIT 0
+// Condition and body share a mutable receiver across frame resets. The
+// direct cast in each store matters. A temporary can change the execution path.
+import std.io.Console.{println}
+type Counter = Counter(limit: usize, value: i32)
+
+fun main(): i32 {
+    var arr: u8[] = [9, ..5]
+    var i: usize = 0
+    while i < arr.len() {
+        arr[i] = i as u8
+        i = i + 1
+    }
+    var counter = Counter(5, -1)
+    var j: usize = 0
+    while j < counter.limit {
+        counter.value = j as i32
+        j = j + 1
+    }
+    println("{arr[0]} {arr[1]} {arr[2]} {arr[3]} {arr[4]} {counter.value}")
+    if i != 5 || j != 5 { return 1 }
+    if arr[0] != 0 || arr[1] != 1 || arr[2] != 2 || arr[3] != 3 || arr[4] != 4 { return 2 }
+    if counter.value != 4 { return 3 }
+    0
+}

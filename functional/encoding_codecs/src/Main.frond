@@ -1,6 +1,7 @@
 // 功能验证:std.encoding —— Hex/Base64 字节-文本编解码
 // RFC 4648 测试向量 + 往返恒等 + 负向(畸形输入返 null)。
 import std.encoding
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

@@ -1,4 +1,5 @@
 // 下划线分隔字面量
+import std.io.Console.{println}
 fun main(): void {
     val big: i32 = 1_000_000i32
     println("big={big}")

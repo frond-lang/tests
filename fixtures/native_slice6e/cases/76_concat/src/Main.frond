@@ -1,0 +1,59 @@
+// EXPECT-EXIT 0
+var pieces: i32 = 0
+
+fun part(): str {
+    pieces = pieces + 1
+    "é"
+}
+
+fun repeat_piece(prefix: str, n: i32): str {
+    var s = prefix
+    var i = 0
+    while i < n {
+        s = s + part()
+        i = i + 1
+    }
+    s
+}
+
+fun main(): i32 {
+    val seed = "seed".bytes() as str
+    if repeat_piece(seed, 0) !== seed || pieces != 0 { return 1 }
+    val result = repeat_piece(seed, 4096)
+    if result.bytes().len() != 8196 || result.len() != 4100 || pieces != 4096 { return 2 }
+    if result === seed || seed != "seed" { return 3 }
+    var s = seed
+    val keep = ["", ..10]
+    var i: usize = 0
+    while i < keep.len() {
+        keep[i] = s
+        s = s + "a"
+        i = i + 1
+    }
+    if keep[1] != "seeda" || keep[9] != "seedaaaaaaaaa" || keep[8] === keep[9] { return 4 }
+    while s.bytes().len() < 112 {
+        s = s + s
+    }
+    if s.bytes().len() != 112 { return 5 }
+    var a = seed
+    var j = 0
+    while j < 2 {
+        var k = 0
+        while k < 4 {
+            a = a + "."
+            k = k + 1
+        }
+        keep[j] = a
+        j = j + 1
+    }
+    if keep[0] != "seed...." || keep[1] != "seed........" || seed != "seed" { return 6 }
+    var empty = ""
+    var x = 0
+    while x < 10 {
+        empty = empty + ""
+        x = x + 1
+        break
+    }
+    if empty != "" || x != 1 { return 7 }
+    0
+}

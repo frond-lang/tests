@@ -4,6 +4,7 @@
 // #100 残留修复：同名变量二次声明重置 home（declare_var）；循环后语句经规范槽读值
 //（负指数残留——后经查实为测试自身算式错误，但引擎链修复保留）；带转义字符串的
 // UTF-8 慢路径双重编码（Bug #101，见 dogfood_json 套件）。
+import std.io.Console.{println}
 var failures: i32 = 0
 fun check(cond: bool, name: str): void {
     if cond { println("  PASS: {name}") }
@@ -67,12 +68,12 @@ fun scanAfterLoop(s: str): i32 {
 
 // ── #100：跨方法调用链中的同形状 ──
 type Q = Q(data: u8[], pos: usize) {
-    pub fun a(): str {
+    pub fun a(): Throw<str, str> {
         while pos < data.len() && data[pos] >= 48u8 && data[pos] <= 57u8 {
             pos = pos + 1
         }
         b()?
-        "ok"
+        Ok("ok")
     }
     fun b(): Throw<i32, str> {
         val s = "2.5"
@@ -169,7 +170,10 @@ fun main(): void {
     check(P(0).branchy() == 31, "#99 branchy field loop = 31")
     check(scanAfterLoop("2.5") == 3, "#100 loop+if+same-var loop = 3")
     check(scanAfterLoop("25") == 2, "#100 loop+if no inner iters = 2")
-    check(Q("25".bytes(), 0).a() == "ok", "#100 cross-method chain")
+    match Q("25".bytes(), 0).a() {
+        Ok(s) => check(s == "ok", "#100 cross-method chain")
+        Err(e) => check(false, "#100 cross-method chain ({e})")
+    }
     check(sameNameRedecl() == 60 + 105, "same-name redecl two loops (sum 60 + sorted 1..5)")
     check(postLoopRead("25e-2") == 0.25, "post-loop read neg exponent = 0.25")
     check(postLoopRead("1e3") == 1000.0, "post-loop read pos exponent = 1000")

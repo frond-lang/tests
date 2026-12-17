@@ -1,0 +1,120 @@
+import std.collections.Map
+import std.time.Instant
+import std.os.Proc
+import std.io.Console.{println}
+
+fun next(x: u64): u64 {
+    val y = x ^ (x << 13)
+    val z = y ^ (y >> 7)
+    z ^ (z << 17)
+}
+
+fun measure_int(keys: i64[], stride: i64): bool {
+    val table = Map.empty<i64, i64>()
+    var i: usize = 0
+    val start = Instant.now()
+    while i < keys.len() {
+        table.set(keys[i], i as i64)
+        i = i + 1
+    }
+    val built = Instant.now()
+    i = 0
+    while i < keys.len() * 8 {
+        val at = (i * 4099) & (keys.len() - 1)
+        if (table.get(keys[at]) ?? -1i64) != at as i64 { return false }
+        i = i + 1
+    }
+    val end = Instant.now()
+    println("int {stride} {built.ns() - start.ns()} {end.ns() - built.ns()}")
+    table.len() == keys.len()
+}
+
+fun measure_str(keys: str[], kind: i32): bool {
+    val table = Map.empty<str, i64>()
+    val copies = ["", ..keys.len()]
+    var i: usize = 0
+    while i < keys.len() {
+        copies[i] = keys[i].bytes() as str
+        i = i + 1
+    }
+    val start = Instant.now()
+    i = 0
+    while i < keys.len() {
+        table.set(keys[i], i as i64)
+        i = i + 1
+    }
+    val built = Instant.now()
+    i = 0
+    while i < keys.len() * 8 {
+        val at = (i * 4099) & (keys.len() - 1)
+        if (table.get(copies[at]) ?? -1i64) != at as i64 { return false }
+        i = i + 1
+    }
+    val end = Instant.now()
+    println("str {kind} {built.ns() - start.ns()} {end.ns() - built.ns()}")
+    table.len() == keys.len()
+}
+
+// Check every operation against the expected value in a direct-index array.
+fun churn(seed: u64): bool {
+    val m = Map.empty<i64, i64>()
+    val model = [-1i64, ..4096]
+    var live: usize = 0
+    var state = seed
+    var i: i64 = 0
+    while i < 150000 {
+        state = next(state)
+        val index = (state & 4095u64) as usize
+        val key = ((index as i64) - 2048i64) * 4294967296i64
+        val exists = model[index] != -1i64
+        if m.has(key) != exists || (m.get(key) ?? -1i64) != model[index] { return false }
+        if (state & 4096u64) != 0u64 {
+            if m.remove(key) != exists { return false }
+            if exists { live = live - 1 }
+            model[index] = -1i64
+        } else {
+            m.set(key, i)
+            if !exists { live = live + 1 }
+            model[index] = i
+        }
+        if m.len() != live { return false }
+        i = i + 1
+    }
+    true
+}
+
+fun main(): i32 {
+    val seed = (Proc.args()[0].len() as u64) + 1u64
+    val strides = [1i64, 2i64, 16i64, 31i64, 37i64, 257i64, 4096i64, 65536i64, 4294967296i64, 281474976710656i64, 0i64]
+    val keys = [0i64, ..32768]
+    var i: usize = 0
+    var state = seed
+    while i < strides.len() {
+        var j: usize = 0
+        while j < keys.len() {
+            state = next(state)
+            keys[j] = if strides[i] == 0 { state as i64 } else { ((j as i64) - 16384i64) * strides[i] + (seed as i64) }
+            j = j + 1
+        }
+        if !measure_int(keys, strides[i]) { return 1 }
+        i = i + 1
+    }
+    val strings = ["", ..keys.len()]
+    var kind = 0
+    while kind < 4 {
+        var j: usize = 0
+        while j < strings.len() {
+            val x = keys[j]
+            strings[j] = if kind == 0 { "k{j}" }
+                else if kind == 1 { "prefix_{j}" }
+                else if kind == 2 { "{j}_suffix" }
+                else { "common_prefix_{x}_tail" }
+            j = j + 1
+        }
+        if !measure_str(strings, kind) { return 2 }
+        kind = kind + 1
+    }
+    if !churn(seed) { return 3 }
+    println("ok")
+    0
+}

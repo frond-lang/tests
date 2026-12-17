@@ -1,0 +1,50 @@
+// EXPECT-EXIT 0
+import std.core.reflect.Reflect
+type Color = | Red | Green | Blue | Tint(i32)
+
+var calls: i32 = 0
+
+fun visit(): bool {
+    calls = calls + 1
+    false
+}
+
+fun next_value(): i64 {
+    calls = calls + 1
+    4i64
+}
+
+fun guarded<T>(x: T): i32 {
+    match x.type_name() {
+        "i64" if visit() => 1,
+        "i64" => 2,
+        _ => 3
+    }
+}
+
+fun classify<T>(x: T): i32 {
+    match x.type_name() {
+        "f32" => 1,
+        "f64" => 2,
+        "i64" => 3,
+        _ => 4
+    }
+}
+
+fun shadow(Red: Color, x: Color): bool { Red == x && x == Red }
+
+fun main(): i32 {
+    if classify(1.0f32) != 1 || classify(1.0f64) != 2 { return 1 }
+    if classify(1i64) != 3 || classify("x") != 4 { return 2 }
+    if guarded(1i64) != 2 || calls != 1 { return 3 }
+    val value = match next_value().type_name() {
+        "i64" => 7,
+        _ => 8
+    }
+    if value != 7 || calls != 2 { return 4 }
+    if !shadow(Green, Green) || shadow(Green, Red) { return 5 }
+    if !shadow(Tint(7), Tint(7)) || shadow(Tint(7), Tint(8)) { return 6 }
+    val color = Tint(3)
+    if color == Red || Green == color || !(Blue != color) { return 7 }
+    0
+}

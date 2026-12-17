@@ -3,6 +3,7 @@
 // error (Bug #160).
 // EXPECT: function 'std.core.types.Str.starts_with' expects 2 argument(s) but got 3
 import std.core.types.Str
+import std.io.Console.{println}
 
 fun main(): void {
     println(Str.starts_with("abc", "b", "c"))

@@ -1,5 +1,6 @@
 // 性能测试：match 分派（压测模式匹配/ADT 构造/分派开销）
 import std.time.Instant
+import std.io.Console.{println}
 
 type Op = | Add | Sub | Mul | Div
 

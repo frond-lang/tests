@@ -9,7 +9,7 @@ fun main(): i32 {
     m.set("beta", 5)
     m.set("gamma", 8)
     val a = m.get("beta") ?? 0
-    val b = if m.has("alpha") { 1 } else { 0 }
+    val b = if m.has("alpha") { 1i64 } else { 0i64 }
     m.set("beta", 10)
     val c = m.get("beta") ?? 0
     (a + b + c) as i32

@@ -3,6 +3,7 @@
 // that the by-val (Snapshot) / by-ref (Reference) capture modes are consistent
 // across all three nested-scope kinds.
 
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

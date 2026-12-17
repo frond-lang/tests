@@ -1,0 +1,19 @@
+import builtin.address.Raw.{raw_trap}
+
+fun signal_new(): u64 { 1u64 }
+fun signal_free(handle: u64): void {}
+fun signal_send(handle: u64): void { raw_trap() }
+fun signal_wait(handle: u64): void { raw_trap() }
+fun thread_create(entry: u64): u64 { 0u64 }
+fun thread_join(token: u64): void { raw_trap() }
+fun signal_timeout(handle: u64, ns: u64): void { raw_trap() }
+fun yield_thread(): void {}
+fun pause_thread(): void {}
+fun start_thread(entry: u64, data: u64): u64 { 0u64 }
+fun detach_thread(token: u64): void {}
+fun thread_id(): u64 { 0u64 }
+fun scheduler_context(): u64 { 0u64 }
+fun scheduler_close(context: u64): void {}
+fun fiber_new(entry: u64): u64 { 0u64 }
+fun fiber_switch(from_ctx: u64, to_ctx: u64): void {}
+fun fiber_drop(context: u64): void {}

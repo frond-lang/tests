@@ -4,6 +4,7 @@
 import std.collections.List
 import A
 import B
+import std.io.Console.{println}
 
 type P = A.Point
 

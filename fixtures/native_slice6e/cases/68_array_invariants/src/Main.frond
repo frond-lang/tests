@@ -1,0 +1,40 @@
+// EXPECT-EXIT 0
+import std.collections.List
+
+fun update(x: f32[], y: f32[]): void {
+    var i: usize = 0
+    while i < y.len() {
+        y[i] = y[i] * 0.5f32 + x[i]
+        i = i + 1
+    }
+}
+
+fun main(): i32 {
+    val empty: f32[] = []
+    update(empty, empty)
+    val x = [2.0f32, ..41]
+    val y = [4.0f32, ..37]
+    update(x, y)
+    update(y, y)
+    var i: usize = 0
+    while i < y.len() {
+        if y[i] != 6.0f32 { return 1 }
+        i = i + 1
+    }
+    if x[36] != 2.0f32 || x[40] != 2.0f32 { return 2 }
+    var a = [0i64]
+    val old = a
+    while a.len() < 33 { a = a ++ [a.len() as i64] }
+    if old.len() != 1 || a.len() != 33 || a[32] != 32 { return 3 }
+    val sub = a[5..16]
+    sub[0] = 99
+    if sub.len() != 11 || a[5] != 5 { return 4 }
+    val xs = List.empty<i64>()
+    i = 0
+    while i < 257 {
+        xs.push(i as i64)
+        if xs.len() != i + 1 || (xs.get(i) ?? -1i64) != i as i64 { return 5 }
+        i = i + 1
+    }
+    0
+}

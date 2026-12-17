@@ -1,4 +1,5 @@
 // EXPECT: module 'Fmt' exists — import it explicitly
+import std.io.Console.{println}
 fun main(): void {
     val s = Fmt.dec(42)
     println("{s}")

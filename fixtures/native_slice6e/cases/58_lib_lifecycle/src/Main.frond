@@ -1,0 +1,31 @@
+// EXPECT-EXIT 0
+import std.os.Info
+
+fun main(): i32 {
+    val missing = "frond-missing-库-59028"
+    match Lib.open(missing) {
+        Ok(lib) => { lib.close(); return 1 }
+        Error(e) => {
+            match e.kind {
+                OpenFailed => {}
+                _ => { return 2 }
+            }
+            if e.message.len() == 0 { return 3 }
+        }
+    }
+    val os = Info.os_name()
+    val crt = if os == "windows" { "msvcrt.dll" } else {
+        if os == "macos" { "libSystem.B.dylib" } else { "libc.so.6" }
+    }
+    val lib = Lib.open(crt) ?? { return 4 }
+    val other = Lib.open(crt) ?? { return 5 }
+    val alias = lib
+    if !lib.has_symbol("strlen") || alias.address_of("strlen") == 0u64 { return 6 }
+    if lib.has_symbol(missing) || alias.address_of(missing) != 0u64 { return 7 }
+    alias.close()
+    if lib.has_symbol("strlen") || lib.address_of("strlen") != 0u64 { return 8 }
+    lib.close()
+    if !other.has_symbol("strlen") { return 9 }
+    other.close()
+    0
+}

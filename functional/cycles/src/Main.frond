@@ -1,6 +1,7 @@
 // 功能验证：循环引用不再泄漏（注册表+根集标记清除；Single 模式帧边界压力回收
 // + 全模式 teardown 清扫）。注：Multi 模式 await-循环间歇挂死已于 2026-08-23
 // 完全修复（六根因+静止清扫自愈），循环形态回归锚见 await_loop 套件。
+import std.io.Console.{println}
 type Node = Node(next: Node?)
 
 fun spin(n: i32): void {

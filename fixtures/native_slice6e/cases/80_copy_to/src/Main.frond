@@ -1,0 +1,53 @@
+// EXPECT-EXIT 0
+import std.io.File
+import std.io.Fs
+import std.io.Path
+
+async fun verify(src: Path, dst: Path): Async<Throw<i32, IOError>> {
+    val sizes: usize[] = [0, 1, 8191, 8192, 8193, 16383, 16384, 16385, 49151, 49152, 49153, 245760, 507904, 770077]
+    var j: usize = 0
+    while j < sizes.len() {
+        val n = sizes[j]
+        val bytes = [0u8, ..n]
+        var i: usize = 0
+        while i < n {
+            bytes[i] = ((i * 31) ^ (i >> 12)) as u8
+            i = i + 1
+        }
+        Fs.write_file_bytes(src, bytes).await()?
+        val input = File.open(src, File.read_only()).await()?
+        val output = File.open(dst, File.overwrite_mode()).await()?
+        val count = input.copy_to(output).await()?
+        if count != n { return Ok(1) }
+        val more = input.copy_to(output).await()?
+        if more != 0 { return Ok(2) }
+        output.close().await()?
+        match input.copy_to(output).await() {
+            Error(e) => { if e.kind != InvalidInput { return Ok(3) } },
+            Ok(_) => { return Ok(4) }
+        }
+        input.close().await()?
+        match input.copy_to(output).await() {
+            Error(e) => { if e.kind != InvalidInput { return Ok(5) } },
+            Ok(_) => { return Ok(6) }
+        }
+        val actual = Fs.read_file_bytes(dst).await()?
+        if actual != bytes { return Ok(7) }
+        j = j + 1
+    }
+    Ok(0)
+}
+
+async fun main(): Async<i32> {
+    val src = Path.from("frond-copy-source.bin")
+    val dst = Path.from("frond-copy-destination.bin")
+    val rc = verify(src, dst).await() ?? 8
+    match File.remove(src).await() {
+        Error(_) => { return 9 },
+        Ok(_) => {}
+    }
+    match File.remove(dst).await() {
+        Error(_) => 10,
+        Ok(_) => rc
+    }
+}

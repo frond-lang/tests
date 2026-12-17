@@ -1,4 +1,5 @@
 // EXPECT: cannot bind a throw value
+import std.io.Console.{println}
 fun risky(): Throw<i32, str> {
     if true { Ok(1) } else { throw "boom" }
 }

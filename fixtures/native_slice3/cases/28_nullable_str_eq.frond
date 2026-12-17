@@ -1,0 +1,25 @@
+// EXPECT-EXIT 0
+var order: i32 = 0
+
+fun text(prefix: str): str {
+    order = order * 10 + 1
+    prefix + "乙"
+}
+
+fun optional(value: str?): str? {
+    order = order * 10 + 2
+    value
+}
+
+fun same(left: str?, right: str?): bool { left == right }
+fun different(left: str?, right: str): bool { left != right }
+
+fun main(): i32 {
+    if text("甲") != optional("甲乙") || order != 12 { return 1 }
+    order = 0
+    if optional(null) == text("甲") || order != 21 { return 2 }
+    if different("甲乙", text("甲")) || !different(null, "") { return 3 }
+    if !same(text("甲"), "甲乙") || same(text("甲"), "甲丙") { return 4 }
+    if !same(null, null) || same("", null) || same(null, "") || !same("", "") { return 5 }
+    0
+}

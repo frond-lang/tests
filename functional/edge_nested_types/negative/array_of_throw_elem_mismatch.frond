@@ -8,6 +8,7 @@
 //   try_widen_unify 的 match 无 Array 分支，直接 fallback 到 TypeMismatch。
 //   故即便元素是 Throw 包裹的 numeric，数组层也不 widening（与裸数组行为一致）。
 //   Bug #58 已修复：未解析 type var 显示为 '_ 而非 '_NNN。
+import std.io.Console.{println}
 fun main(): void {
     val arr: Throw<i64, Error>[] = [Ok(1i32)]
     println(arr.len())

@@ -1,4 +1,5 @@
 // match 穷尽性:漏掉一个分支
+import std.io.Console.{println}
 type Color = | Red | Green | Blue
 fun name(c: Color): str {
     match c {

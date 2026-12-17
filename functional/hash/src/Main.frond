@@ -4,6 +4,7 @@
 // 根库引入形态(import std.core 一并带出 Hash)由 core_module 套件锁定。
 import std.core.hash
 import std.collections
+import std.io.Console.{println}
 
 // 记录键嵌浮点:±0.0 归一化必须透过打印形态覆盖嵌套字段
 type Pt = Pt(x: f64, y: f64)

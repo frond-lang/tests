@@ -1,4 +1,5 @@
 // 杠精批次12：字符串深水
+import std.io.Console.{println}
 var failures: i32 = 0
 fun check(cond: bool, name: str): void {
     if cond { println("OK: {name}") } else { failures = failures + 1; println("FAIL: {name}") }

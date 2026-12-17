@@ -1,4 +1,5 @@
 // 前向引用函数:在定义前调用
+import std.io.Console.{println}
 fun main(): void {
     later()
 }

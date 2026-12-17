@@ -1,0 +1,93 @@
+// EXPECT-EXIT 0
+import std.collections.Map
+
+fun main(): i32 {
+    val m = Map.empty<i64, i64>()
+    val before = m.entries()
+    m.set(5i64, 1i64)
+    val first = before.next()
+    if first == null || first!.key != 5i64 || first!.value != 1i64 { return 1 }
+    m.set(5i64, 2i64)
+    if first!.value != 1i64 || (m.get(5i64) ?? -1i64) != 2i64 { return 2 }
+    val during = m.entries()
+    if !m.remove(5i64) || during.next() != null || m.remove(5i64) { return 3 }
+    var i: i64 = 0
+    while i < 8 {
+        m.set(i, i)
+        i = i + 1
+    }
+    val saved = m.entries()
+    while i < 4096 {
+        m.set(i, i)
+        i = i + 1
+    }
+    var n = 0
+    while saved.next() != null { n = n + 1 }
+    if n != 9 || m.len() != 4096 { return 4 }
+    i = 0
+    while i < 4096 {
+        if (i & 1i64) == 0i64 && !m.remove(i) { return 5 }
+        i = i + 1
+    }
+    if m.len() != 2048 { return 6 }
+    i = 0
+    while i < 4096 {
+        if m.has(i) != ((i & 1i64) != 0i64) { return 7 }
+        m.set(i, i + 10i64)
+        i = i + 1
+    }
+    if m.len() != 4096 || m.keys().len() != 4096 || m.values().len() != 4096 { return 8 }
+    val old = m.entries()
+    m.clear()
+    if !m.is_empty() || m.has(10i64) { return 9 }
+    n = 0
+    var item = old.next()
+    while item != null {
+        if item!.value != item!.key + 10i64 { return 10 }
+        n = n + 1
+        item = old.next()
+    }
+    if n != 4096 { return 11 }
+    i = 0
+    while i < 20000 {
+        val k = i * 4294967296i64 - 991i64
+        m.set(k, i)
+        if (m.get(k) ?? -1i64) != i || !m.remove(k) { return 12 }
+        i = i + 1
+    }
+    if !m.is_empty() { return 13 }
+    // These distinct bit patterns share the 31-bit hash 0x12345678.
+    // A tombstone before a matching key must not create a duplicate.
+    val a = -5245492863292530172i64
+    val b = -4405694162219785745i64
+    val c = -3565895462385146590i64
+    m.set(a, 1i64)
+    m.set(b, 2i64)
+    if !m.remove(a) { return 15 }
+    m.set(b, 3i64)
+    m.set(c, 4i64)
+    if m.len() != 2 || (m.get(b) ?? 0i64) != 3i64 || (m.get(c) ?? 0i64) != 4i64 { return 16 }
+    if m.has(a) || !m.remove(c) || !m.has(b) { return 17 }
+    val clone = m.shallow_copy()
+    clone.set(b, 5i64)
+    clone.set(a, 9i64)
+    if m.has(a) || (m.get(b) ?? 0i64) != 3i64 || (clone.get(b) ?? 0i64) != 5i64 { return 18 }
+    m.clear()
+    if clone.len() != 2 || !clone.remove(b) { return 19 }
+    val fresh = m.shallow_copy()
+    fresh.set(2i64, 5i64)
+    if !m.is_empty() || fresh.len() != 1 { return 20 }
+    val words = Map.empty<str, i64>()
+    val keys = ["1234567", "12345678", "123456789", "1234567890123456", "12345678901234567", "éabcdefg", "头尾重叠"]
+    var j: usize = 0
+    while j < keys.len() {
+        words.set(keys[j], j as i64)
+        j = j + 1
+    }
+    j = 0
+    while j < keys.len() {
+        if (words.get(keys[j].bytes() as str) ?? -1i64) != j as i64 { return 14 }
+        j = j + 1
+    }
+    0
+}

@@ -1,4 +1,5 @@
 // 十六进制字面量
+import std.io.Console.{println}
 fun main(): void {
     val hex: i32 = 0xFFi32
     println("hex={hex}")

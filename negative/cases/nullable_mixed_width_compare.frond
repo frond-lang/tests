@@ -1,4 +1,5 @@
 // EXPECT: different bit widths
+import std.io.Console.{println}
 fun main(): void {
     val a: i64? = 42
     val b: i32 = 43

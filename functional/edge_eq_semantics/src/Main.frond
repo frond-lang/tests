@@ -5,6 +5,7 @@
 // / nullable 包裹 / match 模式,七种形态必须给出同一答案。
 // 锚定 bug:i64 4294967296 曾错误命中模式 0(eq_i32 双侧截断);
 // 深比较浮点曾按位(-0.0 != 0.0)而裸比较 IEEE(真)。
+import std.io.Console.{println}
 fun eq_generic<T>(a: T, b: T): bool { a == b }
 
 type BoxF64 = BoxF64(v: f64)

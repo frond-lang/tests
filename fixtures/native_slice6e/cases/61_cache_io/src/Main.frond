@@ -1,0 +1,58 @@
+// EXPECT-EXIT 0
+import std.io.Dir
+import std.io.File
+import std.io.Fs
+import std.io.Path
+import std.os.Proc
+
+type State = State(pub env: u32?, pub visits: i32)
+
+fun clear_env(state: State): bool {
+    state.env = null
+    state.visits = state.visits + 1
+    true
+}
+
+fun reset(state: State): void {
+    clear_env(state)
+}
+
+async fun cache_io(): Async<Throw<i32, IOError>> {
+    val pid = Proc.getpid()
+    if pid <= 0 || Proc.getpid() != pid { return Ok(1) }
+    val root = Path.from("frond-cache-{pid}")
+    val tmp = Path.from(root.to_str() + "/临时")
+    val entry = Path.from(root.to_str() + "/快照")
+    Dir.create(root).await()?
+    val dir_info = File.stat_of(root).await()?
+    match dir_info.kind {
+        Directory => {}
+        _ => { return Ok(2) }
+    }
+    val bytes: u8[] = [42u8, 0u8, 255u8]
+    Fs.write_file_bytes(tmp, bytes).await()?
+    File.rename(tmp, entry).await()?
+    match File.stat_of(tmp).await() {
+        Ok(_) => { return Ok(3) }
+        Error(_) => {}
+    }
+    val info = File.stat_of(entry).await()?
+    match info.kind {
+        File => {}
+        _ => { return Ok(8) }
+    }
+    if info.size != 3u64 || info.mtime_ns <= 0 || info.ctime_ns <= 0 { return Ok(4) }
+    val content = Fs.read_file_bytes(entry).await()?
+    if content.len() != 3 || content[2] != 255u8 { return Ok(5) }
+    File.remove(entry).await()?
+    Dir.remove(root).await()?
+    Ok(0)
+}
+
+async fun main(): Async<i32> {
+    val initial: u32? = 42u32
+    val state = State(initial, 0)
+    reset(state)
+    if (state.env ?? 7u32) != 7u32 || state.visits != 1 { return 6 }
+    cache_io().await() ?? 7
+}

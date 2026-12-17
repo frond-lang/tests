@@ -1,0 +1,45 @@
+// EXPECT-EXIT 0
+import std.encoding
+import std.rand.Rand
+import std.time.SystemTime.{now, UNIX_EPOCH}
+import std.io.Console.{println}
+
+fun same(a: u8[], b: u8[]): bool {
+    if a.len() != b.len() { return false }
+    var i: usize = 0
+    while i < a.len() {
+        if a[i] != b[i] { return false }
+        i = i + 1
+    }
+    true
+}
+
+fun main(): i32 {
+    var bytes: u8[] = [0, ..256]
+    var i: usize = 0
+    while i < bytes.len() {
+        bytes[i] = i as u8
+        i = i + 1
+    }
+    if bytes[1] != 1 || bytes[255] != 255 { return 13 }
+    if !same(bytes, Hex.decode(Hex.encode(bytes)) ?? []) { return 1 }
+    if !same(bytes, Base64.decode(Base64.encode(bytes)) ?? []) { return 2 }
+    if Hex.encode(Hex.decode("aBcD00FF") ?? []) != "abcd00ff" { return 3 }
+    if Hex.decode("éé") != null || Base64.decode("中文数据") != null { return 4 }
+    if Base64.encode([251, 255]) != "+/8=" || Base64.encode([255]) != "/w==" { return 5 }
+    if Base64.decode("=AAA") != null || Base64.decode("AA=A") != null { return 6 }
+    if Base64.decode("====") != null || Base64.decode("ZA==Zg==") != null { return 7 }
+
+    Rand.seed(1)
+    if (Rand.next() as u64) != 0x47e4ce4b896cdd1du64 { return 8 }
+    if (Rand.next() as u64) != 0x23e6b1f7c713b0c5u64 { return 9 }
+    Rand.seed(0)
+    if (Rand.next() as u64) != 0x0d83b3e29a21487au64 { return 10 }
+
+    val current = now()
+    if !current.is_after(UNIX_EPOCH) { return 11 }
+    val ns = current.duration_since(UNIX_EPOCH).as_nanos()
+    if ns <= 0 { return 12 }
+    println("{ns}")
+    0
+}

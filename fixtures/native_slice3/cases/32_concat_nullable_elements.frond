@@ -1,0 +1,48 @@
+// EXPECT-EXIT 0
+type Field = Field(name: str)
+
+fun check(): i32 {
+    var names: str?[] = []
+    val fields = [Field("a"), Field("b")]
+    var i: usize = 0
+    while i < fields.len() {
+        val field = fields[i]
+        var j: usize = 0
+        while j < names.len() {
+            match names[j] {
+                null => { return 1 }
+                name => { if name == field.name { return 2 } }
+            }
+            j = j + 1
+        }
+        names = names ++ [field.name]
+        i = i + 1
+    }
+    if names.len() != 2 { return 3 }
+    match names[0] {
+        null => { return 4 }
+        first => { if first != "a" { return 5 } }
+    }
+    match names[1] {
+        null => { return 6 }
+        second => { if second != "b" { return 7 } }
+    }
+    if (names[1] ?? "") != "b" { return 8 }
+    names[0] = null
+    names = names ++ [fields[0].name]
+    if names.len() != 3 || (names[2] ?? "") != "a" { return 10 }
+    match names[0] {
+        null => {}
+        _ => { return 9 }
+    }
+    var bytes: u8?[] = []
+    val pair = [1u8, 255u8]
+    bytes = bytes ++ pair
+    bytes[0] = null
+    bytes = bytes ++ pair
+    if bytes.len() != 4 || bytes[0] != null { return 11 }
+    if (bytes[1] ?? 0u8) != 255u8 || (bytes[2] ?? 0u8) != 1u8 || (bytes[3] ?? 0u8) != 255u8 { return 12 }
+    0
+}
+
+fun main(): i32 { check() }

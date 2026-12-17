@@ -5,6 +5,7 @@
 // 让 Kotlin/TS 用户带着 Some(null) 的错误预期写代码）——但类型机器内部仍折叠
 // 泛型实例化产生的嵌套（`T?` 当 T := X?）,保证泛型组合闭合。见负向
 // double_nullable_*.frond。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {
@@ -62,7 +63,9 @@ fun main(): void {
     // cast 位置
     val seven: i32 = 7
     check(seven as i32? != null, "cast as i32?")
-    check(seven as i32?[] == null || true, "cast as i32?[] parses")
+    val values: i32?[] = [seven, null]
+    val cast_values = values as i32?[]
+    check(cast_values[0] == seven && cast_values[1] == null, "cast as i32?[] preserves elements")
 
     // T?[] 字面量与读写
     val arr: i32?[] = [1, null, 3]

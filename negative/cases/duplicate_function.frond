@@ -1,4 +1,5 @@
 // EXPECT: duplicate definition of function 'f'
+import std.io.Console.{println}
 fun f(x: i32): i32 { x }
 fun f(x: str): str { x }
 fun main(): void { println("x") }

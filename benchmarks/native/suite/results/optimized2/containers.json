@@ -1,0 +1,1024 @@
+{
+  "runs": [
+    {
+      "version": "final",
+      "run": 1,
+      "ns": {
+        "push": 2412800,
+        "list_get": 920600,
+        "record_new": 2445800,
+        "record_read": 4526200
+      },
+      "peak": 25436160,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755289600
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 1,
+      "ns": {
+        "push": 2207800,
+        "list_get": 868800,
+        "record_new": 12024000,
+        "record_read": 4977300
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755289600
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 2,
+      "ns": {
+        "push": 2172100,
+        "list_get": 871200,
+        "record_new": 12214200,
+        "record_read": 5363600
+      },
+      "peak": 33955840,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755813888
+      }
+    },
+    {
+      "version": "final",
+      "run": 2,
+      "ns": {
+        "push": 2335300,
+        "list_get": 929100,
+        "record_new": 2622800,
+        "record_read": 3680700
+      },
+      "peak": 25427968,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755813888
+      }
+    },
+    {
+      "version": "final",
+      "run": 3,
+      "ns": {
+        "push": 2188900,
+        "list_get": 954300,
+        "record_new": 2357700,
+        "record_read": 4097600
+      },
+      "peak": 25432064,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756338176
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 3,
+      "ns": {
+        "push": 2459900,
+        "list_get": 925000,
+        "record_new": 11950000,
+        "record_read": 5331800
+      },
+      "peak": 33964032,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756338176
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 4,
+      "ns": {
+        "push": 2266300,
+        "list_get": 874000,
+        "record_new": 11938600,
+        "record_read": 5501700
+      },
+      "peak": 33964032,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756862464
+      }
+    },
+    {
+      "version": "final",
+      "run": 4,
+      "ns": {
+        "push": 2325500,
+        "list_get": 858600,
+        "record_new": 2076300,
+        "record_read": 2540900
+      },
+      "peak": 25432064,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756862464
+      }
+    },
+    {
+      "version": "final",
+      "run": 5,
+      "ns": {
+        "push": 2602700,
+        "list_get": 1000700,
+        "record_new": 2166400,
+        "record_read": 2936400
+      },
+      "peak": 25432064,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757386752
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 5,
+      "ns": {
+        "push": 2146600,
+        "list_get": 866900,
+        "record_new": 11966200,
+        "record_read": 4573900
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757386752
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 6,
+      "ns": {
+        "push": 2297400,
+        "list_get": 935200,
+        "record_new": 12387700,
+        "record_read": 4396900
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757911040
+      }
+    },
+    {
+      "version": "final",
+      "run": 6,
+      "ns": {
+        "push": 2178800,
+        "list_get": 897500,
+        "record_new": 2452400,
+        "record_read": 3151300
+      },
+      "peak": 25432064,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757911040
+      }
+    },
+    {
+      "version": "final",
+      "run": 7,
+      "ns": {
+        "push": 2239300,
+        "list_get": 977500,
+        "record_new": 2580000,
+        "record_read": 3348600
+      },
+      "peak": 25432064,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758435328
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 7,
+      "ns": {
+        "push": 2337900,
+        "list_get": 890900,
+        "record_new": 13305200,
+        "record_read": 5304400
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758435328
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 8,
+      "ns": {
+        "push": 2311500,
+        "list_get": 908500,
+        "record_new": 12220700,
+        "record_read": 4810900
+      },
+      "peak": 33955840,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758959616
+      }
+    },
+    {
+      "version": "final",
+      "run": 8,
+      "ns": {
+        "push": 2345500,
+        "list_get": 885000,
+        "record_new": 2653000,
+        "record_read": 3775100
+      },
+      "peak": 25427968,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758959616
+      }
+    },
+    {
+      "version": "final",
+      "run": 9,
+      "ns": {
+        "push": 2411000,
+        "list_get": 939500,
+        "record_new": 2141100,
+        "record_read": 2464600
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549759483904
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 9,
+      "ns": {
+        "push": 2475000,
+        "list_get": 1058000,
+        "record_new": 11801000,
+        "record_read": 3722000
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549759483904
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 10,
+      "ns": {
+        "push": 2504900,
+        "list_get": 979600,
+        "record_new": 12458600,
+        "record_read": 4706800
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760008192
+      }
+    },
+    {
+      "version": "final",
+      "run": 10,
+      "ns": {
+        "push": 2421900,
+        "list_get": 979000,
+        "record_new": 2424900,
+        "record_read": 2865000
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760008192
+      }
+    },
+    {
+      "version": "final",
+      "run": 11,
+      "ns": {
+        "push": 2195700,
+        "list_get": 945500,
+        "record_new": 2160100,
+        "record_read": 2566000
+      },
+      "peak": 25427968,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760532480
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 11,
+      "ns": {
+        "push": 2217500,
+        "list_get": 882200,
+        "record_new": 11779200,
+        "record_read": 3751300
+      },
+      "peak": 33964032,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760532480
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 12,
+      "ns": {
+        "push": 2352300,
+        "list_get": 928900,
+        "record_new": 12401500,
+        "record_read": 3835500
+      },
+      "peak": 33955840,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761056768
+      }
+    },
+    {
+      "version": "final",
+      "run": 12,
+      "ns": {
+        "push": 2441500,
+        "list_get": 987700,
+        "record_new": 2064200,
+        "record_read": 2608600
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761056768
+      }
+    },
+    {
+      "version": "final",
+      "run": 13,
+      "ns": {
+        "push": 2132100,
+        "list_get": 856300,
+        "record_new": 2350100,
+        "record_read": 2413800
+      },
+      "peak": 25427968,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761581056
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 13,
+      "ns": {
+        "push": 2233000,
+        "list_get": 921800,
+        "record_new": 11855000,
+        "record_read": 3557300
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761581056
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 14,
+      "ns": {
+        "push": 2201000,
+        "list_get": 1002000,
+        "record_new": 12154500,
+        "record_read": 3620300
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762105344
+      }
+    },
+    {
+      "version": "final",
+      "run": 14,
+      "ns": {
+        "push": 2235300,
+        "list_get": 912300,
+        "record_new": 2634800,
+        "record_read": 3662600
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762105344
+      }
+    },
+    {
+      "version": "final",
+      "run": 15,
+      "ns": {
+        "push": 2332900,
+        "list_get": 1058600,
+        "record_new": 2179900,
+        "record_read": 4026200
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762629632
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 15,
+      "ns": {
+        "push": 2158300,
+        "list_get": 874300,
+        "record_new": 11800200,
+        "record_read": 4586400
+      },
+      "peak": 33964032,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762629632
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 16,
+      "ns": {
+        "push": 2437800,
+        "list_get": 851000,
+        "record_new": 11651900,
+        "record_read": 5096100
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763153920
+      }
+    },
+    {
+      "version": "final",
+      "run": 16,
+      "ns": {
+        "push": 2497300,
+        "list_get": 1057400,
+        "record_new": 2700200,
+        "record_read": 2731100
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763153920
+      }
+    },
+    {
+      "version": "final",
+      "run": 17,
+      "ns": {
+        "push": 2517700,
+        "list_get": 1074800,
+        "record_new": 2522700,
+        "record_read": 2743800
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763678208
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 17,
+      "ns": {
+        "push": 2354800,
+        "list_get": 878400,
+        "record_new": 11897100,
+        "record_read": 4184300
+      },
+      "peak": 33964032,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763678208
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 18,
+      "ns": {
+        "push": 2370000,
+        "list_get": 889400,
+        "record_new": 11959100,
+        "record_read": 4669500
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549764202496
+      }
+    },
+    {
+      "version": "final",
+      "run": 18,
+      "ns": {
+        "push": 2311300,
+        "list_get": 939100,
+        "record_new": 2424500,
+        "record_read": 2625200
+      },
+      "peak": 25427968,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549764202496
+      }
+    },
+    {
+      "version": "final",
+      "run": 19,
+      "ns": {
+        "push": 2139200,
+        "list_get": 861000,
+        "record_new": 2226700,
+        "record_read": 2820700
+      },
+      "peak": 25427968,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549764726784
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 19,
+      "ns": {
+        "push": 2240200,
+        "list_get": 860100,
+        "record_new": 12052100,
+        "record_read": 3994700
+      },
+      "peak": 33955840,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549764726784
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 20,
+      "ns": {
+        "push": 2197700,
+        "list_get": 943700,
+        "record_new": 12457700,
+        "record_read": 3993400
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549765251072
+      }
+    },
+    {
+      "version": "final",
+      "run": 20,
+      "ns": {
+        "push": 2259700,
+        "list_get": 874400,
+        "record_new": 2137800,
+        "record_read": 2544500
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549765251072
+      }
+    },
+    {
+      "version": "final",
+      "run": 21,
+      "ns": {
+        "push": 2302000,
+        "list_get": 1088400,
+        "record_new": 2475700,
+        "record_read": 3100600
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549765775360
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 21,
+      "ns": {
+        "push": 2236300,
+        "list_get": 1118400,
+        "record_new": 12180900,
+        "record_read": 4593700
+      },
+      "peak": 33964032,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549765775360
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 22,
+      "ns": {
+        "push": 2224500,
+        "list_get": 906900,
+        "record_new": 11743600,
+        "record_read": 4498400
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549766299648
+      }
+    },
+    {
+      "version": "final",
+      "run": 22,
+      "ns": {
+        "push": 2214600,
+        "list_get": 894600,
+        "record_new": 2085000,
+        "record_read": 3573500
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549766299648
+      }
+    },
+    {
+      "version": "final",
+      "run": 23,
+      "ns": {
+        "push": 2128900,
+        "list_get": 845700,
+        "record_new": 2283700,
+        "record_read": 2418100
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549766823936
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 23,
+      "ns": {
+        "push": 2514700,
+        "list_get": 1001900,
+        "record_new": 11952100,
+        "record_read": 4065800
+      },
+      "peak": 33964032,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549766823936
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 24,
+      "ns": {
+        "push": 2174000,
+        "list_get": 931100,
+        "record_new": 11932000,
+        "record_read": 4140200
+      },
+      "peak": 33964032,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549767348224
+      }
+    },
+    {
+      "version": "final",
+      "run": 24,
+      "ns": {
+        "push": 2101400,
+        "list_get": 869100,
+        "record_new": 2379200,
+        "record_read": 4147600
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549767348224
+      }
+    },
+    {
+      "version": "final",
+      "run": 25,
+      "ns": {
+        "push": 2260800,
+        "list_get": 877600,
+        "record_new": 2112100,
+        "record_read": 2493200
+      },
+      "peak": 25419776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549767872512
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 25,
+      "ns": {
+        "push": 2341900,
+        "list_get": 1052900,
+        "record_new": 12357500,
+        "record_read": 3694500
+      },
+      "peak": 33964032,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549767872512
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 26,
+      "ns": {
+        "push": 2342500,
+        "list_get": 992400,
+        "record_new": 12304900,
+        "record_read": 3934500
+      },
+      "peak": 33964032,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549768396800
+      }
+    },
+    {
+      "version": "final",
+      "run": 26,
+      "ns": {
+        "push": 2359100,
+        "list_get": 1005900,
+        "record_new": 2402500,
+        "record_read": 2999100
+      },
+      "peak": 25427968,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549768396800
+      }
+    },
+    {
+      "version": "final",
+      "run": 27,
+      "ns": {
+        "push": 2119900,
+        "list_get": 872900,
+        "record_new": 2379200,
+        "record_read": 2502300
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549768921088
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 27,
+      "ns": {
+        "push": 2275600,
+        "list_get": 1062400,
+        "record_new": 12670200,
+        "record_read": 3748900
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549768921088
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 28,
+      "ns": {
+        "push": 2177200,
+        "list_get": 855100,
+        "record_new": 12406500,
+        "record_read": 3935200
+      },
+      "peak": 33964032,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549769445376
+      }
+    },
+    {
+      "version": "final",
+      "run": 28,
+      "ns": {
+        "push": 2180900,
+        "list_get": 850300,
+        "record_new": 2109500,
+        "record_read": 2730800
+      },
+      "peak": 25419776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549769445376
+      }
+    },
+    {
+      "version": "final",
+      "run": 29,
+      "ns": {
+        "push": 2205900,
+        "list_get": 922000,
+        "record_new": 2433100,
+        "record_read": 3969700
+      },
+      "peak": 25419776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549769969664
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 29,
+      "ns": {
+        "push": 2154900,
+        "list_get": 854500,
+        "record_new": 11547900,
+        "record_read": 3580300
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549769969664
+      }
+    },
+    {
+      "version": "baseline",
+      "run": 30,
+      "ns": {
+        "push": 2283900,
+        "list_get": 1011600,
+        "record_new": 11526600,
+        "record_read": 4020400
+      },
+      "peak": 33959936,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549770493952
+      }
+    },
+    {
+      "version": "final",
+      "run": 30,
+      "ns": {
+        "push": 2193300,
+        "list_get": 932600,
+        "record_new": 2247100,
+        "record_read": 2786500
+      },
+      "peak": 25423872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549770493952
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 // std.collections.List 在运行时按模块限定名区分身份）。
 // 仍然非法的是：同一模块内重复定义同名类型。
 // EXPECT: duplicate type definition
+import std.io.Console.{println}
 type List = | NilY | ConsY(i32, List) { }
 type List = | NilZ | ConsZ(i64, List) { }
 fun main(): void { println("x") }

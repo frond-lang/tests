@@ -1,4 +1,5 @@
 // EXPECT: non-exhaustive match
+import std.io.Console.{println}
 type C = | Red | Green | Blue
 fun f(c: C): i32 {
     match c {

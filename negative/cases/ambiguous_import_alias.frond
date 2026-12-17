@@ -4,6 +4,7 @@
 // EXPECT: import alias 'remove' is already bound
 import std.io.File.{remove}
 import std.os.Env.{remove}
+import std.io.Console.{println}
 
 fun main(): void {
     match remove("some_file.txt").await() {

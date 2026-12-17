@@ -1,6 +1,7 @@
 // EXPECT: reserved for builtin modules
 // @internal may only be DECLARED inside the standard library (builtin/** or
 // std/**). In user code it is rejected outright, before any call-site check.
+import std.io.Console.{println}
 @internal
 fun helper(): i32 { 1 }
 

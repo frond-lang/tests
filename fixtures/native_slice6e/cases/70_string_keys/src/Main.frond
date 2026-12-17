@@ -1,0 +1,45 @@
+// EXPECT-EXIT 0
+import std.collections.Map
+import std.core.hash.Hash
+
+fun lookup(key: str): i32 {
+    match key {
+        "é" => 1,
+        "abc" => 2,
+        _ => 3
+    }
+}
+
+fun main(): i32 {
+    val table = Map.empty<str, i64>()
+    val raw: u8[] = [97, 0, 98]
+    val alt: u8[] = [97, 0, 99]
+    val embedded = raw as str
+    val keys = ["", "a", "aa", "é", "中文", "🪴", "-0", "0", "a-0", "a0", embedded, alt as str]
+    var i: usize = 0
+    while i < keys.len() {
+        table.set(keys[i], i as i64)
+        i = i + 1
+    }
+    if table.len() != keys.len() { return 1 }
+    i = 0
+    while i < keys.len() {
+        val k = keys[i]
+        val copy = k.bytes() as str
+        if k === copy || k !== k || k != copy { return 2 }
+        if !table.has(copy) || (table.get(copy) ?? -1i64) != (i as i64) { return 3 }
+        if Hash.fnv1a(copy) != Hash.fnv1a_bytes(k.bytes()) { return 4 }
+        table.set(copy, 100 + (i as i64))
+        if (table.get(k) ?? -1i64) != 100 + (i as i64) { return 5 }
+        i = i + 1
+    }
+    if Hash.key("-0") != Hash.key("0") || table.len() != keys.len() { return 6 }
+    if !table.remove(raw as str) || table.has(embedded) || !table.has(alt as str) { return 7 }
+    if lookup("é".bytes() as str) != 1 || lookup("ab") != 3 { return 8 }
+    val s = keys[4]
+    val n = -42i64
+    val single = "{n}"
+    val mixed = "{n}:{s}{n}_{n}!"
+    if single != "-42" || mixed != "-42:中文-42_-42!" || s != "中文" { return 9 }
+    0
+}

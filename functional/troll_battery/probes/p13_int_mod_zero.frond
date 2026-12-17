@@ -1,4 +1,5 @@
 // 整数取模零
+import std.io.Console.{println}
 fun main(): void {
     val m: i32 = 1i32 % 0i32
     println("m={m}")

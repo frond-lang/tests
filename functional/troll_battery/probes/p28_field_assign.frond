@@ -1,4 +1,5 @@
 // p28_field_assign.frond — 字段赋值专项测试
+import std.io.Console.{println}
 pub fun main(): void {
     println("=== Field Assignment ===")
 

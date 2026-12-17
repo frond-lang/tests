@@ -1,0 +1,34 @@
+// Installed in the temporary Regions module by native_memory.py.
+import builtin.address.Raw.{raw_load, raw_store, raw_os_free}
+
+fun arena_contract(): void {
+    val r = zeroed(arena_size())
+    var rounds = 0u64
+    while rounds < 3 {
+        val a = arena_alloc(r, 0)
+        val b = arena_alloc(r, 17)
+        val c = arena_alloc(r, 257)
+        val d = arena_alloc(r, 8192)
+        val big = arena_alloc(r, 8193)
+        if (a & 15) != 0 || b != a + 16 || c == b + 32 || d != c + 272 ||
+            (big & 15) != 0 || arena_alloc(r, 1) != b + 32 { raw_trap() }
+        raw_store(a, 1)
+        raw_store(c, 2)
+        raw_store(big + 8192, 3)
+        var i = 0u64
+        while i < 4097 {
+            raw_store(arena_alloc(r, 16), i)
+            i = i + 1
+        }
+        if raw_load(a) != 1 || raw_load(c) != 2 || raw_load(big + 8192) != 3 { raw_trap() }
+        arena_reset(r)
+        arena_reset(r)
+        i = 0
+        while i < arena_size() {
+            if raw_load(r + i) != 0 { raw_trap() }
+            i = i + 8
+        }
+        rounds = rounds + 1
+    }
+    raw_os_free(r)
+}

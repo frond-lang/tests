@@ -1,0 +1,40 @@
+// EXPECT-EXIT 0
+import std.collections.Map
+import std.core.hash.Hash
+
+fun main(): i32 {
+    val ints = Map.empty<i64, i64>()
+    val words = Map.empty<str, i64>()
+    words.set("-0", 11)
+    words.set("0", 12)
+    words.set("a-0", 13)
+    words.set("a0", 14)
+    var i: i64 = -512
+    while i < 512 {
+        ints.set(i, i * 3)
+        i = i + 1
+    }
+    if ints.len() != 1024 { return 1 }
+    i = -512
+    while i < 512 {
+        if (ints.get(i) ?? 9999i64) != i * 3 { return 2 }
+        i = i + 1
+    }
+    ints.set(-17, 42)
+    if ints.len() != 1024 || (ints.get(-17) ?? 0i64) != 42 { return 3 }
+    if !ints.remove(-17) || ints.remove(-17) || ints.has(-17) { return 4 }
+    if (ints.get(-17) ?? -1i64) != -1 { return 5 }
+    val keys = ints.keys()
+    if keys.len() != 1023 { return 6 }
+    var j: usize = 0
+    var total: i64 = 0
+    while j < keys.len() {
+        total = total + keys[j]
+        j = j + 1
+    }
+    if total != -495 { return 7 }
+    if (words.get("-0") ?? 0i64) != 11 || (words.get("0") ?? 0i64) != 12 { return 8 }
+    if (words.get("a-0") ?? 0i64) != 13 || (words.get("a0") ?? 0i64) != 14 { return 9 }
+    if Hash.key(42i64) != Hash.key("42") { return 10 }
+    0
+}

@@ -1,5 +1,6 @@
 // 功能验证：Trait（定义/实现/多 trait 组合/按接收者分派/默认方法）
 // 已修复 P1 #12：trait 默认方法现在可用（单态化特化）。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

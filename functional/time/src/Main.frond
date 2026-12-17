@@ -4,6 +4,7 @@
 import std.time.DateTime
 import std.time.Duration
 import std.time.SystemTime
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

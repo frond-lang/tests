@@ -13,6 +13,8 @@
 // platform-neutral. A MISSING embed asset is a compile-time error, not a
 // runtime Throw.
 
+import std.io.Console.{println}
+import std.ffi.FfiError
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

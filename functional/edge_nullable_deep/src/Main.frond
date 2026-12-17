@@ -4,6 +4,7 @@
 // 已知：Bug #28 — ?? 不支持 Throw 类型；Bug #9 — str? ?? 合并曾失效（已修）。
 // 限制：?? 优先级低于 ==，故 `x ?? y == z` 解析为 `x ?? (y == z)`（类型不匹配）。
 //       所有 ?? 比较必须加括号：`(x ?? y) == z`。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

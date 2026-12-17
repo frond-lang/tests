@@ -1,0 +1,39 @@
+// EXPECT-EXIT 0
+import std.os.Info
+import std.ffi.FfiError
+
+fun escaped(crt: str): Throw<ForeignFn<u64>, FfiError> {
+    val lib = Lib.open(crt)?
+    val f: ForeignFn<u64> = lib.lookup("strlen", "cstr")?
+    Ok(f)
+}
+
+fun close_arg(alias: Lib): str {
+    alias.close()
+    "closed"
+}
+
+fun main(): i32 {
+    val os = Info.os_name()
+    val crt = if os == "windows" { "msvcrt.dll" } else {
+        if os == "macos" { "libSystem.B.dylib" } else { "libc.so.6" }
+    }
+    val saved = escaped(crt) ?? { return 1 }
+    val lib = Lib.open(crt) ?? { return 2 }
+    val f: ForeignFn<u64> = lib.lookup("strlen", "cstr") ?? { return 3 }
+    match f.call(close_arg(lib)) {
+        Error(e) => { match e.kind { LibClosed => {}, _ => { return 4 } } },
+        _ => { return 5 },
+    }
+    match f.call("closed") {
+        Error(e) => { match e.kind { LibClosed => {}, _ => { return 6 } } },
+        _ => { return 7 },
+    }
+    var n: i64 = 0
+    while n < 16000 {
+        if ("abc{n}").len() < 4 { return 8 }
+        n = n + 1
+    }
+    if (saved.call("frond") ?? 0u64) != 5u64 { return 9 }
+    0
+}

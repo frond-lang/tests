@@ -1,0 +1,68 @@
+// EXPECT-EXIT 0
+import std.core.mem.Mem
+import std.core.str.StringBuilder
+import std.core.types.Str
+
+var trace: i32 = 0
+
+fun text(): str {
+    trace = trace * 10 + 2
+    "é中A"
+}
+
+fun offset(n: i32): usize {
+    trace = trace * 10 + n
+    1
+}
+
+fun read_pair(s: str, i: usize): u32 {
+    val b = s.bytes()
+    (b[i] as u32) | ((b[i + 1] as u32) << 8)
+}
+
+fun escape(s: str): u8[] {
+    val b = s.bytes()
+    b
+}
+
+fun main(): i32 {
+    val builder = StringBuilder.with_capacity(1)
+    val group = [65u8, 0u8, 66u8]
+    builder.append("")
+    builder.append("é中")
+    builder.append(group as str)
+    val snapshot = builder.to_str()
+    if builder.len() != 8 || snapshot.bytes().len() != 8 || snapshot.len() != 5 { return 1 }
+    if snapshot.bytes()[6] != 0u8 || snapshot.bytes()[7] != 66u8 { return 2 }
+    builder.clear()
+    builder.append("changed")
+    if builder.to_str() != "changed" || snapshot.bytes()[0] != 195u8 { return 3 }
+    val editable = snapshot.bytes()
+    editable[0] = 90u8
+    if snapshot.bytes()[0] != 195u8 || editable[0] != 90u8 { return 4 }
+    val dst = [99u8, ..5]
+    Mem.copy(dst, offset(1), text().bytes(), offset(3), offset(4))
+    if trace != 1234 || dst[1] != 169u8 || dst[2] != 99u8 { return 5 }
+    Mem.copy(dst, 5, "".bytes(), 0, 0)
+    if text().bytes().len() != 6 || trace != 12342 { return 6 }
+    if text().bytes()[offset(3)] != 169u8 || trace != 1234223 { return 7 }
+    if read_pair(snapshot, 0) != 0xa9c3u32 { return 10 }
+    val copy = escape(snapshot)
+    copy[0] = 0u8
+    if read_pair(snapshot, 0) != 0xa9c3u32 || copy[0] != 0u8 { return 11 }
+    var n: usize = 0
+    while n <= 33 {
+        val one = [97u8, ..n]
+        val two = [97u8, ..n]
+        if (one as str) != (two as str) || Str.bytes_cmp(one as str, two as str) != 0 { return 8 }
+        var j: usize = 0
+        while j < n {
+            two[j] = 98u8
+            if (one as str) == (two as str) || Str.bytes_cmp(one as str, two as str) != -1 { return 9 }
+            two[j] = 97u8
+            j = j + 1
+        }
+        n = n + 1
+    }
+    0
+}

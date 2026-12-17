@@ -1,6 +1,7 @@
 // 功能验证:具体类型继承(type X(Y, Z) 括号基类)
 // 覆盖:单基覆写+晚绑定、多基字段拼接、继承链跨层、super 到基类、
 // 子类型替换+动态分派、ADT 子类构造器集继承+外部 match、泛型钉实参。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

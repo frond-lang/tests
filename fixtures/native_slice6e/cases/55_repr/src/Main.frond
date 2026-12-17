@@ -2,6 +2,7 @@
 // 切片 6g:repr 全面(record/ADT/数组/nullable/Throw/bool 经 repr_value_ir;
 // 引擎 format_value 格式对齐:Pt(x: 3, y: 4)=14、[1, 2, 3]=9、Red=3、
 // 7??0=7、Ok(5)=5、true=4 → 42 - 26 = 16。
+import std.core.reflect.Reflect
 type Pt = Pt(x: i64, y: i64)
 type Tok = | Red | Green(i64)
 import std.io.Console

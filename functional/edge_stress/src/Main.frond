@@ -2,6 +2,7 @@
 // 注：本文件曾于 2026-08-14 调试事故中被部分覆盖；已按原断言清单重建
 //（原始断言名保留，个别段内实现为等价重写）。回归锁定 Bug #100 残留：
 // 同名变量二次声明（"si"先驱动求和循环、再驱动冒泡外层）曾使冒泡从残值起跑。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

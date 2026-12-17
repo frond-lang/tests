@@ -1,6 +1,7 @@
 // 功能验证：混合类型/特性交叉（回归：#95 复合赋值严格性、#96 字面量适配写回 ExprInfo、
 // 泛型 null-join；以及 nullable×record/ADT/Throw/嵌套数组/函数类型、语句边界×语句形态、
 // defer×混合类型、泛型容器等组合场景）
+import std.io.Console.{println}
 var failures: i32 = 0
 fun check(cond: bool, name: str): void {
     if cond { println("  PASS: {name}") }

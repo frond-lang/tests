@@ -1,4 +1,5 @@
 // p24_ref_equality_nonnull.frond — 引用相等 === / !== + 非空断言 ! + 传播 ? 专项测试
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

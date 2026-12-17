@@ -1,4 +1,5 @@
 // 功能验证：记录类型（构造/字段访问/更新/嵌套/相等/不等/解构）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

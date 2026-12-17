@@ -1,5 +1,6 @@
 // EXPECT: unknown constructor pattern 'Some'
 import std.io.Path
+import std.io.Console.{println}
 
 fun probe(p: Path?): str {
     // T? has no Some/None constructors — match with `null => ...` plus a

@@ -3,6 +3,7 @@
 // 非法输入(基数越界 / 非整型)抛 FmtError 而非静默 "";
 // 根库引入形态(import std.core 一并带出 Fmt)由 core_module 套件锁定。
 import std.core.fmt
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

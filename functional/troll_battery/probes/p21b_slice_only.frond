@@ -1,4 +1,5 @@
 // p21b_slice_only.frond — 切片操作专项测试（不含 array fill）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

@@ -1,4 +1,5 @@
 // p28b_field_assign_toplevel.frond — 字段赋值测试（类型在顶层）
+import std.io.Console.{println}
 type Box = Box(v: i32) {
     pub fun &set_implicit(x: i32): void {
         v = x

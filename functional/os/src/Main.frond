@@ -12,6 +12,8 @@ import std.os.Os
 import std.io.File
 import std.io.Fs
 import std.io.Dir
+import std.io.Console.{println}
+import std.core.reflect.Reflect
 
 var failures: i32 = 0
 
@@ -111,7 +113,7 @@ fun cwd_checks(): void {
     }
     check(home.to_str().len() > 0, "current_dir non-empty")
 
-    // 建临时目录 -> chdir 进去 -> 验证 -> 显式清理（同步函数 defer 内 await 仍会挂起，故不用 defer）
+    // 建临时目录，切换后对比规范化路径，再恢复并清理。
     val sub = "frond_os_test_tmp"
     val _ = Dir.create(Path.from(sub)).await()
     var inside = ""
@@ -124,8 +126,8 @@ fun cwd_checks(): void {
         },
         Err(e) => check(false, "set_current_dir ({e.message})"),
     }
-    check(inside.len() > 0 && inside != home, "cwd changed after set_current_dir (got {inside})")
-    val _ = Os.set_current_dir(home.to_str())
+    check(inside == home.join_str(sub).to_str(), "cwd changed after set_current_dir (got {inside})")
+    check_ok(Os.set_current_dir(home.to_str()), "restore current_dir")
     val _ = Dir.remove(Path.from(sub)).await()
 }
 

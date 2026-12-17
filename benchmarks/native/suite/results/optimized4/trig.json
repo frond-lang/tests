@@ -1,0 +1,37 @@
+{
+  "samples": 4096,
+  "seed": 913260,
+  "compiler": "4b0b0a2b4f3a38c32ec3521a1a6b4c63630c4748ba84ab15d846a1c613b5b512",
+  "trig": "5bf5766288de57ba77b7a48a93079ebf8530f7dc85af2de1186baf211223bb17",
+  "mpmath": "1.4.1",
+  "coefficients": {
+    "polynomial_magnitudes": 21,
+    "two_over_pi_digits": 50
+  },
+  "results": {
+    "sin32": {
+      "max_ulp": 0.0,
+      "at": "0x1.0000000000000p-149"
+    },
+    "cos32": {
+      "max_ulp": 0.0,
+      "at": "0x1.0000000000000p-149"
+    },
+    "tan32": {
+      "max_ulp": 0.0,
+      "at": "0x1.0000000000000p-149"
+    },
+    "sin64": {
+      "max_ulp": 1.0,
+      "at": "-0x1.921fb54442d1cp-1"
+    },
+    "cos64": {
+      "max_ulp": 1.0,
+      "at": "-0x1.ffffffffffffep+1023"
+    },
+    "tan64": {
+      "max_ulp": 1.0,
+      "at": "-0x1.ffffffffffffep+1023"
+    }
+  }
+}

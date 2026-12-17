@@ -1,0 +1,13 @@
+// EXPECT-EXIT 0
+type Point = Point(pub x: i64, pub y: i64)
+
+fun main(): i32 {
+    var last = Point(0, 0)
+    var i: i64 = 0
+    while i < 8000000 {
+        last = Point(i, i + 1)
+        i = i + 1
+    }
+    if last.x != 7999999 || last.y != 8000000 { return 1 }
+    0
+}

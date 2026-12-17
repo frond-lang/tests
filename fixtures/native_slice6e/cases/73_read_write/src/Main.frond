@@ -1,0 +1,75 @@
+// EXPECT-EXIT 0
+import std.io.Buffered
+import std.io.File
+import std.io.Fs
+import std.io.Path
+
+async fun test(path: Path): Async<Throw<i32, IOError>> {
+    val bytes: u8[] = [255u8, ..33003]
+    bytes[0] = 0u8
+    bytes[8192] = 10u8
+    bytes[33002] = 128u8
+    val out = File.open(path, File.create_rw()).await()?
+    val writer = Buffered.new_writer(out)
+    writer.write(bytes).await()?
+    writer.flush().await()?
+    out.close().await()?
+    val hints: usize[] = [0, 1, 8192, 33003, 66006, 16777217]
+    var i: usize = 0
+    while i < hints.len() {
+        val f = File.open(path, File.read_only()).await()?
+        val reader = Buffered.new_reader(f)
+        val got = reader.read_with_hint(hints[i]).await()?
+        if got != bytes { return Ok(1) }
+        val tail = reader.read_to_end().await()?
+        if tail.len() != 0 { return Ok(2) }
+        f.close().await()?
+        i = i + 1
+    }
+    val exact = File.open(path, File.read_only()).await()?
+    val empty = exact.read_exact(0).await()?
+    if empty.len() != 0 { return Ok(3) }
+    val all = exact.read_exact(bytes.len()).await()?
+    if all != bytes { return Ok(4) }
+    exact.close().await()?
+    match exact.read_exact(1).await() {
+        Error(e) => { if e.kind != InvalidInput { return Ok(5) } },
+        Ok(_) => { return Ok(6) }
+    }
+    val short = File.open(path, File.read_only()).await()?
+    match short.read_exact(bytes.len() + 1).await() {
+        Error(e) => { if e.kind != UnexpectedEof { return Ok(7) } },
+        Ok(_) => { return Ok(8) }
+    }
+    short.close().await()?
+    Fs.write_file_bytes(path, []).await()?
+    val zero = Fs.read_file_bytes(path).await()?
+    if zero.len() != 0 { return Ok(9) }
+    Fs.write_file(path, "中文-é").await()?
+    Fs.append_file(path, "ok").await()?
+    val text = Fs.read_file(path).await()?
+    if text != "中文-éok" { return Ok(10) }
+    // The first byte of a three-byte scalar lands at the end of block one.
+    val prefix = [97u8, ..8191] as str
+    val suffix = [98u8, ..24576] as str
+    val line = prefix + "中" + suffix
+    Fs.write_file(path, line + "\n\nlasté").await()?
+    val lines = File.open(path, File.read_only()).await()?
+    val reader = Buffered.new_reader(lines)
+    val first = reader.read_line().await()?
+    val blank = reader.read_line().await()?
+    val last = reader.read_line().await()?
+    val end = reader.read_line().await()?
+    lines.close().await()?
+    if first != line || blank != "" || last != "lasté" || end != "" { return Ok(13) }
+    Ok(0)
+}
+
+async fun main(): Async<i32> {
+    val path = Path.from("frond-buffer-check.bin")
+    val rc = test(path).await() ?? 11
+    match File.remove(path).await() {
+        Ok(_) => rc,
+        Error(_) => 12
+    }
+}

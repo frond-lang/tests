@@ -1,0 +1,1041 @@
+{
+  "corpus": "2341ea71902c800dc3a313579d8d4d7a1f922ebef4a661a9e9e8f5a3f0117d00",
+  "versions": {
+    "snapshot": {
+      "backend": "545388f54dcaf4f03021b36625af24bd3d2f92c3489cd66ff1559b0802b72edc",
+      "compiler": "3a947185acbaf06768c46ea5e5762def9462d81746272ffca75a4d7f3bdb4099",
+      "obj": "7cd504f04c4c178f8d51255f2e427794be2c38d69c1fd0ee69bfb8a5fd989df3"
+    },
+    "updated": {
+      "backend": "976abe2c6cf1da919ea97f1db46bd866e29fc2536ca59fa29dd43fe71cf9e8fa",
+      "compiler": "05bebeee194e64901a080b1edf6f56c25fc4c222561e3ac0d0795c463388bcda",
+      "obj": "7cd504f04c4c178f8d51255f2e427794be2c38d69c1fd0ee69bfb8a5fd989df3"
+    }
+  },
+  "runs": [
+    {
+      "version": "snapshot",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "int_set": 14128700,
+        "int_get": 22148100
+      },
+      "peak": 34037760,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "int_set": 11360500,
+        "int_get": 20588800
+      },
+      "peak": 34037760,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "int_set": 12789600,
+        "int_get": 21438400
+      },
+      "peak": 34045952,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "int_set": 11930800,
+        "int_get": 20441300
+      },
+      "peak": 34045952,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "int_set": 11700100,
+        "int_get": 22123900
+      },
+      "peak": 34050048,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "int_set": 11578800,
+        "int_get": 21615000
+      },
+      "peak": 34050048,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "int_set": 11508800,
+        "int_get": 22891500
+      },
+      "peak": 34033664,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "int_set": 11529200,
+        "int_get": 20857600
+      },
+      "peak": 34037760,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "int_set": 11508600,
+        "int_get": 21501400
+      },
+      "peak": 33968128,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "int_set": 11555600,
+        "int_get": 21284500
+      },
+      "peak": 33972224,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "int_set": 11996500,
+        "int_get": 21137000
+      },
+      "peak": 34107392,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "int_set": 11402000,
+        "int_get": 21424200
+      },
+      "peak": 34111488,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "int_set": 11506500,
+        "int_get": 22555200
+      },
+      "peak": 34037760,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "int_set": 11833900,
+        "int_get": 21327100
+      },
+      "peak": 34037760,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "int_set": 12007300,
+        "int_get": 20930700
+      },
+      "peak": 34037760,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "int_set": 11717900,
+        "int_get": 21203000
+      },
+      "peak": 34033664,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "source",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "scan": 1955300,
+        "symbols": 15166500
+      },
+      "peak": 24834048,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "source",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "scan": 1877100,
+        "symbols": 16029900
+      },
+      "peak": 24834048,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "source",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "scan": 2105600,
+        "symbols": 15540300
+      },
+      "peak": 24838144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "source",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "scan": 1870200,
+        "symbols": 15024900
+      },
+      "peak": 24834048,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "source",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "scan": 2068000,
+        "symbols": 14832000
+      },
+      "peak": 24838144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "source",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "scan": 1893900,
+        "symbols": 14734200
+      },
+      "peak": 24838144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "source",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "scan": 1910800,
+        "symbols": 14832100
+      },
+      "peak": 24838144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "source",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "scan": 1892600,
+        "symbols": 14804000
+      },
+      "peak": 24842240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "source",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "scan": 1907000,
+        "symbols": 14619100
+      },
+      "peak": 24838144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "source",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "scan": 1872300,
+        "symbols": 15369000
+      },
+      "peak": 24838144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "source",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "scan": 2211100,
+        "symbols": 16737700
+      },
+      "peak": 24838144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "source",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "scan": 1881500,
+        "symbols": 15186900
+      },
+      "peak": 24834048,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "source",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "scan": 1925900,
+        "symbols": 14934600
+      },
+      "peak": 24829952,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "source",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "scan": 1903300,
+        "symbols": 15056200
+      },
+      "peak": 24838144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "source",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "scan": 1867800,
+        "symbols": 14862200
+      },
+      "peak": 24838144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "source",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "scan": 1872900,
+        "symbols": 14864200
+      },
+      "peak": 24838144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "has": 38405200,
+        "miss": 33756700,
+        "get": 68352300
+      },
+      "peak": 39231488,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17180131328
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "has": 35573500,
+        "miss": 33898400,
+        "get": 61272400
+      },
+      "peak": 39227392,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17180131328
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "has": 53385100,
+        "miss": 54661700,
+        "get": 84797200
+      },
+      "peak": 39223296,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17180655616
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "has": 50232300,
+        "miss": 47032600,
+        "get": 85428000
+      },
+      "peak": 39223296,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17180655616
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "has": 48592300,
+        "miss": 51649400,
+        "get": 76533100
+      },
+      "peak": 39227392,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17181179904
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "has": 46742200,
+        "miss": 44745300,
+        "get": 86842500
+      },
+      "peak": 39219200,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17181179904
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "has": 37716300,
+        "miss": 41047600,
+        "get": 72361700
+      },
+      "peak": 39223296,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17181704192
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "has": 35671700,
+        "miss": 36414500,
+        "get": 60808900
+      },
+      "peak": 39227392,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17181704192
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "has": 32879500,
+        "miss": 36724000,
+        "get": 60833400
+      },
+      "peak": 39227392,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17182228480
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "has": 35761900,
+        "miss": 35348700,
+        "get": 61447700
+      },
+      "peak": 39227392,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17182228480
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "has": 35439900,
+        "miss": 33685300,
+        "get": 58968700
+      },
+      "peak": 39223296,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17182752768
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "has": 35560200,
+        "miss": 32497000,
+        "get": 58157000
+      },
+      "peak": 39227392,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17182752768
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "has": 36524600,
+        "miss": 33237600,
+        "get": 61624200
+      },
+      "peak": 39227392,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17183277056
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "has": 34566100,
+        "miss": 30976500,
+        "get": 60782500
+      },
+      "peak": 39227392,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17183277056
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "has": 35177500,
+        "miss": 33931600,
+        "get": 58559900
+      },
+      "peak": 39227392,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17183801344
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "has": 37268800,
+        "miss": 35192600,
+        "get": 59675800
+      },
+      "peak": 39223296,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17183801344
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 1,
+      "ns": {
+        "has": 34159900,
+        "miss": 32976200,
+        "get": 486318300
+      },
+      "peak": 157605888,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137441050624
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 1,
+      "ns": {
+        "has": 35446500,
+        "miss": 36523200,
+        "get": 489436700
+      },
+      "peak": 157605888,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137441050624
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 2,
+      "ns": {
+        "has": 34448700,
+        "miss": 31570600,
+        "get": 490256600
+      },
+      "peak": 157573120,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137445244928
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 2,
+      "ns": {
+        "has": 36725300,
+        "miss": 34632300,
+        "get": 469208700
+      },
+      "peak": 157573120,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137445244928
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 3,
+      "ns": {
+        "has": 37561100,
+        "miss": 35754300,
+        "get": 484133200
+      },
+      "peak": 157577216,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137449439232
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 3,
+      "ns": {
+        "has": 36432300,
+        "miss": 33321400,
+        "get": 487638500
+      },
+      "peak": 157573120,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137449439232
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 4,
+      "ns": {
+        "has": 37010800,
+        "miss": 32762600,
+        "get": 479570000
+      },
+      "peak": 157564928,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137453633536
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 4,
+      "ns": {
+        "has": 34607600,
+        "miss": 32070100,
+        "get": 474207800
+      },
+      "peak": 157577216,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137453633536
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 5,
+      "ns": {
+        "has": 35177400,
+        "miss": 31922800,
+        "get": 464204300
+      },
+      "peak": 157573120,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137457827840
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 5,
+      "ns": {
+        "has": 38011200,
+        "miss": 33867600,
+        "get": 500904900
+      },
+      "peak": 157573120,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137457827840
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 6,
+      "ns": {
+        "has": 36651500,
+        "miss": 35175700,
+        "get": 474721500
+      },
+      "peak": 157569024,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137462022144
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 6,
+      "ns": {
+        "has": 34185800,
+        "miss": 35234100,
+        "get": 463311400
+      },
+      "peak": 157573120,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137462022144
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 7,
+      "ns": {
+        "has": 33853300,
+        "miss": 35900600,
+        "get": 462528800
+      },
+      "peak": 157569024,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137466216448
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 7,
+      "ns": {
+        "has": 34533300,
+        "miss": 34813900,
+        "get": 520549000
+      },
+      "peak": 157573120,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137466216448
+      }
+    },
+    {
+      "version": "updated",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 8,
+      "ns": {
+        "has": 43152200,
+        "miss": 50283400,
+        "get": 688363500
+      },
+      "peak": 157503488,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137470410752
+      }
+    },
+    {
+      "version": "snapshot",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 8,
+      "ns": {
+        "has": 37225300,
+        "miss": 34175700,
+        "get": 484022300
+      },
+      "peak": 157503488,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137470410752
+      }
+    }
+  ]
+}

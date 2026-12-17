@@ -12,6 +12,7 @@
 //   Limit-B (已修复，Bug #28): ?? (Elvis) 支持 Throw 类型，Ok 解包返回值，Err 返回默认值
 //   Limit-C (Bug #29 已修复): 嵌套模式提取的 i32 值现已保留类型信息
 
+import std.io.Console.{println}
 var failures: i32 = 0
 var deferLog: str = ""
 
@@ -229,7 +230,7 @@ fun main(): void {
     }
     match lookup(0i32) {
         Ok(_) => check(false, "lookup(0) should fail")
-        Error(NotFound(_)) => check(false, "lookup(0) should be Timeout not NotFound")
+        Error(UserNotFound(_)) => check(false, "lookup(0) should be Timeout not UserNotFound")
         Error(Timeout(m)) => check(m == "timed out", "lookup(0) catches Timeout")
         Error(_) => check(false, "lookup(0) should match Timeout")
     }
@@ -331,7 +332,7 @@ fun main(): void {
 
     // ─── 13. 首次 throw 胜出（短路）───
     println("--- 13. First throw wins (short-circuit) ---")
-    fun firstThrow(): Throw<i32, Error> {
+    fun firstThrow(): Throw<i32, i32> {
         val a = throwI32(true)?
         val b = throwI32(true)?
         Ok(a + b)

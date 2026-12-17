@@ -1,6 +1,7 @@
 // 边缘异步测试：async await/channel/timer/并发完成
 // 覆盖 await/channel.recv 在 if 分支、else 分支、while 循环、嵌套 if-in-while 内的场景
 // （原 Bug #24 已于 2026-08-07 修复，分支子图内 await 现正常工作）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

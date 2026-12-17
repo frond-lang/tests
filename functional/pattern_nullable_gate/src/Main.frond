@@ -7,6 +7,7 @@
 //   2. 嵌套层:可空 field(Tree?)上的嵌套 ctor 子模式收到 null;
 //   3. 纯 null/变量模式混合形态;
 //   4. 非空值全部正常命中。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

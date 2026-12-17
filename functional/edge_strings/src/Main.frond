@@ -12,6 +12,7 @@
 //   - 转义序列边界（\0 \r \uXXXX \u{XXXX}）
 //   - 字符串比较的 Unicode 序
 //   - 超长插值（多段）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {
@@ -49,6 +50,14 @@ fun main(): void {
     check(mixed4[0] == 'a', "mixed4 [0] = a")
     check(mixed4[1] == '😀', "mixed4 [1] = 😀")
     check(mixed4[2] == 'b', "mixed4 [2] = b")
+
+    val slice_text = "A雪😀e\u0301Z"
+    check(slice_text[1..=2] == "雪😀", "inclusive slice across UTF-8 widths")
+    check(slice_text[4..5] == "\u0301", "slice can isolate a combining mark")
+    check(slice_text[2..99] == "😀e\u0301Z", "slice clamps end to codepoint count")
+    check(slice_text[3..3] == "", "equal bounds give an empty slice")
+    check(slice_text[8..7] == "", "reversed bounds past the end give an empty slice")
+    check("{slice_text[8..4]}" == "Err(SliceError(slice start 6 > end 4))", "reversed slice reports clamped bounds")
 
     // 辅助平面字符（数学符号 𝕏 = U+1D54F，4 字节 UTF-8）
     val math_sym = "𝕏"

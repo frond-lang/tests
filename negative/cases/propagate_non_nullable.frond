@@ -1,4 +1,5 @@
 // EXPECT: cannot be used on a non-nullable
+import std.io.Console.{println}
 fun main(): void {
     val x: i32 = 5
     val y = x?

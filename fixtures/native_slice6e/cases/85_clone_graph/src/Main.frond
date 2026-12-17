@@ -1,0 +1,42 @@
+// EXPECT-EXIT 0
+import std.core.mem
+
+type Link = Link(pub id: i32, pub next: Link?)
+type Pair = Pair(pub a: Link, pub b: Link)
+
+fun main(): i32 {
+    val root = Link(0, null)
+    var tail = root
+    var i = 1
+    while i <= 300 {
+        val child = Link(i, null)
+        tail.next = child
+        tail = child
+        i = i + 1
+    }
+    tail.next = root
+    val both = Pair(root, root)
+    val copy = Mem.clone(both)
+    copy.a.id = 99
+    if copy.b.id != 99 || root.id != 0 { return 1 }
+    var current = copy.b
+    i = 1
+    while i <= 300 {
+        current = current.next!
+        if current.id != i { return 2 }
+        i = i + 1
+    }
+    current.next!.id = 23
+    if copy.a.id != 23 || root.id != 0 { return 3 }
+    val arr = [root, root]
+    val other = arr.clone()
+    other[0].id = 77
+    if other[1].id != 77 || arr[1].id != 0 { return 4 }
+    val words = ["a", "b", "c"]
+    Mem.copy(words, 1, words, 0, 2)
+    if words[2] != "b" || words[1] != "a" { return 5 }
+    Mem.reverse([] as str[])
+    val zeros: u8[] = []
+    Mem.copy(zeros, 18446744073709551615usize, zeros, 99, 0)
+    0
+}

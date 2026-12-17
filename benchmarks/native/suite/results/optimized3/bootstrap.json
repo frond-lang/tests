@@ -1,0 +1,43 @@
+{
+  "src": "24b3afe0a2852292d042d2c8154a4905d2d5081253e477f4a35c96a53123031f",
+  "std": "b02d8bc018dad389bd1c662505e7f6c937d4e70ebe078efd059ded1a17fcee86",
+  "compiler": "14b50965f92ca65678ba974a0fa491b8a7173c8acaa3954098dc941c86b3eef5",
+  "snapshot": "bb7711b908d3b889878888621ab5a6dd5430551962210470f9d078b8873e0468",
+  "native": {
+    "generations": {
+      "1": {
+        "parent": "dd1d6d8d179d8291c0c5b65d046c17472e001cc17f6f348b086ae58009862b2f",
+        "time_ns": 12226571700,
+        "peak": 803266560,
+        "compiler": "03289b184e937a7278a9e170ccd920e3ae6481c87dc4cfa72b1464e5e4f29a1e",
+        "obj": "ff4ff8b3bff3f32840ced13a509f3f54e8159723be1c191ed37b47990beb319e"
+      },
+      "2": {
+        "parent": "03289b184e937a7278a9e170ccd920e3ae6481c87dc4cfa72b1464e5e4f29a1e",
+        "time_ns": 12305185900,
+        "peak": 865857536,
+        "compiler": "cd81898175bb7b80d9c093008d42192b6fb5b9c22b70f357b0e6105ada7cebbe",
+        "obj": "0361b4609379d22cfd236294e62bd97bcf79a903e6a4488ff9005f57d76afe59"
+      },
+      "3": {
+        "parent": "cd81898175bb7b80d9c093008d42192b6fb5b9c22b70f357b0e6105ada7cebbe",
+        "time_ns": 12198639700,
+        "peak": 726446080,
+        "compiler": "14b50965f92ca65678ba974a0fa491b8a7173c8acaa3954098dc941c86b3eef5",
+        "obj": "0361b4609379d22cfd236294e62bd97bcf79a903e6a4488ff9005f57d76afe59"
+      }
+    },
+    "check_sha256": "167082fad513fc279d0bac93e837cd11a1dddbd79d70322ce54498f83ee93607"
+  },
+  "rust": {
+    "host": "cefe14619bc035395ae6299cf1ca1fa997b79e62300bf16df5839a42f61da06c",
+    "seed": "1e6e8d2807209fe195ec85558f09b843983f42337176178b3e460a1df3033143",
+    "objects": {
+      "1": "61f9cf22e1125080097c2143ef0d8d21a9036e5ec4f0a35dfa13f54a479884f1",
+      "2": "0361b4609379d22cfd236294e62bd97bcf79a903e6a4488ff9005f57d76afe59",
+      "3": "0361b4609379d22cfd236294e62bd97bcf79a903e6a4488ff9005f57d76afe59"
+    },
+    "check_errors": 0
+  },
+  "rebuilt_from_snapshot": "0361b4609379d22cfd236294e62bd97bcf79a903e6a4488ff9005f57d76afe59"
+}

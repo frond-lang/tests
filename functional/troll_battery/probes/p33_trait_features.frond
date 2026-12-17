@@ -1,4 +1,5 @@
 // p33_trait_features.frond — trait 继承 + 关联类型 + turbofish + inline trait 测试
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

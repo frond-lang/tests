@@ -3,6 +3,7 @@
 // 已知 bug 绕过（见 BUG_REPORT.md）：
 //   Bug #19: 嵌套函数不能自递归 → 递归函数放顶层
 //   Bug #21: 超范围字面量静默退出 → 所有字面量加显式类型后缀
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

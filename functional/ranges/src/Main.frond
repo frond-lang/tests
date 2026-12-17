@@ -2,6 +2,7 @@
 // Bug #92: sema 曾要求操作数隐式 widen 到 i64，而 Bug #60 已删除隐式提升，
 // 导致 `0..5` 从未可用（"range operand must be integer"）。修复后任意整数类型
 // 操作数可用，IR 侧显式 widen 到 i64（RangeIterator 是 i64 迭代器，循环变量是 i64）。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

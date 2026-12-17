@@ -1,4 +1,5 @@
 // EXPECT: reserved for builtin modules
+import std.io.Console.{println}
 @internal
 fun helper(): i32 { 1 }
 fun main(): void { println("ok") }

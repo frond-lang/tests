@@ -1,0 +1,45 @@
+// Test-only std.os.Info extension. The runner supplies a detached std tree.
+pub fun check_bindings(): i32 {
+    val sample = "Aé中🎯"
+    if __str_utf8_decode_at(sample, 0) != 65 {
+        return 1
+    }
+    if __str_utf8_decode_at(sample, 1) != 233 {
+        return 2
+    }
+    if __str_utf8_decode_at(sample, 3) != 20013 {
+        return 3
+    }
+    if __str_utf8_decode_at(sample, 6) != 127919 {
+        return 4
+    }
+    if __str_utf8_decode_at(sample, 10) != -1 {
+        return 5
+    }
+    if __str_utf8_char_len_at(sample, 0) != 1 {
+        return 6
+    }
+    if __str_utf8_char_len_at(sample, 1) != 2 {
+        return 7
+    }
+    if __str_utf8_char_len_at(sample, 3) != 3 {
+        return 8
+    }
+    if __str_utf8_char_len_at(sample, 6) != 4 {
+        return 9
+    }
+    if __str_utf8_char_len_at(sample, 10) != 0 {
+        return 10
+    }
+    val arch = arch()
+    if arch != "x86_64" && arch != "aarch64" { return 1 }
+    val bytes = arch.bytes()
+    val exact: u8[] = [91u8, ..bytes.len()]
+    if __os_arch_into(exact) != -2 || exact[0] != 91u8 { return 2 }
+    val out: u8[] = [91u8, ..(bytes.len() + 1)]
+    if __os_arch_into(out) != bytes.len() as i64 { return 3 }
+    if out[bytes.len()] != 91u8 { return 4 }
+    if (out[0..bytes.len()] as str) != arch { return 5 }
+    if __stdout_write_raw("raw\n") != 0 { return 20 }
+    0
+}

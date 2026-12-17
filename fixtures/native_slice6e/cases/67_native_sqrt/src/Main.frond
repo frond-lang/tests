@@ -1,0 +1,28 @@
+// EXPECT-EXIT 0
+import std.math.Power
+
+// A local function with the same spelling must keep its own body.
+fun sqrt_f64_impl(x: f64): f64 { x + 1.0 }
+
+fun main(): i32 {
+    if sqrt_f64_impl(9.0) != 10.0 { return 1 }
+    if Power.sqrt(2.0) != 1.4142135623730951 { return 2 }
+    if Power.sqrt(2.0f32) != 1.4142135623730951f32 { return 3 }
+    if Power.sqrt(0.0) != 0.0 || Power.sqrt(0.0f32) != 0.0f32 { return 4 }
+    if 1.0 / Power.sqrt(-0.0) < 0.0 { return 5 }
+    if 1.0f32 / Power.sqrt(-0.0f32) < 0.0f32 { return 6 }
+    val negative = Power.sqrt(-1.0)
+    val negative32 = Power.sqrt(-4.0f32)
+    if negative == negative || negative32 == negative32 { return 7 }
+    val inf = 1.0 / 0.0
+    val inf32 = 1.0f32 / 0.0f32
+    if Power.sqrt(inf) != inf || Power.sqrt(inf32) != inf32 { return 8 }
+    val nan = Power.sqrt(0.0 / 0.0)
+    val nan32 = Power.sqrt(0.0f32 / 0.0f32)
+    if nan == nan || nan32 == nan32 { return 9 }
+    if Power.sqrt(0x1p-1074) != 0x1p-537 { return 10 }
+    if Power.sqrt(0x1p-148f32) != 0x1p-74f32 { return 11 }
+    if Power.sqrt(0x1p+1022) != 0x1p+511 { return 12 }
+    if Power.sqrt(0x1p+126f32) != 0x1p+63f32 { return 13 }
+    0
+}

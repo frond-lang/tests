@@ -1,6 +1,7 @@
 // str is immutable: a reference to a str element has no writable location,
 // so `&s[i]` must be rejected (it previously compiled to a snapshot cell).
 // EXPECT: cannot take a reference to a str element
+import std.io.Console.{println}
 fun main(): void {
     val s = "abc"
     val r = &s[0]

@@ -1,0 +1,44 @@
+// EXPECT-EXIT 0
+// Sibling closures share a var. Two calls of the factory have separate cells.
+type Step = (i32) -> i32
+
+fun make(n: i32): Step {
+    var total = n
+    fun inc(delta: i32): i32 { total += delta; total }
+    fun step(delta: i32): i32 {
+        fun nested(): i32 { inc(delta) + total }
+        nested()
+    }
+    step
+}
+
+fun grow(initial: str): () -> str {
+    var text = initial
+    fun append(): void { text = text + "a" }
+    fun get(): str { append(); text }
+    get
+}
+
+fun main(): i32 {
+    val f = make(10)
+    val g = make(1)
+    if f(2) != 24 || f(3) != 30 || g(1) != 4 { return 1 }
+
+    var n: i32? = null
+    fun assign(value: i32?): void { n = value }
+    fun read(): i32? { n }
+    if read() != null { return 2 }
+    assign(42)
+    if (read() ?? 0) != 42 { return 3 }
+    val replacement: i32? = 11
+    n = replacement
+    if (read() ?? 0) != 11 { return 4 }
+
+    val next = grow("0")
+    var i = 0
+    while i < 250 {
+        if next().len() != (i + 2) as usize { return 5 }
+        i += 1
+    }
+    0
+}

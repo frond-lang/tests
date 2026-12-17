@@ -1,0 +1,39 @@
+// EXPECT-EXIT 0
+type Item = Item(pub value: i32)
+type Boxed = Boxed(pub item: Item?)
+type Outer = Outer(pub inner: Boxed)
+val fixed: Item? = Item(37)
+var visits: i32 = 0
+
+fun visited(): bool {
+    visits = visits + 1
+    true
+}
+
+fun accepts(item: Item): bool { item.value == 37 }
+fun guarded(x: Item?): bool { null != x && accepts(x) && x!.value > 0 }
+fun absent_or(x: Item?): bool { x == null || accepts(x) || x.value < 0 }
+
+fun fields(obj: Outer): bool {
+    if obj.inner.item != null && obj.inner.item.value == 37 {
+        return accepts(obj.inner.item)
+    }
+    false
+}
+
+fun sum(x: Item?, y: Item?): i32 {
+    if x == null || y == null { 0 } else { x.value + y.value }
+}
+
+fun main(): i32 {
+    if guarded(null) || !guarded(Item(37)) || guarded(Item(1)) { return 1 }
+    if !absent_or(null) || !absent_or(Item(37)) || absent_or(Item(1)) { return 2 }
+    if fields(Outer(Boxed(null))) || !fields(Outer(Boxed(Item(37)))) { return 3 }
+    if sum(Item(37), Item(5)) != 42 || sum(null, Item(5)) != 0 { return 4 }
+    if fixed == null || !accepts(fixed) { return 5 }
+    val absent: Item? = null
+    val lhs = absent != null && visited()
+    val rhs = absent == null || visited()
+    if lhs || !rhs || visits != 0 { return 6 }
+    0
+}

@@ -2,6 +2,7 @@
 // (仅供 diff_load.sh;不进功能套件 — 它必须编译失败。)
 
 import DoesNotExist
+import std.io.Console.{println}
 
 fun main(): void {
     println("unreachable")

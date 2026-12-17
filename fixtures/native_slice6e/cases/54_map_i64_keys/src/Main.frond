@@ -1,6 +1,5 @@
 // EXPECT-EXIT 10
-// 切片 6f:i64 键(非 str 哈希路径:{"{k}"} itoa 插值 + normalize_zero
-// + bytes + fnv1a)+ values()。
+// i64 键直接混合哈希，值为字符串，覆盖 values() 和可空返回值。
 import std.collections.Map
 
 fun main(): i32 {

@@ -1525,18 +1525,19 @@
 
 ---
 
-## 语法限制（非 Bug，需文档说明）
+## 已知语法与类型限制
 
-这些是语言设计选择而非 bug，但需要文档明确说明：
+本节区分解析限制和类型系统限制。完整的表面语法见 [Frond 语言参考](../Frond/LANGUAGE.md)。以下内容按 2026-12-10 的 Rust 解析器和当前测试记录整理。
 
-| 限制 | 说明 | 绕过方式 |
-|------|------|---------|
-| 闭包不支持显式返回类型标注 | `fun(n: i32): i32 { ... }` 解析错误 | 省略返回类型 `fun(n: i32) { ... }` |
-| `T??` 双 nullable 被拒绝 | nullable 无 Some 构造器,"包装的 null"不可表示,嵌套无意义；静默折叠会让 Kotlin/TS 用户带着 Some(null) 的错误预期写代码 | 用单个 `?`；两级缺席用 ADT：`type Hit<T> = | Missing | Found(T?)`。泛型 `T?` 当 T:=X? 时在类型机器内部折叠（合法） |
-| for-in 不能直接迭代元素可空的数组 | 迭代协议以 null 为结束哨兵（`Iterator<T>.next() -> T?`），元素本身为 null 时无法与迭代结束区分（会在第一个 null 元素处提前终止，sema 已改为报错拦截） | 索引迭代：`var i: usize = 0; while i < arr.len() { val e = arr[i] ... }` 或 `for i in 0..arr.len()` |
-| 泛型 record/ADT 的字段类型不代入实例化类型参数 | `type Box<T> = Box(v: T)`，`b: Box<i32[]>` 后 `b.v.len()` 报 no method on type T——字段类型 T 不随类型实参替换（`T[]` 参数有 Array 特判所以可用） | 泛型函数内用 `T[]` 形态；或将字段值显式绑定到注解变量后再调方法；彻底解法是 trait 约束泛型（设计项） |
-| 命名 record 类型不支持 record extend `(...base, f: v)` | 命名 record 在类型系统中是 Type::Adt（字段走 field_id_map），extend 只支持匿名 record（Type::Record）；对命名 record 使用报 "record extend requires record type" | 用匿名 record `(x: 1, y: 2)` 做 extend，或显式重构 `Pt(base.x, 99)` |
-| 数组层不做 numeric widening | `try_widen_unify` 无 Array 分支，strict `unify` 递归比元素类型；`val x: i64[] = [1i32]` 报 mismatch（即便 i32→i64 可提升）。注：Throw/Nullable 包裹的 numeric 元素在 widening 分支内会提升，但数组层先失败，故 `Throw<i64,Error>[] = [Ok(1i32)]` 仍 mismatch | 数组元素类型与注解严格一致；需 widening 时逐元素显式转换 |
+| 限制 | 当前行为 |
+|------|---------|
+| Lambda 返回类型 | 必须显式标注，例如 `fun(n: i32): i32 { n + 1 }`。没有返回类型的 lambda 会被拒绝。旧版“闭包不支持显式返回类型”的记录已过时。 |
+| `T??` | 解析器接受双问号 token 作为两个 nullable 后缀，语义检查拒绝显式嵌套 nullable。泛型实例化后出现的内部嵌套与显式 `T??` 是不同情况。 |
+| `for` 迭代 | `for` 要求 `Iterator`。裸数组须写 `xs.iter()`，字符串使用 `str_iter(s)`。元素类型为 nullable 的迭代器也会被拒绝，因为 `null` 是迭代结束哨兵。 |
+| 固定数组长度 | `T[N]` 类型注解可解析，但当前类型检查器不校验值的实际长度。 |
+| 泛型聚合字段 | 既有记录指出，实例化后的泛型 record/ADT 字段类型替换存在限制。使用前应以 `edge_generics` 等用例确认具体类型形态。 |
+| 命名 record 扩展 | `(...base, field: value)` 目前用于匿名 record。命名 record 应通过构造器显式重建。 |
+| 数组数值 widening | 数组元素类型按严格类型统一，不沿用标量的数值 widening。需要转换时显式转换数组元素。 |
 
 ---
 

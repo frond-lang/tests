@@ -1,5 +1,6 @@
 // ── 边缘 channel 测试：大胆探测 channel 类型边界 ──
 // 目标：探测 channel 支持的类型种类、容量边界、交错收发、复杂值传递。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {
@@ -25,6 +26,8 @@ type Point = Point(x: i32, y: i32)
 type Meters = Meters(f64)
 type Shape = | Circle(f64) | Rect(f64, f64)
 type Cell = Cell(v: i32)
+type ChannelNode = ChannelNode(next: Channel<ChannelNode>)
+type AtomicNode = AtomicNode(next: Atomic<AtomicNode?>)
 
 fun main(): void {
     println("=== Edge Channels ===")
@@ -235,6 +238,50 @@ fun main(): void {
     check(chneg.recv() == 0i64, "i64 zero")
     check(chneg.recv() == -1i64, "i64 neg")
     check(chneg.recv() == 9999999999i64, "i64 large")
+
+    // ─── 17. 本地共享容器也拒绝会形成的环 ───
+    println("--- Local Shared Cycle Rejection ---")
+    val self_marker = channel<ChannelNode>(1)
+    val self_channel = channel<ChannelNode>(2)
+    self_channel.send(ChannelNode(self_marker))
+    match self_channel.send(ChannelNode(self_channel)) {
+        Ok(_) => {
+            check(false, "self channel cycle rejected")
+        },
+        Error(e) => {
+            check(e.message == "cyclic shared value", "self channel cycle rejected")
+        },
+    }
+    check(self_channel.recv() == ChannelNode(self_marker), "failed channel write leaves queue unchanged")
+
+    val cycle_target = channel<ChannelNode>(2)
+    val cycle_link = channel<ChannelNode>(2)
+    val cycle_marker = channel<ChannelNode>(1)
+    cycle_target.send(ChannelNode(cycle_marker))
+    match cycle_link.send(ChannelNode(cycle_target)) {
+        Ok(_) => check(true, "acyclic nested channel write accepted"),
+        Error(_) => check(false, "acyclic nested channel write accepted"),
+    }
+    match cycle_target.send(ChannelNode(cycle_link)) {
+        Ok(_) => {
+            check(false, "nested channel cycle rejected")
+        },
+        Error(e) => {
+            check(e.message == "cyclic shared value", "nested channel cycle rejected")
+        },
+    }
+    check(cycle_target.recv() == ChannelNode(cycle_marker), "failed nested write leaves queue unchanged")
+
+    val self_atomic: Atomic<AtomicNode?> = atomic(null)
+    match self_atomic.store(AtomicNode(self_atomic)) {
+        Ok(_) => {
+            check(false, "self atomic cycle rejected")
+        },
+        Error(e) => {
+            check(e.message == "cyclic shared value", "self atomic cycle rejected")
+        },
+    }
+    check(self_atomic.load() == null, "failed atomic write leaves value unchanged")
 
     summary()
 }

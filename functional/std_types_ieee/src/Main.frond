@@ -7,6 +7,7 @@
 // own f128 decimal literals (same algorithm, must match bit-for-bit).
 import std.core.types
 import std.math
+import std.io.Console.{println}
 
 fun ck(name: str, cond: bool): void {
     if !cond { println("FAIL " + name) }

@@ -1,4 +1,5 @@
 // p30_record_extend_toplevel.frond — 记录扩展测试（顶层类型）
+import std.io.Console.{println}
 type Pt = Pt(x: i32, y: i32)
 type Pt3 = Pt3(x: i32, y: i32, z: i32)
 

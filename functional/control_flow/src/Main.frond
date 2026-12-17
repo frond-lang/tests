@@ -1,5 +1,6 @@
 // 功能验证：控制流（if/else/match/while/break/块表达式）
 // 注意：defer 不执行仍是引擎 bug（参见 BUG_REPORT.md #10），本测试避开 defer。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

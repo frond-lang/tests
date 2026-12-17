@@ -2,6 +2,7 @@
 // (`.field`, `[idx]`, `as`) is a receiver grouping, not a wrapped condition:
 // must parse. `if (cond) {`-style full wraps stay rejected (negative case in
 // tests/negative). Engine fix: paren_wraps_full_condition postfix check.
+import std.io.Console.{println}
 type R = R(pub v: i64?)
 fun scan(xs: R[]): i64 {
     var hits: i64 = 0

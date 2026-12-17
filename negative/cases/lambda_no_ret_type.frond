@@ -1,4 +1,5 @@
 // EXPECT: expected ':' followed by return type in lambda
+import std.io.Console.{println}
 fun main(): void {
     val f = fun() { 1 }
     println("{f()}")

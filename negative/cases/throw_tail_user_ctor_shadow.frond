@@ -1,4 +1,5 @@
 // EXPECT: sync functions do not auto-wrap
+import std.io.Console.{println}
 type R = | Ok(i32?) | Err(str)
 
 fun leak(): Throw<i32?, R> { Ok(null) }

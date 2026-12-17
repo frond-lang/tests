@@ -1,4 +1,5 @@
 // 测试 u8 相等比较
+import std.io.Console.{println}
 fun main(): void {
     val b: u8 = 0x62u8  // 'b' = 98
 

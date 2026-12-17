@@ -1,0 +1,22 @@
+// EXPECT-EXIT 0
+// Real compiler-generated allocations, write barriers, roots and loop polls.
+// Keep the most recent 8192 samples alive while overwriting the ring.
+type Sample = Sample(pub sequence: usize, pub value: usize)
+
+fun main(): i32 {
+    val ring = [Sample(0, 0), ..8192]
+    var i: usize = 0
+    while i < 8000000 {
+        val slot = i & 8191
+        ring[slot] = Sample(i, i + 1)
+        i = i + 1
+    }
+    i = 0
+    while i < ring.len() {
+        val item = ring[i]
+        if item.sequence < 8000000 - 8192 || item.sequence >= 8000000 ||
+            (item.sequence & 8191) != i || item.value != item.sequence + 1 { return 1 }
+        i = i + 1
+    }
+    0
+}

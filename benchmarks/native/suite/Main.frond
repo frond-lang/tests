@@ -1,0 +1,333 @@
+import std.time.Instant
+import std.os.Proc
+import std.io.Fs
+import std.io.Path
+import std.collections.Map
+import std.collections.List
+import std.core.str.StringBuilder
+import std.math.Power
+import std.math.Trig
+import std.io.Console.{println}
+
+fun report(name: str, start: Instant, end: Instant, value: i64): void {
+    println("{name} {value} {end.ns() - start.ns()}")
+}
+
+fun fib(n: i32): i64 {
+    if n < 2 { n as i64 } else { fib(n - 1) + fib(n - 2) }
+}
+
+fun compute(seed: i64): void {
+    val a = [0.0, ..65536]
+    val b = [0.0, ..65536]
+    val c = [0.0, ..65536]
+    var i: usize = 0
+    while i < a.len() {
+        a[i] = (((i as i64 * 13 + seed) % 257) as f64) / 256.0
+        b[i] = (((i as i64 * 7 + seed) % 251) as f64) / 256.0
+        i = i + 1
+    }
+    val start = Instant.now()
+    i = 0
+    while i < 256 {
+        var k: usize = 0
+        while k < 256 {
+            val v = a[i * 256 + k]
+            var j: usize = 0
+            while j < 256 {
+                val p = i * 256 + j
+                c[p] = c[p] + v * b[k * 256 + j]
+                j = j + 1
+            }
+            k = k + 1
+        }
+        i = i + 1
+    }
+    val end = Instant.now()
+    var sum = 0.0
+    i = 0
+    while i < c.len() {
+        sum = sum + c[i]
+        i = i + 1
+    }
+    report("matrix", start, end, (sum * 65536.0) as i64)
+    val t0 = Instant.now()
+    var roots = 0.0
+    i = 0
+    while i < 524288 {
+        val idx = i & 65535
+        roots = roots + Power.sqrt(a[idx] + 0.5)
+        i = i + 1
+    }
+    val t1 = Instant.now()
+    var sins = 0.0
+    i = 0
+    while i < 524288 {
+        val idx = i & 65535
+        sins = sins + Trig.sin(a[idx] * 3.0)
+        i = i + 1
+    }
+    val t2 = Instant.now()
+    val f = fib(32 + ((seed % 2) as i32))
+    val t3 = Instant.now()
+    report("sqrt", t0, t1, (roots * 1000000.0) as i64)
+    report("sin", t1, t2, (sins * 1000000.0) as i64)
+    report("fib", t2, t3, f)
+}
+
+fun sorting(seed: i64): void {
+    var a = [0u32, ..262144]
+    var b = [0u32, ..262144]
+    var x = seed as u32
+    var i: usize = 0
+    while i < a.len() {
+        x = x ^ (x << 13u32)
+        x = x ^ (x >> 17u32)
+        x = x ^ (x << 5u32)
+        a[i] = x >> 1u32
+        i = i + 1
+    }
+    val start = Instant.now()
+    var width: usize = 1
+    while width < a.len() {
+        var left: usize = 0
+        while left < a.len() {
+            val mid = left + width
+            val end = mid + width
+            i = left
+            var j = mid
+            var k = left
+            while k < end {
+                if j == end || (i < mid && a[i] <= a[j]) {
+                    b[k] = a[i]
+                    i = i + 1
+                } else {
+                    b[k] = a[j]
+                    j = j + 1
+                }
+                k = k + 1
+            }
+            left = end
+        }
+        val tmp = a
+        a = b
+        b = tmp
+        width = width * 2
+    }
+    val finish = Instant.now()
+    var sum: i64 = 0
+    i = 0
+    while i < a.len() {
+        if i > 0 && a[i] < a[i - 1] { return }
+        sum = sum + (a[i] as i64) * ((i as i64 % 251) + 1)
+        i = i + 1
+    }
+    report("sort", start, finish, sum)
+}
+
+type Point = Point(pub x: i64, pub y: i64)
+
+fun containers(seed: i64): void {
+    val n: usize = 524288
+    val xs = List.empty<i64>()
+    val t0 = Instant.now()
+    var i: usize = 0
+    while i < n {
+        xs.push((i as i64) ^ seed)
+        i = i + 1
+    }
+    val t1 = Instant.now()
+    var sum: i64 = 0
+    i = 0
+    while i < n {
+        val pos = (i * 4099) & 524287
+        sum = sum + (xs.get(pos) ?? -1i64)
+        i = i + 1
+    }
+    val t2 = Instant.now()
+    report("push", t0, t1, xs.len() as i64)
+    report("list_get", t1, t2, sum)
+    val points = [Point(0, 0), ..n]
+    val t3 = Instant.now()
+    i = 0
+    while i < n {
+        points[i] = Point((i as i64) ^ seed, (i as i64) + seed)
+        i = i + 1
+    }
+    val t4 = Instant.now()
+    sum = 0
+    i = 0
+    while i < n {
+        val pos = (i * 4099) & 524287
+        val p = points[pos]
+        sum = sum + p.x * 3 + p.y
+        i = i + 1
+    }
+    val t5 = Instant.now()
+    report("record_new", t3, t4, points.len() as i64)
+    report("record_read", t4, t5, sum)
+}
+
+fun integers(seed: i64): void {
+    val m = Map.empty<i64, i64>()
+    val t0 = Instant.now()
+    var i: i64 = 0
+    while i < 32768 {
+        m.set(i * 31 + seed, i)
+        i = i + 1
+    }
+    val t1 = Instant.now()
+    var sum: i64 = 0
+    i = 0
+    while i < 131072 {
+        val pos = (i * 4099) & 32767
+        sum = sum + (m.get(pos * 31 + seed) ?? -1i64)
+        i = i + 1
+    }
+    val t2 = Instant.now()
+    report("int_set", t0, t1, m.len() as i64)
+    report("int_get", t1, t2, sum)
+}
+
+fun maps(seed: i64, repeats: i64): void {
+    val keys = ["", ..65536]
+    val missing = ["", ..65536]
+    val m = Map.empty<str, i64>()
+    var i: usize = 0
+    while i < keys.len() {
+        keys[i] = "symbol_{i}"
+        missing[i] = "absent_{i}"
+        m.set(keys[i], (i as i64) + seed)
+        i = i + 1
+    }
+    var hits: i64 = 0
+    var misses: i64 = 0
+    val t0 = Instant.now()
+    i = 0
+    while i < 524288 {
+        val pos = (i * 4099) & 65535
+        if m.has(keys[pos]) { hits = hits + 1 }
+        i = i + 1
+    }
+    val t1 = Instant.now()
+    i = 0
+    while i < 524288 {
+        val pos = (i * 4099) & 65535
+        misses = misses + (m.get(missing[pos]) ?? -1i64)
+        i = i + 1
+    }
+    val t2 = Instant.now()
+    var total: i64 = 0
+    i = 0
+    while i < (524288i64 * repeats) as usize {
+        val pos = (i * 4099) & 65535
+        total = total + (m.get(keys[pos]) ?? -1i64)
+        i = i + 1
+    }
+    val t3 = Instant.now()
+    report("has", t0, t1, hits)
+    report("miss", t1, t2, misses)
+    report("get", t2, t3, total)
+}
+
+fun text_build(seed: i64): void {
+    val parts = ["aB0x", "wire", "frnd", "path"]
+    var i: usize = 0
+    val t0 = Instant.now()
+    val builder = StringBuilder.new()
+    while i < 524288 {
+        val pos = (i + (seed as usize)) & 3
+        builder.append(parts[pos])
+        i = i + 1
+    }
+    val s = builder.to_str()
+    val t1 = Instant.now()
+    var small = ""
+    i = 0
+    while i < 4096 {
+        val pos = (i + (seed as usize)) & 3
+        small = small + parts[pos]
+        i = i + 1
+    }
+    val t2 = Instant.now()
+    report("builder", t0, t1, checksum(s.bytes()))
+    report("concat", t1, t2, checksum(small.bytes()))
+}
+
+fun checksum(b: u8[]): i64 {
+    var i: usize = 0
+    var h: i64 = 0
+    while i < b.len() {
+        h = (h * 31 + (b[i] as i64)) & 2147483647i64
+        i = i + 1
+    }
+    h
+}
+
+fun ident(c: u8): bool {
+    (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 95
+}
+
+fun scan(b: u8[], count: bool): i64 {
+    val m = Map.empty<str, i64>()
+    var i: usize = 0
+    var total: i64 = 0
+    while i < b.len() {
+        if ident(b[i]) {
+            val start = i
+            i = i + 1
+            while i < b.len() && (ident(b[i]) || (b[i] >= 48 && b[i] <= 57)) { i = i + 1 }
+            total = total + ((i - start) as i64) + 1
+            if count {
+                val key = (b[start..i]) as str
+                val n = (m.get(key) ?? 0i64) + 1
+                m.set(key, n)
+                total = total + n
+            }
+        } else {
+            i = i + 1
+        }
+    }
+    total + m.len() as i64
+}
+
+async fun files(mode: str): Async<Throw<i32, IOError>> {
+    val source = if mode == "source" { "source.bin" } else { "input.bin" }
+    val data = Fs.read_file_bytes(Path.from(source)).await()?
+    if mode == "source" {
+        val a = Instant.now()
+        val words = scan(data, false)
+        val b = Instant.now()
+        val freq = scan(data, true)
+        val c = Instant.now()
+        report("scan", a, b, words)
+        report("symbols", b, c, freq)
+    } else {
+        val dst = Path.from("output.bin")
+        val a = Instant.now()
+        Fs.write_file_bytes(dst, data).await()?
+        val b = Instant.now()
+        val read = Fs.read_file_bytes(dst).await()?
+        val c = Instant.now()
+        val hash = checksum(read)
+        val d = Instant.now()
+        report("write", a, b, data.len() as i64)
+        report("read", b, c, read.len() as i64)
+        report("hash", c, d, hash)
+    }
+    Ok(0)
+}
+
+async fun main(): Async<i32> {
+    val args = Proc.args()
+    val mode = args[0]
+    val seed = args[1].len() as i64
+    if mode == "compute" { compute(seed) }
+    if mode == "sort" { sorting(seed) }
+    if mode == "containers" { containers(seed) }
+    if mode == "integers" { integers(seed) }
+    if mode == "maps" { maps(seed, args[2].len() as i64) }
+    if mode == "text" { text_build(seed) }
+    if mode == "source" || mode == "io" { return files(mode).await() ?? 1 }
+    0
+}

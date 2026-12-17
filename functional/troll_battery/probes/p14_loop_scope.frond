@@ -1,4 +1,5 @@
 // 循环变量作用域:循环外是否可见
+import std.io.Console.{println}
 fun main(): void {
     var i: i32 = 0i32
     while i < 3i32 {

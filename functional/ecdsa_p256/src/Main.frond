@@ -3,6 +3,7 @@
 // keys, real signatures over random messages); every other case is the
 // same signature with a tampered digest, which must fail closed.
 import std.crypto.EcdsaP256
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

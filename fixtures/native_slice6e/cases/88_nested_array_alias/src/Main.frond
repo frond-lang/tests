@@ -1,0 +1,32 @@
+// EXPECT-EXIT 0
+// Generic construction must preserve the outer array even when its first
+// row is empty. A copy would miss later replacements through either alias.
+type View<T> = View(pub rows: T[][])
+type Item<T> = Item(pub value: T)
+type OptionalView<T> = OptionalView(pub rows: T[]?)
+
+fun view<T>(rows: T[][]): View<T> { View(rows) }
+fun optional<T>(row: T[]?): OptionalView<T> { OptionalView(row) }
+
+fun main(): i32 {
+    val empty: i64[] = []
+    val rows = [empty]
+    val numbers = view<i64>(rows)
+    rows[0] = [9i64]
+    if numbers.rows[0].len() != 1 || numbers.rows[0][0] != 9i64 { return 1 }
+    numbers.rows[0] = [12i64]
+    if rows[0][0] != 12i64 { return 2 }
+
+    val items: Item<str>[] = []
+    val table = [items]
+    val records = view<Item<str>>(table)
+    table[0] = [Item("shared")]
+    if records.rows[0].len() != 1 || records.rows[0][0].value != "shared" { return 3 }
+
+    val row = [5i64]
+    val present = optional<i64>(row)
+    row[0] = 7i64
+    if present.rows == null || present.rows![0] != 7i64 { return 4 }
+    if optional<i64>(null).rows != null { return 5 }
+    0
+}

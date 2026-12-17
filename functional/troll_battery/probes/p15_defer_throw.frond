@@ -1,4 +1,5 @@
 // defer 在 throw 时执行
+import std.io.Console.{println}
 var log: str = ""
 
 fun throwing(): Throw<void, Error> {

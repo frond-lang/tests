@@ -1,5 +1,6 @@
 // 功能验证：字符串（长度/索引/拼接/插值/转义/unicode）
 // 注意：非 ASCII 字符串的索引存在 bug，本测试仅使用 ASCII 索引
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

@@ -1,4 +1,5 @@
 // async 函数返回值:显式表达式 vs 调用
+import std.io.Console.{println}
 async fun retLit(): Async<i32> {
     42
 }

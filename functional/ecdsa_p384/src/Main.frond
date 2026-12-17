@@ -2,6 +2,7 @@
 // Vectors from the Python cryptography library (real signatures over
 // random messages, SHA-384); every other case tampers the digest.
 import std.crypto.EcdsaP384
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

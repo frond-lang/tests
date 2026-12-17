@@ -11,6 +11,8 @@ import std.io.Fs
 import std.io.Path
 import std.core.types.Str
 import Llvm
+import std.io.Console.{println}
+import std.ffi.FfiError
 
 var failures: i32 = 0
 
@@ -34,6 +36,7 @@ fun summary(): void {
 
 fun build_add(): Throw<void, FfiError> {
     val lib = Lib.embed("assets/llvm-native.bin")?
+    defer lib.close()
     Llvm.init_host_target(lib)?
 
     val ctx = Llvm.create_context(lib)?
@@ -85,10 +88,10 @@ fun build_add(): Throw<void, FfiError> {
         },
         Error(e) => check(false, "read back .s ({e})"),
     }
-    val obj = Fs.read_file_bytes(Path.from("out/bind_add.o")).await()?
-    check(obj.len() > 64, ".o non-trivial object emitted")
-
-    lib.close()
+    match Fs.read_file_bytes(Path.from("out/bind_add.o")).await() {
+        Ok(obj) => check(obj.len() > 64, ".o non-trivial object emitted"),
+        Error(e) => check(false, "read back .o ({e})"),
+    }
     Ok(void)
 }
 

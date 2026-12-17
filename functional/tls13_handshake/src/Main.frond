@@ -7,6 +7,7 @@ import std.os.Proc
 import std.core.types.Str
 import std.encoding.Hex
 import std.tls.Tls13
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

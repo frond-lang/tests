@@ -1,0 +1,10 @@
+// EXPECT-EXIT 0
+import std.os.Info
+
+fun main(): i32 {
+    val arch = Info.arch()
+    if arch != "x86_64" && arch != "aarch64" { return 1 }
+    if arch != Info.arch() || arch.bytes().len() != arch.len() { return 2 }
+    if Info.os_name() == "unknown" { return 3 }
+    0
+}

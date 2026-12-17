@@ -1,6 +1,7 @@
 // 功能验证：闭包（捕获/var共享/逃逸/独立性/高阶函数/函数类型）
 // 注意：当前实现中，闭包修改的 var 无法被 == 直接比较（引擎 bug），
 // 因此本测试中闭包返回修改后的值，通过返回值比较来验证。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

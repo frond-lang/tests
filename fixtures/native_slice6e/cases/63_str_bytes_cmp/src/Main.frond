@@ -1,0 +1,16 @@
+// EXPECT-EXIT 0
+import std.core.types.Str
+
+fun order(x: str, y: str, expected: i32): bool {
+    Str.bytes_cmp(x, y) == expected && Str.bytes_cmp(y, x) == -expected
+}
+
+fun main(): i32 {
+    if !order("", "", 0) || !order("", "a", -1) { return 1 }
+    if !order("abc", "abc", 0) || !order("abc", "abcde", -1) { return 2 }
+    if !order("abz", "ac", -1) || !order("é", "z", 1) { return 3 }
+    val x: u8[] = [97, 0, 122]
+    val y: u8[] = [97, 0, 97]
+    if !order(x as str, y as str, 1) || !order(x as str, x as str, 0) { return 4 }
+    0
+}

@@ -1,4 +1,5 @@
 // f64 越界强转 i32
+import std.io.Console.{println}
 fun main(): void {
     val big: f64 = 1e18
     val trunc: i32 = big as i32

@@ -1,0 +1,30 @@
+// EXPECT-EXIT 0
+type Item = Item(pub value: i64)
+type Cell<T> = Cell(pub value: T)
+type Row<T> = Row(pub data: T[])
+type Either = | Empty | Value(i64)
+
+var calls: i32 = 0
+
+fun counted(x: Either): Either {
+    calls = calls + 1
+    x
+}
+
+fun main(): i32 {
+    val a = [Cell(Item(9i64)), Cell(Item(11i64))]
+    val b = [Cell("x"), Cell("yz")]
+    val rows = [Row([Item(2i64), Item(3i64)])]
+    var i: usize = 0
+    while i < a.len() {
+        val item = a[i].value
+        if item.value != 9i64 + (i as i64) * 2i64 { return 1 }
+        if b[i].value.len() != i + 1 { return 2 }
+        if rows[0].data[i].value != 2i64 + (i as i64) { return 3 }
+        i = i + 1
+    }
+    if counted(Value(1i64)) == Empty || calls != 1 { return 4 }
+    if Empty != counted(Empty) || calls != 2 { return 5 }
+    if counted(Value(7i64)) == Value(8i64) || calls != 3 { return 6 }
+    0
+}

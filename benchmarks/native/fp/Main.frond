@@ -1,0 +1,86 @@
+import std.os.Proc
+import std.time.Instant
+import std.io.Console.{println}
+
+fun chain32(seed: f32): f32 {
+    var x = seed
+    var i = 0
+    while i < 10000000 {
+        x = x * 1.00000011920928955078125f32 + 0.00000011920928955078125f32
+        i = i + 1
+    }
+    x
+}
+
+fun chain64(seed: f64): f64 {
+    var x = seed
+    var i = 0
+    while i < 10000000 {
+        x = x * 1.00000011920928955078125 + 0.00000011920928955078125
+        i = i + 1
+    }
+    x
+}
+
+fun update32(x: f32[], y: f32[]): void {
+    var pass = 0
+    while pass < 128 {
+        var i: usize = 0
+        while i < y.len() {
+            y[i] = y[i] * 0.99609375f32 + x[i]
+            i = i + 1
+        }
+        pass = pass + 1
+    }
+}
+
+fun update64(x: f64[], y: f64[]): void {
+    var pass = 0
+    while pass < 128 {
+        var i: usize = 0
+        while i < y.len() {
+            y[i] = y[i] * 0.99609375 + x[i]
+            i = i + 1
+        }
+        pass = pass + 1
+    }
+}
+
+fun main(): void {
+    val seed = (Proc.args()[0].len() as f64) * 0.03125
+    val x32 = [0.0f32, ..262144]
+    val y32 = [seed as f32, ..262144]
+    val x64 = [0.0, ..262144]
+    val y64 = [seed, ..262144]
+    var i: usize = 0
+    while i < x64.len() {
+        val v = ((i & 1023) as f64) * 0.0009765625
+        x32[i] = v as f32
+        x64[i] = v
+        i = i + 1
+    }
+    val t0 = Instant.now()
+    val a = chain32(seed as f32)
+    val t1 = Instant.now()
+    val b = chain64(seed)
+    val t2 = Instant.now()
+    update32(x32, y32)
+    val t3 = Instant.now()
+    update64(x64, y64)
+    val t4 = Instant.now()
+
+    // Check both arrays after timing. Accumulate in f64 in index order.
+    var c = 0.0
+    var d = 0.0
+    i = 0
+    while i < y64.len() {
+        c = c + (y32[i] as f64)
+        d = d + y64[i]
+        i = i + 1
+    }
+    val ca = (a * 16777216.0f32) as i64
+    val cb = (b * 4503599627370496.0) as i64
+    val cc = (c * 536870912.0) as i64
+    val cd = (d * 536870912.0) as i64
+    println("{ca} {cb} {cc} {cd} {t1.ns() - t0.ns()} {t2.ns() - t1.ns()} {t3.ns() - t2.ns()} {t4.ns() - t3.ns()}")
+}

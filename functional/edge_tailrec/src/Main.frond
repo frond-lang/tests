@@ -1,4 +1,5 @@
 // 尾递归转迭代最简测试
+import std.io.Console.{println}
 fun simpleTail(n: i32): i32 {
     if n == 0 { 42 } else { simpleTail(n - 1) }
 }

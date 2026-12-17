@@ -1,4 +1,5 @@
 // W4c 捕获型 Gate 内联：含早 return / `?` 的纯小函数现在可被内联。
+import std.io.Console.{println}
 var failures: i32 = 0
 fun check(cond: bool, name: str): void {
     if cond {

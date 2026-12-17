@@ -1,4 +1,5 @@
 // 功能验证：数组（构造/索引/拼接/深拷贝/嵌套/字符串数组/变量索引迭代/.len()/for-in 迭代）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

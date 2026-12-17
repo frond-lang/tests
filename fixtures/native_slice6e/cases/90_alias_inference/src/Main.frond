@@ -1,0 +1,20 @@
+// EXPECT-EXIT 0
+// B can only be inferred from the callback's result. Its position in the
+// alias parameter list differs from its position in the function type.
+type Transform<B, A> = (A) -> B
+type Row<T> = T[]
+type Table<T> = Row<T>[]
+
+fun apply<T, U>(f: Transform<U, T>, x: T): U { f(x) }
+fun first<T>(table: Table<T>): T { table[0][0] }
+
+fun main(): i32 {
+    val result = apply(fun(n: i32): i64 { (n as i64) + 3i64 }, 7)
+    if result != 10i64 { return 1 }
+    val label = apply(fun(n: i64): str { "value={n}" }, result)
+    if label != "value=10" { return 2 }
+    val rows = [[13i64]]
+    if first(rows) != 13i64 { return 3 }
+    if first([[label]]) != "value=10" { return 4 }
+    0
+}

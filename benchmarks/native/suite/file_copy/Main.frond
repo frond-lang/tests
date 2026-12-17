@@ -1,0 +1,18 @@
+import std.io.File
+import std.io.Path
+import std.time.Instant
+import std.io.Console.{println}
+
+async fun sample(): Async<Throw<i32, IOError>> {
+    val src = File.open(Path.from("input.bin"), File.read_only()).await()?
+    val dst = File.open(Path.from("output.bin"), File.overwrite_mode()).await()?
+    val start = Instant.now()
+    val n = src.copy_to(dst).await()?
+    val elapsed = Instant.now().ns() - start.ns()
+    src.close().await()?
+    dst.close().await()?
+    println("{n} {elapsed}")
+    Ok(0)
+}
+
+async fun main(): Async<i32> { sample().await() ?? 1 }

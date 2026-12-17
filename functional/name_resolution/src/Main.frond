@@ -3,6 +3,7 @@
 
 import std.collections.List
 import std.json
+import std.io.Console.{println}
 
 import A
 import B

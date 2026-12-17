@@ -1,5 +1,6 @@
 // p20_record_extend.frond — 记录扩展 (RecordExtend) 专项测试
 // 验证 (...base, field: value) 和 (field: value, ...base, more: value) 语法
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

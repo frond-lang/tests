@@ -1,0 +1,45 @@
+// EXPECT-EXIT 0
+// Preserve the original result while earlier registrations run and allocate.
+var log: str = ""
+
+fun more(i: i32): Throw<bool, str> {
+    if i == 3 { throw "end {i}" }
+    Ok(i < 4)
+}
+
+fun condition(): Throw<str, str> {
+    defer { log = log + "a" }
+    var i = 0
+    while more(i)? {
+        val n = i
+        defer { log = log + "{n}" }
+        i = i + 1
+    }
+    defer { log = log + "bad" }
+    Ok("bad")
+}
+
+fun leave(fail: bool): Throw<str, str> {
+    defer { log = log + "b" }
+    for i in 1..4 {
+        if i == 3 {
+            if fail { throw "error {i}" }
+            return Ok("ok {i}")
+        }
+        defer { log = log + "{i}" }
+    }
+    defer { log = log + "bad" }
+    Ok("bad")
+}
+
+fun main(): i32 {
+    val end = match condition() { Ok(_) => "bad", Err(e) => e }
+    if end != "end 3" || log != "210a" { return 1 }
+    log = ""
+    val ok = match leave(false) { Ok(v) => v, Err(_) => "bad" }
+    if ok != "ok 3" || log != "21b" { return 2 }
+    log = ""
+    val err = match leave(true) { Ok(_) => "bad", Err(e) => e }
+    if err != "error 3" || log != "21b" { return 3 }
+    0
+}

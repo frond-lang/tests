@@ -8,6 +8,7 @@
 //   Bug #35: ADT 变体模式变量遮蔽函数参数 → 已修复（flow narrowing 跳过被遮蔽的 scrutinee fact）
 //   Bug #37: while 条件调用用户函数 hang  → 不在 while 条件中调用 match 函数
 //   Bug #38: &&/|| 不短路                 → guard 中不依赖 &&/|| 副作用
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

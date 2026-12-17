@@ -1,6 +1,7 @@
 // channel 在 async 间通信
+import std.io.Console.{println}
 async fun producer(ch: Channel<i32>): Async<void> {
-    ch.send(42)
+    match ch.send(42) { Ok(_) => {}, Error(_) => {} }
 }
 
 async fun consumer(ch: Channel<i32>): Async<i32> {

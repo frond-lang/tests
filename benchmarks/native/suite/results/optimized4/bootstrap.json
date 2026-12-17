@@ -1,0 +1,43 @@
+{
+  "src": "0606189963dc8986943e279854f52964dba6fa31a5bc066af437662e5bb771e4",
+  "std": "32bbf74f6340140eb81e38a2c0ae8d3d7e56614ee38a20ca970bc0612a42edf5",
+  "compiler": "4b0b0a2b4f3a38c32ec3521a1a6b4c63630c4748ba84ab15d846a1c613b5b512",
+  "snapshot": "46a3628ebf5c0f3ec8c27acf7ee15cea09e152ff80a0617f1f37755d77d6bff7",
+  "rebuilt_from_snapshot": "9c9a9fe5a7f8a175dfbd5cb7ea0eb46a32bc9a4e96595bd606890b1c532ccf85",
+  "native": {
+    "generations": {
+      "1": {
+        "parent": "14b50965f92ca65678ba974a0fa491b8a7173c8acaa3954098dc941c86b3eef5",
+        "time_ns": 12022400500,
+        "peak": 726278144,
+        "compiler": "254af53b95e1ce8eac1fe48cca2fa51a4b817f9f4de60cf843ab9fb25a5572f5",
+        "obj": "9a6e6b2db61e6efa1e01ffe71e9d7a40f8ff266429bd4b457878bc83b2763cfe"
+      },
+      "2": {
+        "parent": "254af53b95e1ce8eac1fe48cca2fa51a4b817f9f4de60cf843ab9fb25a5572f5",
+        "time_ns": 11940013900,
+        "peak": 725024768,
+        "compiler": "083dbdd04234cb82b24505e1993399246ad54f17e8bccc14ccd8451d4a2325e4",
+        "obj": "9c9a9fe5a7f8a175dfbd5cb7ea0eb46a32bc9a4e96595bd606890b1c532ccf85"
+      },
+      "3": {
+        "parent": "083dbdd04234cb82b24505e1993399246ad54f17e8bccc14ccd8451d4a2325e4",
+        "time_ns": 11872244900,
+        "peak": 713121792,
+        "compiler": "4b0b0a2b4f3a38c32ec3521a1a6b4c63630c4748ba84ab15d846a1c613b5b512",
+        "obj": "9c9a9fe5a7f8a175dfbd5cb7ea0eb46a32bc9a4e96595bd606890b1c532ccf85"
+      }
+    },
+    "check_sha256": "595ce4b4be9d6d39edd44629563bc1c92223d49f631daf7f2048561fada898c7"
+  },
+  "rust": {
+    "host": "134169f1386e7ddcd06f7fb39ec4ab58d3bb6018d48fab934cebe142c4f2ec49",
+    "seed": "088ec933842dbfd45ef6b1781d29fec0345f0074d92502e9caa42b3e5c8f49ad",
+    "objects": {
+      "1": "cb9e81ef1d6891e6824bb626420c1078f4579c2f99a84d6aea9b8025f36f71e9",
+      "2": "9c9a9fe5a7f8a175dfbd5cb7ea0eb46a32bc9a4e96595bd606890b1c532ccf85",
+      "3": "9c9a9fe5a7f8a175dfbd5cb7ea0eb46a32bc9a4e96595bd606890b1c532ccf85"
+    },
+    "check_errors": 0
+  }
+}

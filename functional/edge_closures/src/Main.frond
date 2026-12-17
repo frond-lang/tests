@@ -9,6 +9,7 @@
 //   Bug #37: while 条件调用用户函数 hang   → 不在 while 条件中调用闭包
 //   闭包不支持显式返回类型标注            → 省略返回类型
 //   类型别名与原始函数类型不等价 (#23)    → 直接使用 () -> i32 而非别名
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

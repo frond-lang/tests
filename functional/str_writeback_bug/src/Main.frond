@@ -2,6 +2,7 @@
 // 预期：result 应为 "XaXbXcX" (len=7)
 // 如果 bug 存在：if 分支内的追加丢失，result 只有 "XXXX" (len=4)
 
+import std.io.Console.{println}
 fun test_while_if_str(): str {
     var result: str = ""
     var i: i32 = 0

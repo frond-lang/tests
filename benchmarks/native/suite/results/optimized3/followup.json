@@ -1,0 +1,2896 @@
+{
+  "versions": {
+    "before": {
+      "compiler": "dd1d6d8d179d8291c0c5b65d046c17472e001cc17f6f348b086ae58009862b2f",
+      "std": "087cb97bb046b61e3e64d48386dc594cb55cb9248dac81c52b640900b40a72ca",
+      "obj": "ba3f2679d31ccbdfb5dff7d8f82ccad836e73b580c5fa7adf054596b074b6088"
+    },
+    "after": {
+      "compiler": "14b50965f92ca65678ba974a0fa491b8a7173c8acaa3954098dc941c86b3eef5",
+      "std": "b02d8bc018dad389bd1c662505e7f6c937d4e70ebe078efd059ded1a17fcee86",
+      "obj": "f0bc653c760d9e175f92928d87c69a53d60263dfaf9e8a8d26e37f34a2bf97be"
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2378300,
+        "list_get": 1328600,
+        "record_new": 2368200,
+        "record_read": 2349300
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755289600
+      }
+    },
+    {
+      "run": 1,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1862700,
+        "list_get": 1038700,
+        "record_new": 2139700,
+        "record_read": 2366500
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755289600
+      }
+    },
+    {
+      "run": 1,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2313500,
+        "sqrt": 618200,
+        "sin": 2174900,
+        "fib": 5715100
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268398691640,
+        "sqrt": 518493582299,
+        "sin": 346557965516,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 1,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2206300,
+        "sqrt": 617900,
+        "sin": 16986400,
+        "fib": 5920600
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268398691640,
+        "sqrt": 518493582299,
+        "sin": 346557965516,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 2,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1691000,
+        "list_get": 906800,
+        "record_new": 2132400,
+        "record_read": 2431100
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755813888
+      }
+    },
+    {
+      "run": 2,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2165300,
+        "list_get": 867700,
+        "record_new": 2318000,
+        "record_read": 2395500
+      },
+      "peak": 25919488,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755813888
+      }
+    },
+    {
+      "run": 2,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2117500,
+        "sqrt": 626000,
+        "sin": 16181700,
+        "fib": 3606000
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268399699238,
+        "sqrt": 518493604268,
+        "sin": 346558059251,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 2,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2423600,
+        "sqrt": 619600,
+        "sin": 2110600,
+        "fib": 3475500
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268399699238,
+        "sqrt": 518493604268,
+        "sin": 346558059251,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 3,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2111500,
+        "list_get": 941700,
+        "record_new": 2135400,
+        "record_read": 3485200
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756338176
+      }
+    },
+    {
+      "run": 3,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1808300,
+        "list_get": 998900,
+        "record_new": 2422700,
+        "record_read": 2698200
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756338176
+      }
+    },
+    {
+      "run": 3,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2325000,
+        "sqrt": 621500,
+        "sin": 2114600,
+        "fib": 5501100
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268400532521,
+        "sqrt": 518493626153,
+        "sin": 346558152961,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 3,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2242500,
+        "sqrt": 617700,
+        "sin": 16200000,
+        "fib": 7782900
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268400532521,
+        "sqrt": 518493626153,
+        "sin": 346558152961,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 4,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1661000,
+        "list_get": 893600,
+        "record_new": 2244200,
+        "record_read": 2635200
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756862464
+      }
+    },
+    {
+      "run": 4,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2165400,
+        "list_get": 898400,
+        "record_new": 2362500,
+        "record_read": 3846600
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756862464
+      }
+    },
+    {
+      "run": 4,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2781000,
+        "sqrt": 620800,
+        "sin": 16224800,
+        "fib": 3728000
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268401244174,
+        "sqrt": 518493647954,
+        "sin": 346558246631,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 4,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2658200,
+        "sqrt": 619900,
+        "sin": 2109800,
+        "fib": 3392800
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268401244174,
+        "sqrt": 518493647954,
+        "sin": 346558246631,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 5,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2170700,
+        "list_get": 864900,
+        "record_new": 2186700,
+        "record_read": 2342700
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757386752
+      }
+    },
+    {
+      "run": 5,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1649300,
+        "list_get": 876900,
+        "record_new": 2266800,
+        "record_read": 2367400
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757386752
+      }
+    },
+    {
+      "run": 5,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2396900,
+        "sqrt": 623700,
+        "sin": 2106500,
+        "fib": 5534700
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268402039540,
+        "sqrt": 518493669672,
+        "sin": 346558340250,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 5,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2017600,
+        "sqrt": 617900,
+        "sin": 16261200,
+        "fib": 5888500
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268402039540,
+        "sqrt": 518493669672,
+        "sin": 346558340250,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 6,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1719900,
+        "list_get": 858400,
+        "record_new": 2431600,
+        "record_read": 3591700
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757911040
+      }
+    },
+    {
+      "run": 6,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2295000,
+        "list_get": 1078500,
+        "record_new": 2365900,
+        "record_read": 2843700
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757911040
+      }
+    },
+    {
+      "run": 6,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2441000,
+        "sqrt": 620300,
+        "sin": 16191600,
+        "fib": 3520000
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268402789605,
+        "sqrt": 518493691310,
+        "sin": 346558433805,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 6,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2398900,
+        "sqrt": 620100,
+        "sin": 2114500,
+        "fib": 3430000
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268402789605,
+        "sqrt": 518493691310,
+        "sin": 346558433805,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 7,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2118100,
+        "list_get": 852100,
+        "record_new": 3052100,
+        "record_read": 2637200
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758435328
+      }
+    },
+    {
+      "run": 7,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1881900,
+        "list_get": 851800,
+        "record_new": 2585100,
+        "record_read": 2347700
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758435328
+      }
+    },
+    {
+      "run": 7,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2067400,
+        "sqrt": 619600,
+        "sin": 2122500,
+        "fib": 5486600
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268403591983,
+        "sqrt": 518493712866,
+        "sin": 346558527283,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 7,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2031600,
+        "sqrt": 617800,
+        "sin": 16231800,
+        "fib": 5974800
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268403591983,
+        "sqrt": 518493712866,
+        "sin": 346558527283,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 8,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1695000,
+        "list_get": 1005000,
+        "record_new": 2762600,
+        "record_read": 3071800
+      },
+      "peak": 25935872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758959616
+      }
+    },
+    {
+      "run": 8,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2481800,
+        "list_get": 1016000,
+        "record_new": 2204700,
+        "record_read": 2426400
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758959616
+      }
+    },
+    {
+      "run": 8,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2154300,
+        "sqrt": 620000,
+        "sin": 16239100,
+        "fib": 3699600
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268404413567,
+        "sqrt": 518493734343,
+        "sin": 346558620670,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 8,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2668800,
+        "sqrt": 620800,
+        "sin": 2108100,
+        "fib": 3446900
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268404413567,
+        "sqrt": 518493734343,
+        "sin": 346558620670,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 9,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2185800,
+        "list_get": 895900,
+        "record_new": 2345600,
+        "record_read": 2710900
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549759483904
+      }
+    },
+    {
+      "run": 9,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1659400,
+        "list_get": 892400,
+        "record_new": 2404000,
+        "record_read": 3446800
+      },
+      "peak": 25935872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549759483904
+      }
+    },
+    {
+      "run": 9,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2599100,
+        "sqrt": 620000,
+        "sin": 2106000,
+        "fib": 5556000
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268405254357,
+        "sqrt": 518493755741,
+        "sin": 346558713955,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 9,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2685100,
+        "sqrt": 644300,
+        "sin": 16344300,
+        "fib": 5682900
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268405254357,
+        "sqrt": 518493755741,
+        "sin": 346558713955,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 10,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1772000,
+        "list_get": 887200,
+        "record_new": 2236600,
+        "record_read": 2687200
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760008192
+      }
+    },
+    {
+      "run": 10,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2137800,
+        "list_get": 841100,
+        "record_new": 2169000,
+        "record_read": 2358900
+      },
+      "peak": 25919488,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760008192
+      }
+    },
+    {
+      "run": 10,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2263500,
+        "sqrt": 617500,
+        "sin": 16236000,
+        "fib": 3601700
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268406102531,
+        "sqrt": 518493777061,
+        "sin": 346558807124,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 10,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2118200,
+        "sqrt": 622200,
+        "sin": 2138600,
+        "fib": 3455700
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268406102531,
+        "sqrt": 518493777061,
+        "sin": 346558807124,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 11,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2311800,
+        "list_get": 1227700,
+        "record_new": 2517400,
+        "record_read": 3011300
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760532480
+      }
+    },
+    {
+      "run": 11,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1886400,
+        "list_get": 1216700,
+        "record_new": 2286900,
+        "record_read": 2339800
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760532480
+      }
+    },
+    {
+      "run": 11,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2333700,
+        "sqrt": 620600,
+        "sin": 2114000,
+        "fib": 6019500
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268406969911,
+        "sqrt": 518493798304,
+        "sin": 346558900165,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 11,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2436200,
+        "sqrt": 621200,
+        "sin": 16179100,
+        "fib": 5628300
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268406969911,
+        "sqrt": 518493798304,
+        "sin": 346558900165,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 12,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1638900,
+        "list_get": 874000,
+        "record_new": 2148100,
+        "record_read": 2566300
+      },
+      "peak": 25935872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761056768
+      }
+    },
+    {
+      "run": 12,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2122700,
+        "list_get": 873200,
+        "record_new": 2446500,
+        "record_read": 3810100
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761056768
+      }
+    },
+    {
+      "run": 12,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2582000,
+        "sqrt": 627700,
+        "sin": 17236800,
+        "fib": 3598000
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268407921004,
+        "sqrt": 518493819471,
+        "sin": 346558993064,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 12,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2495300,
+        "sqrt": 625600,
+        "sin": 2103400,
+        "fib": 3386800
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268407921004,
+        "sqrt": 518493819471,
+        "sin": 346558993064,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 13,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2423900,
+        "list_get": 885800,
+        "record_new": 2319400,
+        "record_read": 2492000
+      },
+      "peak": 25919488,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761581056
+      }
+    },
+    {
+      "run": 13,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1671500,
+        "list_get": 865000,
+        "record_new": 2143500,
+        "record_read": 2346100
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761581056
+      }
+    },
+    {
+      "run": 13,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2273700,
+        "sqrt": 676600,
+        "sin": 2114000,
+        "fib": 5718900
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268408826796,
+        "sqrt": 518493840562,
+        "sin": 346559085810,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 13,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2203200,
+        "sqrt": 618900,
+        "sin": 16100500,
+        "fib": 5864800
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268408826796,
+        "sqrt": 518493840562,
+        "sin": 346559085810,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 14,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1669300,
+        "list_get": 853100,
+        "record_new": 2423400,
+        "record_read": 3743000
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762105344
+      }
+    },
+    {
+      "run": 14,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2306700,
+        "list_get": 1058400,
+        "record_new": 2372800,
+        "record_read": 2601600
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762105344
+      }
+    },
+    {
+      "run": 14,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2154200,
+        "sqrt": 617500,
+        "sin": 16327100,
+        "fib": 3775500
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268409784901,
+        "sqrt": 518493861579,
+        "sin": 346559178388,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 14,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2485200,
+        "sqrt": 621200,
+        "sin": 2124100,
+        "fib": 3389400
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268409784901,
+        "sqrt": 518493861579,
+        "sin": 346559178388,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 15,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2147000,
+        "list_get": 878300,
+        "record_new": 2200900,
+        "record_read": 2298900
+      },
+      "peak": 25919488,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762629632
+      }
+    },
+    {
+      "run": 15,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1669000,
+        "list_get": 836300,
+        "record_new": 2188200,
+        "record_read": 2361200
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762629632
+      }
+    },
+    {
+      "run": 15,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2268900,
+        "sqrt": 617600,
+        "sin": 2105900,
+        "fib": 5517800
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268410762212,
+        "sqrt": 518493882521,
+        "sin": 346559270788,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 15,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2531500,
+        "sqrt": 620700,
+        "sin": 16527800,
+        "fib": 5911200
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268410762212,
+        "sqrt": 518493882521,
+        "sin": 346559270788,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 16,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1643000,
+        "list_get": 1244700,
+        "record_new": 2462000,
+        "record_read": 3084800
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763153920
+      }
+    },
+    {
+      "run": 16,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2332100,
+        "list_get": 1100800,
+        "record_new": 2247900,
+        "record_read": 2353100
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763153920
+      }
+    },
+    {
+      "run": 16,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2324700,
+        "sqrt": 620900,
+        "sin": 16155000,
+        "fib": 3617200
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268411758729,
+        "sqrt": 518493903391,
+        "sin": 346559362995,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 16,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2526300,
+        "sqrt": 621100,
+        "sin": 2125700,
+        "fib": 3379300
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268411758729,
+        "sqrt": 518493903391,
+        "sin": 346559362995,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 17,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2218400,
+        "list_get": 851300,
+        "record_new": 2267200,
+        "record_read": 2340400
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763678208
+      }
+    },
+    {
+      "run": 17,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1659800,
+        "list_get": 853000,
+        "record_new": 2170200,
+        "record_read": 2471100
+      },
+      "peak": 25935872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763678208
+      }
+    },
+    {
+      "run": 17,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2281100,
+        "sqrt": 617500,
+        "sin": 2118700,
+        "fib": 5561800
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268412440095,
+        "sqrt": 518493924188,
+        "sin": 346559454997,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 17,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2283800,
+        "sqrt": 673900,
+        "sin": 16104600,
+        "fib": 5756400
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268412440095,
+        "sqrt": 518493924188,
+        "sin": 346559454997,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 18,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1834900,
+        "list_get": 1061700,
+        "record_new": 2714900,
+        "record_read": 3220400
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549764202496
+      }
+    },
+    {
+      "run": 18,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2201800,
+        "list_get": 931600,
+        "record_new": 2484600,
+        "record_read": 2966100
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549764202496
+      }
+    },
+    {
+      "run": 18,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2021100,
+        "sqrt": 617500,
+        "sin": 16332400,
+        "fib": 3675700
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268413140667,
+        "sqrt": 518493944914,
+        "sin": 346559546782,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 18,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2283500,
+        "sqrt": 618100,
+        "sin": 2149500,
+        "fib": 3390300
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268413140667,
+        "sqrt": 518493944914,
+        "sin": 346559546782,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 19,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2304200,
+        "list_get": 914300,
+        "record_new": 2544500,
+        "record_read": 2316100
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549764726784
+      }
+    },
+    {
+      "run": 19,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1754200,
+        "list_get": 868300,
+        "record_new": 2413900,
+        "record_read": 2873100
+      },
+      "peak": 25935872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549764726784
+      }
+    },
+    {
+      "run": 19,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2313900,
+        "sqrt": 619800,
+        "sin": 2117700,
+        "fib": 5616100
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268413924952,
+        "sqrt": 518493965569,
+        "sin": 346559638337,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 19,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2137800,
+        "sqrt": 620500,
+        "sin": 16417000,
+        "fib": 6022500
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268413924952,
+        "sqrt": 518493965569,
+        "sin": 346559638337,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 20,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 2146200,
+        "list_get": 1052400,
+        "record_new": 2248300,
+        "record_read": 2450900
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549765251072
+      }
+    },
+    {
+      "run": 20,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2249700,
+        "list_get": 949300,
+        "record_new": 2286600,
+        "record_read": 2554000
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549765251072
+      }
+    },
+    {
+      "run": 20,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2326500,
+        "sqrt": 618800,
+        "sin": 16151100,
+        "fib": 3637200
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268414716621,
+        "sqrt": 518493986154,
+        "sin": 346559729650,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 20,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2199900,
+        "sqrt": 629200,
+        "sin": 2118000,
+        "fib": 3433600
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268414716621,
+        "sqrt": 518493986154,
+        "sin": 346559729650,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 21,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2141000,
+        "list_get": 882900,
+        "record_new": 2056100,
+        "record_read": 3313800
+      },
+      "peak": 25919488,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549765775360
+      }
+    },
+    {
+      "run": 21,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1687400,
+        "list_get": 931200,
+        "record_new": 2188400,
+        "record_read": 4076000
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549765775360
+      }
+    },
+    {
+      "run": 21,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2565100,
+        "sqrt": 928200,
+        "sin": 2123900,
+        "fib": 5501700
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268415507918,
+        "sqrt": 518494006669,
+        "sin": 346559820707,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 21,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2172500,
+        "sqrt": 618000,
+        "sin": 16500500,
+        "fib": 5774400
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268415507918,
+        "sqrt": 518494006669,
+        "sin": 346559820707,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 22,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1730100,
+        "list_get": 927900,
+        "record_new": 2057700,
+        "record_read": 2792200
+      },
+      "peak": 25935872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549766299648
+      }
+    },
+    {
+      "run": 22,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2218300,
+        "list_get": 863800,
+        "record_new": 2446000,
+        "record_read": 4047100
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549766299648
+      }
+    },
+    {
+      "run": 22,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2273800,
+        "sqrt": 678000,
+        "sin": 16211200,
+        "fib": 3590500
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268416318421,
+        "sqrt": 518494027115,
+        "sin": 346559911496,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 22,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2416200,
+        "sqrt": 619000,
+        "sin": 2169800,
+        "fib": 3494000
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268416318421,
+        "sqrt": 518494027115,
+        "sin": 346559911496,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 23,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2678300,
+        "list_get": 1184200,
+        "record_new": 2349900,
+        "record_read": 2862100
+      },
+      "peak": 25919488,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549766823936
+      }
+    },
+    {
+      "run": 23,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1849600,
+        "list_get": 882100,
+        "record_new": 2030400,
+        "record_read": 2640500
+      },
+      "peak": 25935872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549766823936
+      }
+    },
+    {
+      "run": 23,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2586500,
+        "sqrt": 621500,
+        "sin": 2109400,
+        "fib": 5503600
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268417200815,
+        "sqrt": 518494047494,
+        "sin": 346560002006,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 23,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2225800,
+        "sqrt": 618100,
+        "sin": 16302100,
+        "fib": 5911800
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268417200815,
+        "sqrt": 518494047494,
+        "sin": 346560002006,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 24,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1894600,
+        "list_get": 1038300,
+        "record_new": 2958600,
+        "record_read": 3423500
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549767348224
+      }
+    },
+    {
+      "run": 24,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2305900,
+        "list_get": 1111300,
+        "record_new": 2202800,
+        "record_read": 2304100
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549767348224
+      }
+    },
+    {
+      "run": 24,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2403600,
+        "sqrt": 622400,
+        "sin": 16163300,
+        "fib": 3578600
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268418037908,
+        "sqrt": 518494067805,
+        "sin": 346560092223,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 24,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2342100,
+        "sqrt": 620900,
+        "sin": 2111300,
+        "fib": 3435700
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268418037908,
+        "sqrt": 518494067805,
+        "sin": 346560092223,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 25,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2134000,
+        "list_get": 856800,
+        "record_new": 2193400,
+        "record_read": 2395000
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755289600
+      }
+    },
+    {
+      "run": 25,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1681000,
+        "list_get": 847100,
+        "record_new": 2393000,
+        "record_read": 2625600
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755289600
+      }
+    },
+    {
+      "run": 25,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2378800,
+        "sqrt": 624000,
+        "sin": 2107700,
+        "fib": 5471600
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268398691640,
+        "sqrt": 518493582299,
+        "sin": 346557965516,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 25,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2056200,
+        "sqrt": 676700,
+        "sin": 16165400,
+        "fib": 5624300
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268398691640,
+        "sqrt": 518493582299,
+        "sin": 346557965516,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 26,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1642100,
+        "list_get": 859100,
+        "record_new": 2428600,
+        "record_read": 3825200
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755813888
+      }
+    },
+    {
+      "run": 26,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2271000,
+        "list_get": 985300,
+        "record_new": 2616800,
+        "record_read": 3314500
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755813888
+      }
+    },
+    {
+      "run": 26,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2537800,
+        "sqrt": 624400,
+        "sin": 16417400,
+        "fib": 3718200
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268399699238,
+        "sqrt": 518493604268,
+        "sin": 346558059251,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 26,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2347200,
+        "sqrt": 648500,
+        "sin": 2209500,
+        "fib": 3386500
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268399699238,
+        "sqrt": 518493604268,
+        "sin": 346558059251,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 27,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2290500,
+        "list_get": 1327400,
+        "record_new": 2759800,
+        "record_read": 2785100
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756338176
+      }
+    },
+    {
+      "run": 27,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 2046500,
+        "list_get": 1081200,
+        "record_new": 2241100,
+        "record_read": 2326500
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756338176
+      }
+    },
+    {
+      "run": 27,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2549500,
+        "sqrt": 618300,
+        "sin": 2114800,
+        "fib": 5488500
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268400532521,
+        "sqrt": 518493626153,
+        "sin": 346558152961,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 27,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2028900,
+        "sqrt": 617600,
+        "sin": 16352400,
+        "fib": 5874300
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268400532521,
+        "sqrt": 518493626153,
+        "sin": 346558152961,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 28,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1628100,
+        "list_get": 868100,
+        "record_new": 2320000,
+        "record_read": 2866000
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756862464
+      }
+    },
+    {
+      "run": 28,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2257000,
+        "list_get": 923700,
+        "record_new": 2078600,
+        "record_read": 4471600
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756862464
+      }
+    },
+    {
+      "run": 28,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2228800,
+        "sqrt": 656200,
+        "sin": 16104600,
+        "fib": 3686200
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268401244174,
+        "sqrt": 518493647954,
+        "sin": 346558246631,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 28,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2456200,
+        "sqrt": 617600,
+        "sin": 2116100,
+        "fib": 3399700
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268401244174,
+        "sqrt": 518493647954,
+        "sin": 346558246631,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 29,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2122000,
+        "list_get": 931600,
+        "record_new": 2209100,
+        "record_read": 3637900
+      },
+      "peak": 25919488,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757386752
+      }
+    },
+    {
+      "run": 29,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1687400,
+        "list_get": 983000,
+        "record_new": 2636200,
+        "record_read": 4029100
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757386752
+      }
+    },
+    {
+      "run": 29,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2634400,
+        "sqrt": 622700,
+        "sin": 2136100,
+        "fib": 5467100
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268402039540,
+        "sqrt": 518493669672,
+        "sin": 346558340250,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 29,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2597300,
+        "sqrt": 621000,
+        "sin": 16195100,
+        "fib": 5882300
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268402039540,
+        "sqrt": 518493669672,
+        "sin": 346558340250,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 30,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1702000,
+        "list_get": 842900,
+        "record_new": 2356400,
+        "record_read": 2377800
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757911040
+      }
+    },
+    {
+      "run": 30,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2154200,
+        "list_get": 863500,
+        "record_new": 2044800,
+        "record_read": 2384800
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757911040
+      }
+    },
+    {
+      "run": 30,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2043000,
+        "sqrt": 618200,
+        "sin": 16133300,
+        "fib": 3595700
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268402789605,
+        "sqrt": 518493691310,
+        "sin": 346558433805,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 30,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2156200,
+        "sqrt": 797400,
+        "sin": 2102800,
+        "fib": 3495500
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268402789605,
+        "sqrt": 518493691310,
+        "sin": 346558433805,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 31,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2205900,
+        "list_get": 888500,
+        "record_new": 2484200,
+        "record_read": 3116300
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758435328
+      }
+    },
+    {
+      "run": 31,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1715200,
+        "list_get": 904500,
+        "record_new": 1998800,
+        "record_read": 3045600
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758435328
+      }
+    },
+    {
+      "run": 31,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2564300,
+        "sqrt": 620800,
+        "sin": 2185600,
+        "fib": 5506200
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268403591983,
+        "sqrt": 518493712866,
+        "sin": 346558527283,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 31,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2704600,
+        "sqrt": 625900,
+        "sin": 16229900,
+        "fib": 5945400
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268403591983,
+        "sqrt": 518493712866,
+        "sin": 346558527283,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 32,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1850200,
+        "list_get": 1079300,
+        "record_new": 3118900,
+        "record_read": 3035300
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758959616
+      }
+    },
+    {
+      "run": 32,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2460200,
+        "list_get": 1234800,
+        "record_new": 2435300,
+        "record_read": 2549600
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758959616
+      }
+    },
+    {
+      "run": 32,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2538000,
+        "sqrt": 949400,
+        "sin": 16645400,
+        "fib": 3572100
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268404413567,
+        "sqrt": 518493734343,
+        "sin": 346558620670,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 32,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2490000,
+        "sqrt": 622200,
+        "sin": 2111500,
+        "fib": 3390100
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268404413567,
+        "sqrt": 518493734343,
+        "sin": 346558620670,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 33,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2146600,
+        "list_get": 893100,
+        "record_new": 2299500,
+        "record_read": 2339600
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549759483904
+      }
+    },
+    {
+      "run": 33,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1696500,
+        "list_get": 887000,
+        "record_new": 2313400,
+        "record_read": 2592100
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549759483904
+      }
+    },
+    {
+      "run": 33,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2290100,
+        "sqrt": 620600,
+        "sin": 2167600,
+        "fib": 5519400
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268405254357,
+        "sqrt": 518493755741,
+        "sin": 346558713955,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 33,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2663500,
+        "sqrt": 622000,
+        "sin": 16146900,
+        "fib": 5705800
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268405254357,
+        "sqrt": 518493755741,
+        "sin": 346558713955,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 34,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1721600,
+        "list_get": 890100,
+        "record_new": 2452600,
+        "record_read": 4099400
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760008192
+      }
+    },
+    {
+      "run": 34,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2276900,
+        "list_get": 1035500,
+        "record_new": 2626100,
+        "record_read": 3088300
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760008192
+      }
+    },
+    {
+      "run": 34,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2695800,
+        "sqrt": 620700,
+        "sin": 16248600,
+        "fib": 3581500
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268406102531,
+        "sqrt": 518493777061,
+        "sin": 346558807124,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 34,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2655400,
+        "sqrt": 622200,
+        "sin": 2437000,
+        "fib": 4372400
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268406102531,
+        "sqrt": 518493777061,
+        "sin": 346558807124,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 35,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2775900,
+        "list_get": 954000,
+        "record_new": 2275100,
+        "record_read": 2637500
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760532480
+      }
+    },
+    {
+      "run": 35,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1740200,
+        "list_get": 894700,
+        "record_new": 2039100,
+        "record_read": 2466400
+      },
+      "peak": 25935872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760532480
+      }
+    },
+    {
+      "run": 35,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2189400,
+        "sqrt": 618400,
+        "sin": 2107500,
+        "fib": 5481900
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268406969911,
+        "sqrt": 518493798304,
+        "sin": 346558900165,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 35,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2533500,
+        "sqrt": 623300,
+        "sin": 16160200,
+        "fib": 5731200
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268406969911,
+        "sqrt": 518493798304,
+        "sin": 346558900165,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 36,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1639600,
+        "list_get": 866300,
+        "record_new": 2448900,
+        "record_read": 3183300
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761056768
+      }
+    },
+    {
+      "run": 36,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2103500,
+        "list_get": 879900,
+        "record_new": 2036400,
+        "record_read": 3205300
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761056768
+      }
+    },
+    {
+      "run": 36,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2036700,
+        "sqrt": 619500,
+        "sin": 16180800,
+        "fib": 3626600
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268407921004,
+        "sqrt": 518493819471,
+        "sin": 346558993064,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 36,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2519100,
+        "sqrt": 620900,
+        "sin": 2153600,
+        "fib": 3496700
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268407921004,
+        "sqrt": 518493819471,
+        "sin": 346558993064,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 37,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2106700,
+        "list_get": 844500,
+        "record_new": 2752100,
+        "record_read": 3653000
+      },
+      "peak": 25919488,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761581056
+      }
+    },
+    {
+      "run": 37,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1749200,
+        "list_get": 1050300,
+        "record_new": 2402400,
+        "record_read": 3180600
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761581056
+      }
+    },
+    {
+      "run": 37,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2281700,
+        "sqrt": 625400,
+        "sin": 2114300,
+        "fib": 5464800
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268408826796,
+        "sqrt": 518493840562,
+        "sin": 346559085810,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 37,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2557800,
+        "sqrt": 621300,
+        "sin": 16192600,
+        "fib": 5774600
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268408826796,
+        "sqrt": 518493840562,
+        "sin": 346559085810,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 38,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1897700,
+        "list_get": 906000,
+        "record_new": 2527800,
+        "record_read": 2299300
+      },
+      "peak": 25935872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762105344
+      }
+    },
+    {
+      "run": 38,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2102700,
+        "list_get": 855400,
+        "record_new": 2308300,
+        "record_read": 2326500
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762105344
+      }
+    },
+    {
+      "run": 38,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2531600,
+        "sqrt": 620700,
+        "sin": 16220600,
+        "fib": 3584000
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268409784901,
+        "sqrt": 518493861579,
+        "sin": 346559178388,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 38,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2274400,
+        "sqrt": 617600,
+        "sin": 2100700,
+        "fib": 3390100
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268409784901,
+        "sqrt": 518493861579,
+        "sin": 346559178388,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 39,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2110900,
+        "list_get": 859400,
+        "record_new": 2205700,
+        "record_read": 2467400
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762629632
+      }
+    },
+    {
+      "run": 39,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1628700,
+        "list_get": 857600,
+        "record_new": 2229800,
+        "record_read": 2697500
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762629632
+      }
+    },
+    {
+      "run": 39,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2500300,
+        "sqrt": 617600,
+        "sin": 2107800,
+        "fib": 5490700
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268410762212,
+        "sqrt": 518493882521,
+        "sin": 346559270788,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 39,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2040600,
+        "sqrt": 617600,
+        "sin": 16275400,
+        "fib": 5867100
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268410762212,
+        "sqrt": 518493882521,
+        "sin": 346559270788,
+        "fib": 3524578
+      }
+    },
+    {
+      "run": 40,
+      "version": "after",
+      "mode": "containers",
+      "ns": {
+        "push": 1694300,
+        "list_get": 850100,
+        "record_new": 2714000,
+        "record_read": 3930400
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763153920
+      }
+    },
+    {
+      "run": 40,
+      "version": "before",
+      "mode": "containers",
+      "ns": {
+        "push": 2317100,
+        "list_get": 1067300,
+        "record_new": 2638000,
+        "record_read": 2600400
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763153920
+      }
+    },
+    {
+      "run": 40,
+      "version": "before",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2494500,
+        "sqrt": 622500,
+        "sin": 16184000,
+        "fib": 3607600
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268411758729,
+        "sqrt": 518493903391,
+        "sin": 346559362995,
+        "fib": 2178309
+      }
+    },
+    {
+      "run": 40,
+      "version": "after",
+      "mode": "compute",
+      "ns": {
+        "matrix": 2609800,
+        "sqrt": 630600,
+        "sin": 2107600,
+        "fib": 3396100
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268411758729,
+        "sqrt": 518493903391,
+        "sin": 346559362995,
+        "fib": 2178309
+      }
+    }
+  ]
+}

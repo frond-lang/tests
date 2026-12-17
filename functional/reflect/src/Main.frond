@@ -7,6 +7,9 @@
 // Note: in Frond, `type Point = Point(x: i32, y: i32)` is a single-constructor ADT
 // (kind == "Adt"), not a record literal.
 
+import std.io.Console.{println}
+import std.core.reflect.Reflect
+import std.core.types.Str
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {
@@ -28,6 +31,10 @@ fun summary(): void {
 }
 
 type Point = Point(x: i32, y: i32)
+type Coordinates = (x: i32, y: i32)
+type Distance = Distance(i32)
+type Pair = Pair(i32, i32)
+type Chain = Chain(value: i32, next: Chain?)
 
 type Shape =
     | Circle(f64)
@@ -45,6 +52,13 @@ fun main(): void {
     check(p.field_name(1) == "y", "Point field_name(1) == y")
     check(p.size() == 8, "Point size() == 8 (two i32)")
     check(p.alignment() == 4, "Point alignment() == 4")
+    val coords = Coordinates(3, 4)
+    check(coords.constructor() == "Coordinates", "record constructor omits module path")
+    check(coords.field_name(2) == "", "out-of-bounds field name")
+    val distance = Distance(3)
+    check(distance.constructor() == "Distance", "newtype constructor")
+    check(distance.field_name(0) == "_0", "newtype field")
+    check(Pair(1, 2).field_name(1) == "_", "single-constructor unnamed field")
 
     // ── trait Value: value operations ───────────────────────────────
     check(p.repr() == "Point(x: 3, y: 4)", "Point repr()")
@@ -64,8 +78,22 @@ fun main(): void {
     val c = Shape.Circle(2.0)
     check(c.type_name() == "Shape", "ADT type_name()")
     check(c.constructor() == "Circle", "ADT constructor() == Circle")
+    check(c.field_name(0) == "", "qualified positional field")
+    check(Circle(2.0).field_name(0) == "_", "unqualified unnamed field")
     check(c.kind() == "Adt", "ADT kind() == Adt")
     check(c.repr() == "Circle(2)", "ADT repr()")
+
+    var chain = Chain(0, null)
+    var depth = 1
+    while depth <= 130 {
+        chain = Chain(depth, chain)
+        depth = depth + 1
+    }
+    check(Str.contains(chain.repr(), "Chain(value: 0, next: null)"),
+        "recursive repr preserves values deeper than 128 levels")
+    var cycle_node = Chain(999, null)
+    cycle_node.next = cycle_node
+    check(cycle_node.repr() == "Chain(value: 999, next: ...)", "recursive repr marks a value cycle")
 
     val e = Shape.Empty
     check(e.constructor() == "Empty", "ADT Empty constructor()")

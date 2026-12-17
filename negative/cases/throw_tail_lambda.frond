@@ -1,4 +1,5 @@
 // EXPECT: sync functions do not auto-wrap
+import std.io.Console.{println}
 type E = | E(str)
 
 fun main(): void {

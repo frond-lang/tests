@@ -1,4 +1,5 @@
 // EXPECT: declares return type 'Async' but its tail evaluates to
+import std.io.Console.{println}
 type Box = Box(v: i32)
 impl Box {
     fun go(): Async<i32> {

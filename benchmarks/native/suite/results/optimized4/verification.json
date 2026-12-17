@@ -1,0 +1,188 @@
+{
+  "compiler": "4b0b0a2b4f3a38c32ec3521a1a6b4c63630c4748ba84ab15d846a1c613b5b512",
+  "src": "0606189963dc8986943e279854f52964dba6fa31a5bc066af437662e5bb771e4",
+  "std": "32bbf74f6340140eb81e38a2c0ae8d3d7e56614ee38a20ca970bc0612a42edf5",
+  "host": "134169f1386e7ddcd06f7fb39ec4ab58d3bb6018d48fab934cebe142c4f2ec49",
+  "functional": {
+    "collections": {
+      "count": 97,
+      "passed": true,
+      "rc": 0
+    },
+    "hash": {
+      "count": 59,
+      "passed": true,
+      "rc": 0
+    },
+    "mem": {
+      "count": 125,
+      "passed": true,
+      "rc": 0
+    },
+    "core_module": {
+      "count": 54,
+      "passed": true,
+      "rc": 0
+    },
+    "str_module": {
+      "count": 46,
+      "passed": true,
+      "rc": 0
+    },
+    "edge_string_interp": {
+      "count": 90,
+      "passed": true,
+      "rc": 0
+    },
+    "edge_strings": {
+      "count": 80,
+      "passed": true,
+      "rc": 0
+    },
+    "fs": {
+      "count": 26,
+      "passed": true,
+      "rc": 0
+    },
+    "edge_path": {
+      "count": 33,
+      "passed": true,
+      "rc": 0
+    },
+    "nullable": {
+      "count": 39,
+      "passed": true,
+      "rc": 0
+    },
+    "edge_nullable_deep": {
+      "count": 69,
+      "passed": true,
+      "rc": 0
+    },
+    "mixed_types": {
+      "count": 18,
+      "passed": true,
+      "rc": 0
+    },
+    "edge_arrays": {
+      "count": 109,
+      "passed": true,
+      "rc": 0
+    },
+    "arrays": {
+      "count": 63,
+      "passed": true,
+      "rc": 0
+    },
+    "cast": {
+      "count": 87,
+      "passed": true,
+      "rc": 0
+    },
+    "cast_f128": {
+      "count": 28,
+      "passed": true,
+      "rc": 0
+    },
+    "edge_match": {
+      "count": 99,
+      "passed": true,
+      "rc": 0
+    },
+    "edge_numeric": {
+      "count": 150,
+      "passed": true,
+      "rc": 0
+    },
+    "inline_capture": {
+      "count": 11,
+      "passed": true,
+      "rc": 0
+    },
+    "map_field_crosstalk": {
+      "count": 3,
+      "passed": true,
+      "rc": 0
+    },
+    "reflect": {
+      "count": 27,
+      "passed": true,
+      "rc": 0
+    },
+    "ref_write": {
+      "count": 30,
+      "passed": true,
+      "rc": 0
+    },
+    "str_writeback_bug": {
+      "count": 0,
+      "passed": true,
+      "rc": 0
+    },
+    "time": {
+      "count": 33,
+      "passed": true,
+      "rc": 0
+    }
+  },
+  "checks": {
+    "host": {
+      "rc": 0,
+      "result": [
+        "host 11/11 passed"
+      ]
+    },
+    "check_native": {
+      "rc": 0,
+      "result": [
+        "O0 84/84 passed",
+        "O1 84/84 passed",
+        "O2 84/84 passed"
+      ]
+    },
+    "check_arrays": {
+      "rc": 0,
+      "result": [
+        "O0 valid updates passed, shorter input trapped",
+        "O1 valid updates passed, shorter input trapped",
+        "O2 valid updates passed, shorter input trapped",
+        "update32 vector widths ['4'], bounds trap present",
+        "update64 vector widths ['2'], bounds trap present"
+      ]
+    },
+    "check_sqrt": {
+      "rc": 0,
+      "result": [
+        "checked 1024 positive finite samples per precision"
+      ]
+    },
+    "check_bytes": {
+      "rc": 0,
+      "result": [
+        "O0 all 6 invalid operations trapped",
+        "O1 all 6 invalid operations trapped",
+        "O2 all 6 invalid operations trapped",
+        "verified guarded byte loads, internal comparison and both concat paths"
+      ]
+    },
+    "check_trig": {
+      "rc": 0,
+      "result": [
+        "sin32 {'max_ulp': 0.0, 'at': '0x1.0000000000000p-149'}",
+        "cos32 {'max_ulp': 0.0, 'at': '0x1.0000000000000p-149'}",
+        "tan32 {'max_ulp': 0.0, 'at': '0x1.0000000000000p-149'}",
+        "sin64 {'max_ulp': 1.0, 'at': '-0x1.921fb54442d1cp-1'}",
+        "cos64 {'max_ulp': 1.0, 'at': '-0x1.ffffffffffffep+1023'}",
+        "tan64 {'max_ulp': 1.0, 'at': '-0x1.ffffffffffffep+1023'}"
+      ]
+    },
+    "check_imports": {
+      "rc": 0,
+      "result": [
+        "suite passed 7263fc910301ef2f09c6230e492f98373f018aa8ab8651e47fff6f88587255e4",
+        "math passed 6be181fa1e27c3626f3ede548b62813a74194b370f621786e6c0d746c2f70a21",
+        "maps passed 8bc29f9b2d263a502619fe382c681687439e77959f288f6d269686d8522a56f0"
+      ]
+    }
+  }
+}

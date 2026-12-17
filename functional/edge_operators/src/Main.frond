@@ -8,6 +8,7 @@
 //   Bug #30: &&/|| 在 while 条件中 stuck → 本测试不在 while 条件中用 &&/||（用 if 表达式）
 //   Bug #37: while 条件中调用用户函数 hang → 用内联条件
 import std.core
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

@@ -1,4 +1,5 @@
 // EXPECT: return type mismatch: body evaluates to a nullable value
+import std.io.Console.{println}
 fun leak(): i32 {
     val x: i32? = 42
     x

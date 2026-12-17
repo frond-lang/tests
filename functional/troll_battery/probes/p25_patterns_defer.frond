@@ -1,4 +1,5 @@
 // p25_patterns_defer.frond — 位置模式 + or-pattern深组合 + match控制流 + defer赋值 专项测试
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

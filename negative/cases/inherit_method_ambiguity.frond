@@ -1,5 +1,6 @@
 // 两基同名方法未覆写:调用点歧义,必须覆写消歧。
 // EXPECT: ambiguous inherited method 'm'
+import std.io.Console.{println}
 type M1 = M1(a: i32) {
     fun m(): i32 { 1 }
 }

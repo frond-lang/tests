@@ -1,0 +1,9608 @@
+{
+  "versions": {
+    "before": {
+      "compiler": "dd1d6d8d179d8291c0c5b65d046c17472e001cc17f6f348b086ae58009862b2f",
+      "map": "5d7253dfec8b3a02e21290454b77390ef28ceb3c688edfa6786d3ac1c43894ee",
+      "std": "087cb97bb046b61e3e64d48386dc594cb55cb9248dac81c52b640900b40a72ca",
+      "str_raw": "534f3e9b0ac41d1c589e7e791acd5a6955a0ee9a6f57d422731a583a6022774b",
+      "base": "e154be0059bb7ab48a8992dc39e61e1b1e06a71924bb8b6c946a1aeabbec1f10",
+      "fp": "96f279c5e9b143184f38e19b4db9a4a1b0d19c182b09cfe7f384e1afe8442dea",
+      "suite": "ba3f2679d31ccbdfb5dff7d8f82ccad836e73b580c5fa7adf054596b074b6088",
+      "copies": "e3b88596a2b36a7f595f5d4494a84e2969e723580a2a3702207ded9ed4c2100f"
+    },
+    "after": {
+      "compiler": "14b50965f92ca65678ba974a0fa491b8a7173c8acaa3954098dc941c86b3eef5",
+      "map": "fbf674e851e05dc6055774878caefc4c29abf484ab905ad337aa920e93b628fe",
+      "std": "b02d8bc018dad389bd1c662505e7f6c937d4e70ebe078efd059ded1a17fcee86",
+      "str_raw": "534f3e9b0ac41d1c589e7e791acd5a6955a0ee9a6f57d422731a583a6022774b",
+      "base": "2f42cd961a4847da3a5865fd88782521a921bb8b8c1c47b5cf7b8e7ce2f90122",
+      "fp": "8cd6ffb116ab013d9e64f97a7b161a2f50aff6ede9b063789f18a61fe410b735",
+      "suite": "f0bc653c760d9e175f92928d87c69a53d60263dfaf9e8a8d26e37f34a2bf97be",
+      "copies": "6cd3a0bdddf3cead89e6dece1af34834719b4c49184cd90f0f5bf57b50d47d3c"
+    }
+  },
+  "corpus": "2341ea71902c800dc3a313579d8d4d7a1f922ebef4a661a9e9e8f5a3f0117d00",
+  "runs": [
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "int_set": 3097300,
+        "int_get": 809000
+      },
+      "peak": 8884224,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "int_set": 429700,
+        "int_get": 381600
+      },
+      "peak": 6512640,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "mix": 11832200,
+        "array": 1526900,
+        "str_set": 1728200,
+        "str_get": 11012400
+      },
+      "peak": 15466496,
+      "checks": {
+        "mix": 455775947,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "mix": 11814800,
+        "array": 1543700,
+        "str_set": 7991900,
+        "str_get": 18518600
+      },
+      "peak": 19623936,
+      "checks": {
+        "mix": 455775947,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "has": 22664900,
+        "miss": 20687100,
+        "get": 21533100
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17180131328
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "has": 12318400,
+        "miss": 8009400,
+        "get": 11570900
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17180131328
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 1,
+      "ns": {
+        "has": 11309600,
+        "miss": 8449200,
+        "get": 92779300
+      },
+      "peak": 13905920,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137441050624
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 1,
+      "ns": {
+        "has": 21697900,
+        "miss": 23476400,
+        "get": 180468500
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137441050624
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "scan": 1867900,
+        "symbols": 9592400
+      },
+      "peak": 19234816,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "scan": 1871800,
+        "symbols": 4857100
+      },
+      "peak": 11530240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "matrix": 2468600,
+        "sqrt": 620800,
+        "sin": 2107000,
+        "fib": 5611500
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268398691640,
+        "sqrt": 518493582299,
+        "sin": 346557965516,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "matrix": 2535300,
+        "sqrt": 632600,
+        "sin": 16219000,
+        "fib": 5720500
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268398691640,
+        "sqrt": 518493582299,
+        "sin": 346557965516,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "push": 2250700,
+        "list_get": 882400,
+        "record_new": 2629200,
+        "record_read": 3687500
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755289600
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "push": 1945100,
+        "list_get": 999600,
+        "record_new": 2316800,
+        "record_read": 3049200
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755289600
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "chain32": 13954400,
+        "chain64": 13795800,
+        "array32": 3222400,
+        "array64": 9287700
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 40790352,
+        "chain64": 10794696796082446,
+        "array32": 7094538833629440,
+        "array64": 7094538841887940
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "chain32": 14227300,
+        "chain64": 14302900,
+        "array32": 3312600,
+        "array64": 8767300
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 40790352,
+        "chain64": 10794696796082446,
+        "array32": 7094538833629440,
+        "array64": 7094538841887940
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "copies": 41783100
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17180131328
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "copies": 26930800
+      },
+      "peak": 13365248,
+      "checks": {
+        "copies": 17180131328
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "builder": 2189800,
+        "concat": 24600
+      },
+      "peak": 13377536,
+      "checks": {
+        "builder": 1449787392,
+        "concat": 1940706304
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "builder": 14601100,
+        "concat": 8896600
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 1449787392,
+        "concat": 1940706304
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "write": 8963600,
+        "read": 13795900,
+        "hash": 5433400
+      },
+      "peak": 135008256,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "write": 8221600,
+        "read": 8380100,
+        "hash": 5384000
+      },
+      "peak": 22126592,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "sort": 16172600
+      },
+      "peak": 7020544,
+      "checks": {
+        "sort": 35423883049348304
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 1,
+      "ns": {
+        "sort": 16500700
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35423883049348304
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "int_set": 385800,
+        "int_get": 269100
+      },
+      "peak": 6508544,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "int_set": 2611800,
+        "int_get": 720000
+      },
+      "peak": 8871936,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "mix": 11885400,
+        "array": 1702300,
+        "str_set": 6518600,
+        "str_get": 13258900
+      },
+      "peak": 19628032,
+      "checks": {
+        "mix": 940483994,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "mix": 11851400,
+        "array": 1519300,
+        "str_set": 1628400,
+        "str_get": 7825000
+      },
+      "peak": 15466496,
+      "checks": {
+        "mix": 940483994,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "has": 6987900,
+        "miss": 5348900,
+        "get": 7407900
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17180655616
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "has": 15182300,
+        "miss": 13636800,
+        "get": 14550700
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17180655616
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 2,
+      "ns": {
+        "has": 14402300,
+        "miss": 13811700,
+        "get": 109773800
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137445244928
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 2,
+      "ns": {
+        "has": 8336800,
+        "miss": 5072700,
+        "get": 60918000
+      },
+      "peak": 13905920,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137445244928
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "scan": 1899000,
+        "symbols": 5117700
+      },
+      "peak": 11526144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "scan": 1895500,
+        "symbols": 8729700
+      },
+      "peak": 19234816,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "matrix": 2272500,
+        "sqrt": 617600,
+        "sin": 16310500,
+        "fib": 3530100
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268399699238,
+        "sqrt": 518493604268,
+        "sin": 346558059251,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "matrix": 2267400,
+        "sqrt": 617500,
+        "sin": 2117100,
+        "fib": 3469400
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268399699238,
+        "sqrt": 518493604268,
+        "sin": 346558059251,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "push": 1729300,
+        "list_get": 880800,
+        "record_new": 2536600,
+        "record_read": 3673800
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755813888
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "push": 2342000,
+        "list_get": 1094600,
+        "record_new": 2332600,
+        "record_read": 2442200
+      },
+      "peak": 25919488,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549755813888
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "chain32": 13922800,
+        "chain64": 13904000,
+        "array32": 2697400,
+        "array64": 9110900
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 42794048,
+        "chain64": 11258281536185974,
+        "array32": 7097203768336896,
+        "array64": 7097203781384829
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "chain32": 14038200,
+        "chain64": 13948300,
+        "array32": 2724400,
+        "array64": 8961000
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 42794048,
+        "chain64": 11258281536185974,
+        "array32": 7097203768336896,
+        "array64": 7097203781384829
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "copies": 12465000
+      },
+      "peak": 13357056,
+      "checks": {
+        "copies": 17180655616
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "copies": 23859400
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17180655616
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "builder": 14624800,
+        "concat": 9618200
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 1701445632,
+        "concat": 264950784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "builder": 2181900,
+        "concat": 23900
+      },
+      "peak": 13373440,
+      "checks": {
+        "builder": 1701445632,
+        "concat": 264950784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "write": 2405900,
+        "read": 6078900,
+        "hash": 5441900
+      },
+      "peak": 22130688,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "write": 6418400,
+        "read": 14079300,
+        "hash": 5418200
+      },
+      "peak": 135012352,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "sort": 16236300
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35480580404485781
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 2,
+      "ns": {
+        "sort": 16590000
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35480580404485781
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "int_set": 3017200,
+        "int_get": 734200
+      },
+      "peak": 8876032,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "int_set": 381300,
+        "int_get": 268600
+      },
+      "peak": 6508544,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "mix": 11940400,
+        "array": 1523100,
+        "str_set": 1808800,
+        "str_get": 7189800
+      },
+      "peak": 15458304,
+      "checks": {
+        "mix": 589574993,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "mix": 11971200,
+        "array": 1496400,
+        "str_set": 7742200,
+        "str_get": 12110700
+      },
+      "peak": 19628032,
+      "checks": {
+        "mix": 589574993,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "has": 14992800,
+        "miss": 15204700,
+        "get": 14232400
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17181179904
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "has": 9007800,
+        "miss": 5360000,
+        "get": 7081500
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17181179904
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 3,
+      "ns": {
+        "has": 7799600,
+        "miss": 5166300,
+        "get": 58631500
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137449439232
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 3,
+      "ns": {
+        "has": 13868700,
+        "miss": 13819100,
+        "get": 113471400
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137449439232
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "scan": 1930000,
+        "symbols": 9317100
+      },
+      "peak": 19226624,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "scan": 1950200,
+        "symbols": 4909600
+      },
+      "peak": 11530240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "matrix": 2095000,
+        "sqrt": 617700,
+        "sin": 2115900,
+        "fib": 5475800
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268400532521,
+        "sqrt": 518493626153,
+        "sin": 346558152961,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "matrix": 2170600,
+        "sqrt": 619400,
+        "sin": 16320100,
+        "fib": 5901100
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268400532521,
+        "sqrt": 518493626153,
+        "sin": 346558152961,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "push": 2153100,
+        "list_get": 865900,
+        "record_new": 2316200,
+        "record_read": 3278000
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756338176
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "push": 1666000,
+        "list_get": 874600,
+        "record_new": 2740500,
+        "record_read": 3910600
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756338176
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "chain32": 13798800,
+        "chain64": 13955600,
+        "array32": 2784500,
+        "array64": 9919100
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 44767840,
+        "chain64": 11721866276290364,
+        "array32": 7099868734724608,
+        "array64": 7099868720881567
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "chain32": 13918000,
+        "chain64": 13932400,
+        "array32": 2998800,
+        "array64": 9766600
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 44767840,
+        "chain64": 11721866276290364,
+        "array32": 7099868734724608,
+        "array64": 7099868720881567
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "copies": 24391100
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17181179904
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "copies": 14581300
+      },
+      "peak": 13361152,
+      "checks": {
+        "copies": 17181179904
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "builder": 2327600,
+        "concat": 27600
+      },
+      "peak": 13377536,
+      "checks": {
+        "builder": 678035456,
+        "concat": 55628800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "builder": 14924300,
+        "concat": 9782500
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 678035456,
+        "concat": 55628800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "write": 6543900,
+        "read": 14731200,
+        "hash": 5376500
+      },
+      "peak": 135012352,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "write": 2445300,
+        "read": 6150000,
+        "hash": 5403900
+      },
+      "peak": 22134784,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "sort": 16282000
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35479949712796457
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 3,
+      "ns": {
+        "sort": 16649400
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35479949712796457
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "int_set": 395800,
+        "int_get": 275400
+      },
+      "peak": 6500352,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "int_set": 2779300,
+        "int_get": 731400
+      },
+      "peak": 8871936,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "mix": 11807800,
+        "array": 1736700,
+        "str_set": 6818600,
+        "str_get": 14109900
+      },
+      "peak": 19628032,
+      "checks": {
+        "mix": 3865907729,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "mix": 11873600,
+        "array": 1664200,
+        "str_set": 1816000,
+        "str_get": 8108100
+      },
+      "peak": 15466496,
+      "checks": {
+        "mix": 3865907729,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "has": 8059500,
+        "miss": 5206000,
+        "get": 7170300
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17181704192
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "has": 14536000,
+        "miss": 15767200,
+        "get": 14657700
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17181704192
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 4,
+      "ns": {
+        "has": 14704600,
+        "miss": 15083600,
+        "get": 109338900
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137453633536
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 4,
+      "ns": {
+        "has": 7627200,
+        "miss": 5202200,
+        "get": 59111700
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137453633536
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "scan": 1882300,
+        "symbols": 4924400
+      },
+      "peak": 11534336,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "scan": 1870300,
+        "symbols": 9093300
+      },
+      "peak": 19226624,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "matrix": 2571500,
+        "sqrt": 656000,
+        "sin": 16280800,
+        "fib": 3689900
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268401244174,
+        "sqrt": 518493647954,
+        "sin": 346558246631,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "matrix": 2398400,
+        "sqrt": 797300,
+        "sin": 2546400,
+        "fib": 3388900
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268401244174,
+        "sqrt": 518493647954,
+        "sin": 346558246631,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "push": 1844400,
+        "list_get": 1013700,
+        "record_new": 2399500,
+        "record_read": 2971600
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756862464
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "push": 2617300,
+        "list_get": 896000,
+        "record_new": 2160800,
+        "record_read": 2321200
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549756862464
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "chain32": 13879700,
+        "chain64": 13901200,
+        "array32": 3286800,
+        "array64": 9572000
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 46631976,
+        "chain64": 12185451016396640,
+        "array32": 7102533649658880,
+        "array64": 7102533660378388
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "chain32": 13979600,
+        "chain64": 13903700,
+        "array32": 2919000,
+        "array64": 9380500
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 46631976,
+        "chain64": 12185451016396640,
+        "array32": 7102533649658880,
+        "array64": 7102533660378388
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "copies": 12649500
+      },
+      "peak": 13357056,
+      "checks": {
+        "copies": 17181704192
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "copies": 24582400
+      },
+      "peak": 17522688,
+      "checks": {
+        "copies": 17181704192
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "builder": 14507600,
+        "concat": 9524100
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 929693696,
+        "concat": 443470848
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "builder": 2142000,
+        "concat": 23400
+      },
+      "peak": 13381632,
+      "checks": {
+        "builder": 929693696,
+        "concat": 443470848
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "write": 2290700,
+        "read": 6429000,
+        "hash": 5379800
+      },
+      "peak": 22134784,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "write": 6111700,
+        "read": 14627200,
+        "hash": 5388800
+      },
+      "peak": 135012352,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "sort": 16320700
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35441955453440704
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 4,
+      "ns": {
+        "sort": 16397800
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35441955453440704
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "int_set": 2598900,
+        "int_get": 777700
+      },
+      "peak": 8945664,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "int_set": 407800,
+        "int_get": 289600
+      },
+      "peak": 6508544,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "mix": 11967700,
+        "array": 1517500,
+        "str_set": 1665200,
+        "str_get": 7875000
+      },
+      "peak": 15466496,
+      "checks": {
+        "mix": 4249322714,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "mix": 11822900,
+        "array": 1575600,
+        "str_set": 7395300,
+        "str_get": 12990200
+      },
+      "peak": 19619840,
+      "checks": {
+        "mix": 4249322714,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "has": 14200200,
+        "miss": 15354000,
+        "get": 13345800
+      },
+      "peak": 18067456,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17182228480
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "has": 7519800,
+        "miss": 5345000,
+        "get": 8023900
+      },
+      "peak": 13905920,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17182228480
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 5,
+      "ns": {
+        "has": 8897300,
+        "miss": 5286900,
+        "get": 60808300
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137457827840
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 5,
+      "ns": {
+        "has": 14276600,
+        "miss": 13943700,
+        "get": 110032400
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137457827840
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "scan": 2076000,
+        "symbols": 8776800
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "scan": 1874200,
+        "symbols": 5013800
+      },
+      "peak": 11534336,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "matrix": 2037600,
+        "sqrt": 617600,
+        "sin": 2106100,
+        "fib": 5463500
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268402039540,
+        "sqrt": 518493669672,
+        "sin": 346558340250,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "matrix": 2015500,
+        "sqrt": 617800,
+        "sin": 16183300,
+        "fib": 5797300
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268402039540,
+        "sqrt": 518493669672,
+        "sin": 346558340250,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "push": 2069500,
+        "list_get": 857600,
+        "record_new": 2132100,
+        "record_read": 2723100
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757386752
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "push": 1709700,
+        "list_get": 895200,
+        "record_new": 2406300,
+        "record_read": 3518200
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757386752
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "chain32": 14163700,
+        "chain64": 13901000,
+        "array32": 2469900,
+        "array64": 9470500
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 48496112,
+        "chain64": 12649035756499940,
+        "array32": 7105198547443712,
+        "array64": 7105198599875257
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "chain32": 13854500,
+        "chain64": 13800500,
+        "array32": 2496900,
+        "array64": 9006200
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 48496112,
+        "chain64": 12649035756499940,
+        "array32": 7105198547443712,
+        "array64": 7105198599875257
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "copies": 20973000
+      },
+      "peak": 17530880,
+      "checks": {
+        "copies": 17182228480
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "copies": 14063400
+      },
+      "peak": 13361152,
+      "checks": {
+        "copies": 17182228480
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "builder": 2133800,
+        "concat": 20200
+      },
+      "peak": 13373440,
+      "checks": {
+        "builder": 1449787392,
+        "concat": 1940706304
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "builder": 14625900,
+        "concat": 9090200
+      },
+      "peak": 63922176,
+      "checks": {
+        "builder": 1449787392,
+        "concat": 1940706304
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "write": 6794600,
+        "read": 14556500,
+        "hash": 5418200
+      },
+      "peak": 135008256,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "write": 2605000,
+        "read": 5814700,
+        "hash": 5502300
+      },
+      "peak": 22134784,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "sort": 16435500
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35467802440100845
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 5,
+      "ns": {
+        "sort": 16353300
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35467802440100845
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "int_set": 380900,
+        "int_get": 268200
+      },
+      "peak": 6508544,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "int_set": 2527300,
+        "int_get": 715400
+      },
+      "peak": 8876032,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "mix": 11856900,
+        "array": 1570200,
+        "str_set": 6741600,
+        "str_get": 13227200
+      },
+      "peak": 19628032,
+      "checks": {
+        "mix": 3731077003,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "mix": 11852000,
+        "array": 1743400,
+        "str_set": 1762000,
+        "str_get": 8008000
+      },
+      "peak": 15466496,
+      "checks": {
+        "mix": 3731077003,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "has": 8369200,
+        "miss": 5810200,
+        "get": 8697600
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17182752768
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "has": 14249200,
+        "miss": 15014000,
+        "get": 14530300
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17182752768
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 6,
+      "ns": {
+        "has": 14324900,
+        "miss": 14891600,
+        "get": 107800900
+      },
+      "peak": 18067456,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137462022144
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 6,
+      "ns": {
+        "has": 7432300,
+        "miss": 5197200,
+        "get": 60615500
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137462022144
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "scan": 1851200,
+        "symbols": 5134700
+      },
+      "peak": 11530240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "scan": 2138700,
+        "symbols": 8760500
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "matrix": 2314600,
+        "sqrt": 621100,
+        "sin": 16182800,
+        "fib": 3578700
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268402789605,
+        "sqrt": 518493691310,
+        "sin": 346558433805,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "matrix": 2029700,
+        "sqrt": 617900,
+        "sin": 2228700,
+        "fib": 3396200
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268402789605,
+        "sqrt": 518493691310,
+        "sin": 346558433805,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "push": 1790100,
+        "list_get": 878600,
+        "record_new": 2097300,
+        "record_read": 2396900
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757911040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "push": 2105700,
+        "list_get": 846600,
+        "record_new": 2483000,
+        "record_read": 2927500
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549757911040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "chain32": 13950500,
+        "chain64": 13799400,
+        "array32": 2511200,
+        "array64": 8790700
+      },
+      "peak": 11190272,
+      "checks": {
+        "chain32": 50360248,
+        "chain64": 13112620496604930,
+        "array32": 7107863530304512,
+        "array64": 7107863539372067
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "chain32": 13799600,
+        "chain64": 14003300,
+        "array32": 2687500,
+        "array64": 9325400
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 50360248,
+        "chain64": 13112620496604930,
+        "array32": 7107863530304512,
+        "array64": 7107863539372067
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "copies": 12339200
+      },
+      "peak": 13361152,
+      "checks": {
+        "copies": 17182752768
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "copies": 21733600
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17182752768
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "builder": 14872000,
+        "concat": 9267200
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 1701445632,
+        "concat": 264950784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "builder": 2534200,
+        "concat": 24000
+      },
+      "peak": 13381632,
+      "checks": {
+        "builder": 1701445632,
+        "concat": 264950784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "write": 2548700,
+        "read": 6584300,
+        "hash": 5497400
+      },
+      "peak": 22134784,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "write": 7172400,
+        "read": 15410700,
+        "hash": 5379100
+      },
+      "peak": 135012352,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "sort": 16770600
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35413045938521694
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 6,
+      "ns": {
+        "sort": 16416300
+      },
+      "peak": 7020544,
+      "checks": {
+        "sort": 35413045938521694
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "int_set": 2937400,
+        "int_get": 815200
+      },
+      "peak": 8876032,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "int_set": 388800,
+        "int_get": 272400
+      },
+      "peak": 6504448,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "mix": 11909200,
+        "array": 1546100,
+        "str_set": 1675600,
+        "str_get": 7999200
+      },
+      "peak": 15466496,
+      "checks": {
+        "mix": 3309904192,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "mix": 11970600,
+        "array": 1573500,
+        "str_set": 7914400,
+        "str_get": 12916300
+      },
+      "peak": 19628032,
+      "checks": {
+        "mix": 3309904192,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "has": 16327200,
+        "miss": 15405000,
+        "get": 14470000
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17183277056
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "has": 9447700,
+        "miss": 6112400,
+        "get": 7783800
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17183277056
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 7,
+      "ns": {
+        "has": 8635500,
+        "miss": 5167600,
+        "get": 59372200
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137466216448
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 7,
+      "ns": {
+        "has": 14851300,
+        "miss": 13742500,
+        "get": 114362400
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137466216448
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "scan": 1955700,
+        "symbols": 8937100
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "scan": 1838200,
+        "symbols": 4890900
+      },
+      "peak": 11530240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "matrix": 2360300,
+        "sqrt": 623500,
+        "sin": 2107900,
+        "fib": 5477700
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268403591983,
+        "sqrt": 518493712866,
+        "sin": 346558527283,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "matrix": 2027600,
+        "sqrt": 619800,
+        "sin": 16270500,
+        "fib": 6012000
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268403591983,
+        "sqrt": 518493712866,
+        "sin": 346558527283,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "push": 2104200,
+        "list_get": 843100,
+        "record_new": 2069400,
+        "record_read": 2967800
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758435328
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "push": 1640700,
+        "list_get": 842700,
+        "record_new": 2879200,
+        "record_read": 3344200
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758435328
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "chain32": 13878700,
+        "chain64": 13852800,
+        "array32": 2697400,
+        "array64": 9379400
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 52037968,
+        "chain64": 13576205236712052,
+        "array32": 7110528542562304,
+        "array64": 7110528478868830
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "chain32": 14514100,
+        "chain64": 13785600,
+        "array32": 3225300,
+        "array64": 9489200
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 52037968,
+        "chain64": 13576205236712052,
+        "array32": 7110528542562304,
+        "array64": 7110528478868830
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "copies": 20468400
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17183277056
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "copies": 13965000
+      },
+      "peak": 13361152,
+      "checks": {
+        "copies": 17183277056
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "builder": 2084800,
+        "concat": 21700
+      },
+      "peak": 13381632,
+      "checks": {
+        "builder": 678035456,
+        "concat": 55628800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "builder": 14769000,
+        "concat": 9133400
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 678035456,
+        "concat": 55628800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "write": 6364500,
+        "read": 15123900,
+        "hash": 5400000
+      },
+      "peak": 135012352,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "write": 2917300,
+        "read": 5406400,
+        "hash": 5488200
+      },
+      "peak": 22134784,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "sort": 16551700
+      },
+      "peak": 7020544,
+      "checks": {
+        "sort": 35510484052992747
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 7,
+      "ns": {
+        "sort": 16979800
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35510484052992747
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "int_set": 455400,
+        "int_get": 281300
+      },
+      "peak": 6508544,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "int_set": 2676300,
+        "int_get": 737600
+      },
+      "peak": 8880128,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "mix": 11920800,
+        "array": 1528200,
+        "str_set": 6518000,
+        "str_get": 13196600
+      },
+      "peak": 19628032,
+      "checks": {
+        "mix": 2226521877,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "mix": 12094500,
+        "array": 1547900,
+        "str_set": 1659000,
+        "str_get": 7022500
+      },
+      "peak": 15458304,
+      "checks": {
+        "mix": 2226521877,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "has": 7836500,
+        "miss": 5118100,
+        "get": 8173900
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17183801344
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "has": 15010400,
+        "miss": 13915800,
+        "get": 13615200
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17183801344
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 8,
+      "ns": {
+        "has": 13378100,
+        "miss": 14870300,
+        "get": 110705300
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137470410752
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 8,
+      "ns": {
+        "has": 7282600,
+        "miss": 5483600,
+        "get": 58449300
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137470410752
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "scan": 1863700,
+        "symbols": 4914400
+      },
+      "peak": 11530240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "scan": 1845100,
+        "symbols": 8775400
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "matrix": 2516200,
+        "sqrt": 638100,
+        "sin": 16184500,
+        "fib": 3683800
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268404413567,
+        "sqrt": 518493734343,
+        "sin": 346558620670,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "matrix": 2027200,
+        "sqrt": 617600,
+        "sin": 2156000,
+        "fib": 3394800
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268404413567,
+        "sqrt": 518493734343,
+        "sin": 346558620670,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "push": 1706400,
+        "list_get": 888900,
+        "record_new": 2677300,
+        "record_read": 3141100
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758959616
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "push": 2303400,
+        "list_get": 1104500,
+        "record_new": 2170300,
+        "record_read": 2432200
+      },
+      "peak": 25919488,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549758959616
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "chain32": 13786000,
+        "chain64": 13847900,
+        "array32": 2898300,
+        "array64": 9624700
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 53715688,
+        "chain64": 14039789976815432,
+        "array32": 7113193431267328,
+        "array64": 7113193418365799
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "chain32": 13888100,
+        "chain64": 13814300,
+        "array32": 2820500,
+        "array64": 10177300
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 53715688,
+        "chain64": 14039789976815432,
+        "array32": 7113193431267328,
+        "array64": 7113193418365799
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "copies": 13373900
+      },
+      "peak": 13357056,
+      "checks": {
+        "copies": 17183801344
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "copies": 21369600
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17183801344
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "builder": 14507200,
+        "concat": 9411500
+      },
+      "peak": 63913984,
+      "checks": {
+        "builder": 929693696,
+        "concat": 443470848
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "builder": 2053800,
+        "concat": 19400
+      },
+      "peak": 13377536,
+      "checks": {
+        "builder": 929693696,
+        "concat": 443470848
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "write": 2603200,
+        "read": 7170000,
+        "hash": 5408300
+      },
+      "peak": 22126592,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "write": 5115700,
+        "read": 13835100,
+        "hash": 5403200
+      },
+      "peak": 135012352,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "sort": 16378600
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35432017573886013
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 8,
+      "ns": {
+        "sort": 16350100
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35432017573886013
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "int_set": 2690100,
+        "int_get": 791200
+      },
+      "peak": 8880128,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "int_set": 492500,
+        "int_get": 397800
+      },
+      "peak": 6508544,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "mix": 11954100,
+        "array": 1530000,
+        "str_set": 1665800,
+        "str_get": 8245700
+      },
+      "peak": 15466496,
+      "checks": {
+        "mix": 2677838302,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "mix": 11965100,
+        "array": 1764400,
+        "str_set": 6852000,
+        "str_get": 13156900
+      },
+      "peak": 19623936,
+      "checks": {
+        "mix": 2677838302,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "has": 14205300,
+        "miss": 13936200,
+        "get": 13875700
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17184325632
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "has": 7587200,
+        "miss": 5794300,
+        "get": 7364200
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17184325632
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 9,
+      "ns": {
+        "has": 8839000,
+        "miss": 5253500,
+        "get": 60492800
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137474605056
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 9,
+      "ns": {
+        "has": 14452800,
+        "miss": 14807000,
+        "get": 114447500
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137474605056
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "scan": 1872300,
+        "symbols": 8751900
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "scan": 1844000,
+        "symbols": 5015700
+      },
+      "peak": 11526144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "matrix": 2473800,
+        "sqrt": 620900,
+        "sin": 2107600,
+        "fib": 5484000
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268405254357,
+        "sqrt": 518493755741,
+        "sin": 346558713955,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "matrix": 2215100,
+        "sqrt": 617500,
+        "sin": 16647500,
+        "fib": 5638300
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268405254357,
+        "sqrt": 518493755741,
+        "sin": 346558713955,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "push": 2224400,
+        "list_get": 892700,
+        "record_new": 2455600,
+        "record_read": 2407100
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549759483904
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "push": 1664300,
+        "list_get": 859500,
+        "record_new": 2012700,
+        "record_read": 2647300
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549759483904
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "chain32": 13982100,
+        "chain64": 14386100,
+        "array32": 2447900,
+        "array64": 9162500
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 55393408,
+        "chain64": 14503374716920000,
+        "array32": 7115858360635392,
+        "array64": 7115858357862599
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "chain32": 14013100,
+        "chain64": 13885800,
+        "array32": 2661100,
+        "array64": 9179000
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 55393408,
+        "chain64": 14503374716920000,
+        "array32": 7115858360635392,
+        "array64": 7115858357862599
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "copies": 20839100
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17184325632
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "copies": 12638700
+      },
+      "peak": 13361152,
+      "checks": {
+        "copies": 17184325632
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "builder": 3547700,
+        "concat": 23300
+      },
+      "peak": 13373440,
+      "checks": {
+        "builder": 1449787392,
+        "concat": 1940706304
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "builder": 14685700,
+        "concat": 9355300
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 1449787392,
+        "concat": 1940706304
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "write": 8227000,
+        "read": 16072800,
+        "hash": 5377800
+      },
+      "peak": 135012352,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "write": 2428100,
+        "read": 5552500,
+        "hash": 5812000
+      },
+      "peak": 22134784,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "sort": 16448500
+      },
+      "peak": 7020544,
+      "checks": {
+        "sort": 35403480279960710
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 9,
+      "ns": {
+        "sort": 16327500
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35403480279960710
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "int_set": 383700,
+        "int_get": 272600
+      },
+      "peak": 6508544,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "int_set": 2792300,
+        "int_get": 873400
+      },
+      "peak": 8876032,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "mix": 11828400,
+        "array": 1535200,
+        "str_set": 7888200,
+        "str_get": 13028400
+      },
+      "peak": 19628032,
+      "checks": {
+        "mix": 3166216847,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "mix": 11934700,
+        "array": 1497100,
+        "str_set": 1675700,
+        "str_get": 7635100
+      },
+      "peak": 15462400,
+      "checks": {
+        "mix": 3166216847,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "has": 8895200,
+        "miss": 5629300,
+        "get": 7156600
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17184849920
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "has": 15105100,
+        "miss": 14190700,
+        "get": 14583000
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17184849920
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 10,
+      "ns": {
+        "has": 14484200,
+        "miss": 14257000,
+        "get": 114862600
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137478799360
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 10,
+      "ns": {
+        "has": 7808500,
+        "miss": 5362300,
+        "get": 58314300
+      },
+      "peak": 13905920,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137478799360
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "scan": 1849900,
+        "symbols": 4897300
+      },
+      "peak": 11534336,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "scan": 1846500,
+        "symbols": 9992200
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "matrix": 2619500,
+        "sqrt": 634500,
+        "sin": 16242600,
+        "fib": 3588900
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268406102531,
+        "sqrt": 518493777061,
+        "sin": 346558807124,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "matrix": 2705600,
+        "sqrt": 622100,
+        "sin": 2114500,
+        "fib": 3388600
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268406102531,
+        "sqrt": 518493777061,
+        "sin": 346558807124,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "push": 1700600,
+        "list_get": 891200,
+        "record_new": 2478400,
+        "record_read": 2408400
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760008192
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "push": 2083600,
+        "list_get": 869900,
+        "record_new": 2043800,
+        "record_read": 2338900
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760008192
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "chain32": 13845700,
+        "chain64": 13777900,
+        "array32": 2710100,
+        "array64": 9390500
+      },
+      "peak": 11190272,
+      "checks": {
+        "chain32": 57071128,
+        "chain64": 14966959457027278,
+        "array32": 7118523298836480,
+        "array64": 7118523297359490
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "chain32": 13874400,
+        "chain64": 13828200,
+        "array32": 2850500,
+        "array64": 8934400
+      },
+      "peak": 11186176,
+      "checks": {
+        "chain32": 57071128,
+        "chain64": 14966959457027278,
+        "array32": 7118523298836480,
+        "array64": 7118523297359490
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "copies": 11422500
+      },
+      "peak": 13357056,
+      "checks": {
+        "copies": 17184849920
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "copies": 21496400
+      },
+      "peak": 17522688,
+      "checks": {
+        "copies": 17184849920
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "builder": 14726900,
+        "concat": 10413800
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 1701445632,
+        "concat": 264950784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "builder": 2073700,
+        "concat": 20800
+      },
+      "peak": 13381632,
+      "checks": {
+        "builder": 1701445632,
+        "concat": 264950784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "write": 2335500,
+        "read": 6377300,
+        "hash": 5377400
+      },
+      "peak": 22130688,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "write": 6353600,
+        "read": 15381000,
+        "hash": 5388700
+      },
+      "peak": 135008256,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "sort": 16325500
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35453867958954109
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 10,
+      "ns": {
+        "sort": 16350500
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35453867958954109
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "int_set": 2536600,
+        "int_get": 694700
+      },
+      "peak": 8880128,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "int_set": 386600,
+        "int_get": 270300
+      },
+      "peak": 6504448,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "mix": 11855500,
+        "array": 1857800,
+        "str_set": 1778500,
+        "str_get": 7814700
+      },
+      "peak": 15466496,
+      "checks": {
+        "mix": 2811376708,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "mix": 11934700,
+        "array": 1568500,
+        "str_set": 6708400,
+        "str_get": 13327000
+      },
+      "peak": 19623936,
+      "checks": {
+        "mix": 2811376708,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "has": 14131900,
+        "miss": 14745900,
+        "get": 14436800
+      },
+      "peak": 18067456,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17185374208
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "has": 8021800,
+        "miss": 6335800,
+        "get": 7379900
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17185374208
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 11,
+      "ns": {
+        "has": 7549500,
+        "miss": 5526300,
+        "get": 59385100
+      },
+      "peak": 13905920,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137482993664
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 11,
+      "ns": {
+        "has": 15065800,
+        "miss": 14064400,
+        "get": 107973500
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137482993664
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "scan": 1940500,
+        "symbols": 8971800
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "scan": 1853900,
+        "symbols": 5051600
+      },
+      "peak": 11530240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "matrix": 2482500,
+        "sqrt": 624200,
+        "sin": 2598400,
+        "fib": 6278300
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268406969911,
+        "sqrt": 518493798304,
+        "sin": 346558900165,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "matrix": 2232700,
+        "sqrt": 617800,
+        "sin": 16968400,
+        "fib": 5641900
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268406969911,
+        "sqrt": 518493798304,
+        "sin": 346558900165,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "push": 2161400,
+        "list_get": 868600,
+        "record_new": 2378000,
+        "record_read": 2694800
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760532480
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "push": 1644500,
+        "list_get": 932300,
+        "record_new": 2275200,
+        "record_read": 2643000
+      },
+      "peak": 25935872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549760532480
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "chain32": 13796000,
+        "chain64": 13838600,
+        "array32": 2668500,
+        "array64": 9114900
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 58748856,
+        "chain64": 15430544197130788,
+        "array32": 7121188236001280,
+        "array64": 7121188236856319
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "chain32": 13899000,
+        "chain64": 13900700,
+        "array32": 2596800,
+        "array64": 8496400
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 58748856,
+        "chain64": 15430544197130788,
+        "array32": 7121188236001280,
+        "array64": 7121188236856319
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "copies": 20458600
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17185374208
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "copies": 13890600
+      },
+      "peak": 13361152,
+      "checks": {
+        "copies": 17185374208
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "builder": 2066900,
+        "concat": 19800
+      },
+      "peak": 13373440,
+      "checks": {
+        "builder": 678035456,
+        "concat": 55628800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "builder": 14484400,
+        "concat": 9515300
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 678035456,
+        "concat": 55628800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "write": 6201900,
+        "read": 14645900,
+        "hash": 5392700
+      },
+      "peak": 135008256,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "write": 2378300,
+        "read": 6645100,
+        "hash": 5396100
+      },
+      "peak": 22130688,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "sort": 16424700
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35544183881399864
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 11,
+      "ns": {
+        "sort": 16744300
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35544183881399864
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "int_set": 378900,
+        "int_get": 267100
+      },
+      "peak": 6504448,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "int_set": 2535600,
+        "int_get": 704300
+      },
+      "peak": 8876032,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "mix": 11816600,
+        "array": 1790200,
+        "str_set": 7468400,
+        "str_get": 13428700
+      },
+      "peak": 19619840,
+      "checks": {
+        "mix": 1658524932,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "mix": 11967300,
+        "array": 1562700,
+        "str_set": 1759600,
+        "str_get": 7963100
+      },
+      "peak": 15462400,
+      "checks": {
+        "mix": 1658524932,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "has": 8177400,
+        "miss": 5364200,
+        "get": 7043500
+      },
+      "peak": 13901824,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17185898496
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "has": 14757900,
+        "miss": 13816200,
+        "get": 12734800
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17185898496
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 12,
+      "ns": {
+        "has": 14196400,
+        "miss": 14054200,
+        "get": 111372500
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137487187968
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 12,
+      "ns": {
+        "has": 8210800,
+        "miss": 5376100,
+        "get": 62074000
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137487187968
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "scan": 1850800,
+        "symbols": 4765400
+      },
+      "peak": 11530240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "scan": 1857800,
+        "symbols": 8930700
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "matrix": 2210900,
+        "sqrt": 619200,
+        "sin": 16996900,
+        "fib": 3610300
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268407921004,
+        "sqrt": 518493819471,
+        "sin": 346558993064,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "matrix": 2518300,
+        "sqrt": 619500,
+        "sin": 2115800,
+        "fib": 3399400
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268407921004,
+        "sqrt": 518493819471,
+        "sin": 346558993064,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "push": 1797400,
+        "list_get": 1036500,
+        "record_new": 2632400,
+        "record_read": 2710800
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761056768
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "push": 2389300,
+        "list_get": 881900,
+        "record_new": 2161200,
+        "record_read": 2649000
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761056768
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "chain32": 13861400,
+        "chain64": 13802700,
+        "array32": 2943300,
+        "array64": 9039000
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 60426576,
+        "chain64": 15894128937230852,
+        "array32": 7123853180504064,
+        "array64": 7123853176353057
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "chain32": 13887700,
+        "chain64": 13960800,
+        "array32": 2968200,
+        "array64": 8652500
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 60426576,
+        "chain64": 15894128937230852,
+        "array32": 7123853180504064,
+        "array64": 7123853176353057
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "copies": 12495100
+      },
+      "peak": 13352960,
+      "checks": {
+        "copies": 17185898496
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "copies": 22157600
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17185898496
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "builder": 14826500,
+        "concat": 9367200
+      },
+      "peak": 63913984,
+      "checks": {
+        "builder": 929693696,
+        "concat": 443470848
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "builder": 2152300,
+        "concat": 24300
+      },
+      "peak": 13381632,
+      "checks": {
+        "builder": 929693696,
+        "concat": 443470848
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "write": 2765000,
+        "read": 6729500,
+        "hash": 5428100
+      },
+      "peak": 22130688,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "write": 6940000,
+        "read": 16794900,
+        "hash": 5514100
+      },
+      "peak": 135008256,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "sort": 16356800
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35448794267000728
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 12,
+      "ns": {
+        "sort": 16777300
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35448794267000728
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "int_set": 2611400,
+        "int_get": 849900
+      },
+      "peak": 8867840,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "int_set": 411700,
+        "int_get": 277600
+      },
+      "peak": 6508544,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "mix": 11865800,
+        "array": 1693800,
+        "str_set": 1690600,
+        "str_get": 7716800
+      },
+      "peak": 15462400,
+      "checks": {
+        "mix": 2045871055,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "mix": 11873100,
+        "array": 1539200,
+        "str_set": 6704500,
+        "str_get": 13339300
+      },
+      "peak": 19628032,
+      "checks": {
+        "mix": 2045871055,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "has": 15161900,
+        "miss": 14187600,
+        "get": 16677200
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17186422784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "has": 7506800,
+        "miss": 5192400,
+        "get": 7653500
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17186422784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 13,
+      "ns": {
+        "has": 8181400,
+        "miss": 5147100,
+        "get": 58537700
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137491382272
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 13,
+      "ns": {
+        "has": 14909800,
+        "miss": 13696300,
+        "get": 110326400
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137491382272
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "scan": 1925700,
+        "symbols": 9289200
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "scan": 1836100,
+        "symbols": 4824700
+      },
+      "peak": 11534336,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "matrix": 2798700,
+        "sqrt": 630700,
+        "sin": 2111500,
+        "fib": 5616000
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268408826796,
+        "sqrt": 518493840562,
+        "sin": 346559085810,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "matrix": 2292000,
+        "sqrt": 623900,
+        "sin": 16280700,
+        "fib": 5803900
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268408826796,
+        "sqrt": 518493840562,
+        "sin": 346559085810,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "push": 2138500,
+        "list_get": 872700,
+        "record_new": 2440900,
+        "record_read": 2419800
+      },
+      "peak": 25919488,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761581056
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "push": 1649700,
+        "list_get": 865500,
+        "record_new": 2143600,
+        "record_read": 2919200
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549761581056
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "chain32": 13850300,
+        "chain64": 13869300,
+        "array32": 2854200,
+        "array64": 9705900
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 61824680,
+        "chain64": 16357713677335614,
+        "array32": 7126518057730048,
+        "array64": 7126518115849917
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "chain32": 13850500,
+        "chain64": 14427600,
+        "array32": 2756900,
+        "array64": 9258400
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 61824680,
+        "chain64": 16357713677335614,
+        "array32": 7126518057730048,
+        "array64": 7126518115849917
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "copies": 19808200
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17186422784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "copies": 14436600
+      },
+      "peak": 13361152,
+      "checks": {
+        "copies": 17186422784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "builder": 2098300,
+        "concat": 21200
+      },
+      "peak": 13373440,
+      "checks": {
+        "builder": 1449787392,
+        "concat": 1940706304
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "builder": 14776400,
+        "concat": 9322000
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 1449787392,
+        "concat": 1940706304
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "write": 5792300,
+        "read": 15496600,
+        "hash": 5492300
+      },
+      "peak": 135008256,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "write": 2605900,
+        "read": 7034100,
+        "hash": 5388500
+      },
+      "peak": 22134784,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "sort": 16598500
+      },
+      "peak": 7020544,
+      "checks": {
+        "sort": 35446100149651718
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 13,
+      "ns": {
+        "sort": 16312500
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35446100149651718
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "int_set": 376100,
+        "int_get": 269900
+      },
+      "peak": 6504448,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "int_set": 2589500,
+        "int_get": 722500
+      },
+      "peak": 8876032,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "mix": 11938100,
+        "array": 1712500,
+        "str_set": 6898800,
+        "str_get": 13383800
+      },
+      "peak": 19623936,
+      "checks": {
+        "mix": 1523953822,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "mix": 11889600,
+        "array": 1824600,
+        "str_set": 1657900,
+        "str_get": 7851000
+      },
+      "peak": 15466496,
+      "checks": {
+        "mix": 1523953822,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "has": 8512800,
+        "miss": 5310500,
+        "get": 7926600
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17186947072
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "has": 14328200,
+        "miss": 15285900,
+        "get": 14221000
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17186947072
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 14,
+      "ns": {
+        "has": 14264900,
+        "miss": 14730600,
+        "get": 108118400
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137495576576
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 14,
+      "ns": {
+        "has": 7476400,
+        "miss": 5744300,
+        "get": 58498000
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137495576576
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "scan": 1974900,
+        "symbols": 5191600
+      },
+      "peak": 11526144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "scan": 1849100,
+        "symbols": 8874300
+      },
+      "peak": 19234816,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "matrix": 2289700,
+        "sqrt": 621200,
+        "sin": 16092300,
+        "fib": 3709200
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268409784901,
+        "sqrt": 518493861579,
+        "sin": 346559178388,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "matrix": 2478300,
+        "sqrt": 632700,
+        "sin": 2208700,
+        "fib": 3375300
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268409784901,
+        "sqrt": 518493861579,
+        "sin": 346559178388,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "push": 2263600,
+        "list_get": 1613000,
+        "record_new": 2440100,
+        "record_read": 2549300
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762105344
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "push": 2248100,
+        "list_get": 850200,
+        "record_new": 2673000,
+        "record_read": 2337900
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762105344
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "chain32": 13788400,
+        "chain64": 13820900,
+        "array32": 2600800,
+        "array64": 9533100
+      },
+      "peak": 11190272,
+      "checks": {
+        "chain32": 63222776,
+        "chain64": 16821298417442704,
+        "array32": 7129183045201920,
+        "array64": 7129183055346767
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "chain32": 13777800,
+        "chain64": 13772800,
+        "array32": 2922800,
+        "array64": 9691600
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 63222776,
+        "chain64": 16821298417442704,
+        "array32": 7129183045201920,
+        "array64": 7129183055346767
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "copies": 12950700
+      },
+      "peak": 13352960,
+      "checks": {
+        "copies": 17186947072
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "copies": 20845500
+      },
+      "peak": 17522688,
+      "checks": {
+        "copies": 17186947072
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "builder": 14371000,
+        "concat": 9696300
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 1701445632,
+        "concat": 264950784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "builder": 2056800,
+        "concat": 19500
+      },
+      "peak": 13381632,
+      "checks": {
+        "builder": 1701445632,
+        "concat": 264950784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "write": 2268600,
+        "read": 7685300,
+        "hash": 5373800
+      },
+      "peak": 22134784,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "write": 5051400,
+        "read": 15791000,
+        "hash": 5389700
+      },
+      "peak": 135004160,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "sort": 16435000
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35432707845623137
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 14,
+      "ns": {
+        "sort": 16529100
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35432707845623137
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "int_set": 2587400,
+        "int_get": 715300
+      },
+      "peak": 8876032,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "int_set": 476100,
+        "int_get": 271500
+      },
+      "peak": 6508544,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "mix": 11959200,
+        "array": 1670100,
+        "str_set": 1927500,
+        "str_get": 8171200
+      },
+      "peak": 15458304,
+      "checks": {
+        "mix": 1107240533,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "mix": 11859800,
+        "array": 1692600,
+        "str_set": 6498200,
+        "str_get": 15211400
+      },
+      "peak": 19623936,
+      "checks": {
+        "mix": 1107240533,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "has": 14608200,
+        "miss": 14501900,
+        "get": 13912700
+      },
+      "peak": 18067456,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17187471360
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "has": 7882600,
+        "miss": 5138700,
+        "get": 7692400
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17187471360
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 15,
+      "ns": {
+        "has": 7700600,
+        "miss": 5470400,
+        "get": 59747800
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137499770880
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 15,
+      "ns": {
+        "has": 14357600,
+        "miss": 15469700,
+        "get": 112588900
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137499770880
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "scan": 1842500,
+        "symbols": 9051900
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "scan": 1851200,
+        "symbols": 5120300
+      },
+      "peak": 11530240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "matrix": 2329000,
+        "sqrt": 618800,
+        "sin": 2113200,
+        "fib": 5477700
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268410762212,
+        "sqrt": 518493882521,
+        "sin": 346559270788,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "matrix": 2749000,
+        "sqrt": 618500,
+        "sin": 16507400,
+        "fib": 5791700
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268410762212,
+        "sqrt": 518493882521,
+        "sin": 346559270788,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "push": 2178800,
+        "list_get": 917900,
+        "record_new": 2217200,
+        "record_read": 2343000
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762629632
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "push": 1952100,
+        "list_get": 874200,
+        "record_new": 2481500,
+        "record_read": 3686600
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549762629632
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "chain32": 13900500,
+        "chain64": 13801600,
+        "array32": 2782100,
+        "array64": 9586500
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 64620880,
+        "chain64": 17284883157545636,
+        "array32": 7131848038920192,
+        "array64": 7131847994843499
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "chain32": 13908000,
+        "chain64": 13785200,
+        "array32": 2939500,
+        "array64": 9615300
+      },
+      "peak": 11190272,
+      "checks": {
+        "chain32": 64620880,
+        "chain64": 17284883157545636,
+        "array32": 7131848038920192,
+        "array64": 7131847994843499
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "copies": 21767900
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17187471360
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "copies": 12530800
+      },
+      "peak": 13361152,
+      "checks": {
+        "copies": 17187471360
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "builder": 2068600,
+        "concat": 21500
+      },
+      "peak": 13373440,
+      "checks": {
+        "builder": 678035456,
+        "concat": 55628800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "builder": 14711200,
+        "concat": 8946000
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 678035456,
+        "concat": 55628800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "write": 6400600,
+        "read": 14918600,
+        "hash": 5399500
+      },
+      "peak": 135008256,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "write": 2841000,
+        "read": 7141700,
+        "hash": 5542400
+      },
+      "peak": 22134784,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "sort": 16379400
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35542396777138182
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 15,
+      "ns": {
+        "sort": 16438100
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35542396777138182
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "int_set": 464600,
+        "int_get": 356500
+      },
+      "peak": 6508544,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "int_set": 2748300,
+        "int_get": 957400
+      },
+      "peak": 8880128,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "mix": 11929100,
+        "array": 1590400,
+        "str_set": 8745600,
+        "str_get": 13442400
+      },
+      "peak": 19623936,
+      "checks": {
+        "mix": 2347731570,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "mix": 12094800,
+        "array": 1533400,
+        "str_set": 1692000,
+        "str_get": 8023300
+      },
+      "peak": 15462400,
+      "checks": {
+        "mix": 2347731570,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "has": 7439800,
+        "miss": 5328600,
+        "get": 7524300
+      },
+      "peak": 13905920,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17187995648
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "has": 13998000,
+        "miss": 15188800,
+        "get": 13975200
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17187995648
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 16,
+      "ns": {
+        "has": 15870700,
+        "miss": 14323400,
+        "get": 108089900
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137503965184
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 16,
+      "ns": {
+        "has": 7582400,
+        "miss": 5141600,
+        "get": 60807800
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137503965184
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "scan": 1855700,
+        "symbols": 4914400
+      },
+      "peak": 11530240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "scan": 2000900,
+        "symbols": 8698300
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "matrix": 2033600,
+        "sqrt": 617600,
+        "sin": 16571900,
+        "fib": 3710000
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268411758729,
+        "sqrt": 518493903391,
+        "sin": 346559362995,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "matrix": 2420700,
+        "sqrt": 618600,
+        "sin": 2119200,
+        "fib": 3386100
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268411758729,
+        "sqrt": 518493903391,
+        "sin": 346559362995,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "push": 1648500,
+        "list_get": 860100,
+        "record_new": 2439200,
+        "record_read": 2602800
+      },
+      "peak": 25935872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763153920
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "push": 2120500,
+        "list_get": 890100,
+        "record_new": 2094800,
+        "record_read": 3400700
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763153920
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "chain32": 13921800,
+        "chain64": 13874600,
+        "array32": 2476600,
+        "array64": 8819000
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 66018984,
+        "chain64": 17748467897652966,
+        "array32": 7134512953470976,
+        "array64": 7134512934340458
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "chain32": 13919700,
+        "chain64": 13888800,
+        "array32": 2927000,
+        "array64": 9646200
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 66018984,
+        "chain64": 17748467897652966,
+        "array32": 7134512953470976,
+        "array64": 7134512934340458
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "copies": 12365500
+      },
+      "peak": 13352960,
+      "checks": {
+        "copies": 17187995648
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "copies": 20503500
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17187995648
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "builder": 14637500,
+        "concat": 9121300
+      },
+      "peak": 63922176,
+      "checks": {
+        "builder": 929693696,
+        "concat": 443470848
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "builder": 2147600,
+        "concat": 21300
+      },
+      "peak": 13381632,
+      "checks": {
+        "builder": 929693696,
+        "concat": 443470848
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "write": 3069900,
+        "read": 6150100,
+        "hash": 5374600
+      },
+      "peak": 22130688,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "write": 5242700,
+        "read": 14183000,
+        "hash": 5496100
+      },
+      "peak": 135008256,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "sort": 17424500
+      },
+      "peak": 7008256,
+      "checks": {
+        "sort": 35446773988719328
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 16,
+      "ns": {
+        "sort": 16362100
+      },
+      "peak": 7020544,
+      "checks": {
+        "sort": 35446773988719328
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "int_set": 2536100,
+        "int_get": 711900
+      },
+      "peak": 8880128,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "int_set": 380000,
+        "int_get": 390300
+      },
+      "peak": 6500352,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "mix": 12065800,
+        "array": 1692000,
+        "str_set": 1748400,
+        "str_get": 7704800
+      },
+      "peak": 15458304,
+      "checks": {
+        "mix": 2428837049,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "mix": 11846000,
+        "array": 1559600,
+        "str_set": 6952500,
+        "str_get": 13437000
+      },
+      "peak": 19628032,
+      "checks": {
+        "mix": 2428837049,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "has": 14647300,
+        "miss": 15847400,
+        "get": 14762000
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17188519936
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "has": 8642100,
+        "miss": 5443000,
+        "get": 8601500
+      },
+      "peak": 13905920,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17188519936
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 17,
+      "ns": {
+        "has": 7453000,
+        "miss": 5432600,
+        "get": 59887400
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137508159488
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 17,
+      "ns": {
+        "has": 14358300,
+        "miss": 14962600,
+        "get": 107502400
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137508159488
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "scan": 1929100,
+        "symbols": 9167200
+      },
+      "peak": 19234816,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "scan": 1850000,
+        "symbols": 4945000
+      },
+      "peak": 11530240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "matrix": 2223600,
+        "sqrt": 617500,
+        "sin": 2170400,
+        "fib": 5520600
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268412440095,
+        "sqrt": 518493924188,
+        "sin": 346559454997,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "matrix": 2533000,
+        "sqrt": 626400,
+        "sin": 16166600,
+        "fib": 5959900
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268412440095,
+        "sqrt": 518493924188,
+        "sin": 346559454997,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "push": 2802100,
+        "list_get": 972600,
+        "record_new": 2402500,
+        "record_read": 2347200
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763678208
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "push": 1627400,
+        "list_get": 896400,
+        "record_new": 2104500,
+        "record_read": 2389700
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549763678208
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "chain32": 15145300,
+        "chain64": 13796100,
+        "array32": 2463900,
+        "array64": 9373600
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 67417080,
+        "chain64": 18212052637760148,
+        "array32": 7137177865064448,
+        "array64": 7137177873837260
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "chain32": 13889000,
+        "chain64": 13903700,
+        "array32": 2736200,
+        "array64": 9533200
+      },
+      "peak": 11186176,
+      "checks": {
+        "chain32": 67417080,
+        "chain64": 18212052637760148,
+        "array32": 7137177865064448,
+        "array64": 7137177873837260
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "copies": 20183000
+      },
+      "peak": 17530880,
+      "checks": {
+        "copies": 17188519936
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "copies": 13785900
+      },
+      "peak": 13352960,
+      "checks": {
+        "copies": 17188519936
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "builder": 2131600,
+        "concat": 21700
+      },
+      "peak": 13377536,
+      "checks": {
+        "builder": 1449787392,
+        "concat": 1940706304
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "builder": 14796400,
+        "concat": 9147500
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 1449787392,
+        "concat": 1940706304
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "write": 6402300,
+        "read": 16077800,
+        "hash": 5413300
+      },
+      "peak": 135008256,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "write": 3142800,
+        "read": 6696100,
+        "hash": 5384500
+      },
+      "peak": 22134784,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "sort": 16749700
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35458360282468478
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 17,
+      "ns": {
+        "sort": 16354800
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35458360282468478
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "int_set": 409300,
+        "int_get": 296100
+      },
+      "peak": 6508544,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "int_set": 2532100,
+        "int_get": 744800
+      },
+      "peak": 8880128,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "mix": 11928700,
+        "array": 1621900,
+        "str_set": 7748300,
+        "str_get": 13732700
+      },
+      "peak": 19628032,
+      "checks": {
+        "mix": 3017879528,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "mix": 11834500,
+        "array": 1533800,
+        "str_set": 1659700,
+        "str_get": 8296900
+      },
+      "peak": 15458304,
+      "checks": {
+        "mix": 3017879528,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "has": 7434300,
+        "miss": 5690900,
+        "get": 7263800
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17189044224
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "has": 15005600,
+        "miss": 14700700,
+        "get": 14305700
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17189044224
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 18,
+      "ns": {
+        "has": 14875800,
+        "miss": 13695600,
+        "get": 111935700
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137512353792
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 18,
+      "ns": {
+        "has": 7947900,
+        "miss": 5469500,
+        "get": 60209100
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137512353792
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "scan": 2213600,
+        "symbols": 5094300
+      },
+      "peak": 11526144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "scan": 1900000,
+        "symbols": 8488200
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "matrix": 2193800,
+        "sqrt": 619600,
+        "sin": 16180000,
+        "fib": 3638200
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268413140667,
+        "sqrt": 518493944914,
+        "sin": 346559546782,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "matrix": 2321900,
+        "sqrt": 617600,
+        "sin": 2225200,
+        "fib": 3449400
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268413140667,
+        "sqrt": 518493944914,
+        "sin": 346559546782,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "push": 1664300,
+        "list_get": 843900,
+        "record_new": 2326700,
+        "record_read": 3370400
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549764202496
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "push": 2263200,
+        "list_get": 1032100,
+        "record_new": 2569600,
+        "record_read": 3005800
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549764202496
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "chain32": 13822500,
+        "chain64": 13938600,
+        "array32": 2634500,
+        "array64": 9719100
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 68815184,
+        "chain64": 18675637377863404,
+        "array32": 7139842821070848,
+        "array64": 7139842813334158
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "chain32": 13934600,
+        "chain64": 13860100,
+        "array32": 2926300,
+        "array64": 8361900
+      },
+      "peak": 11190272,
+      "checks": {
+        "chain32": 68815184,
+        "chain64": 18675637377863404,
+        "array32": 7139842821070848,
+        "array64": 7139842813334158
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "copies": 13692500
+      },
+      "peak": 13361152,
+      "checks": {
+        "copies": 17189044224
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "copies": 22720900
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17189044224
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "builder": 14506800,
+        "concat": 9129400
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 1701445632,
+        "concat": 264950784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "builder": 2205700,
+        "concat": 25800
+      },
+      "peak": 13377536,
+      "checks": {
+        "builder": 1701445632,
+        "concat": 264950784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "write": 2885900,
+        "read": 6466100,
+        "hash": 5386200
+      },
+      "peak": 22130688,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "write": 6123200,
+        "read": 14771300,
+        "hash": 5566800
+      },
+      "peak": 135012352,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "sort": 16283200
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35487240326353496
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 18,
+      "ns": {
+        "sort": 16167400
+      },
+      "peak": 7020544,
+      "checks": {
+        "sort": 35487240326353496
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "int_set": 2531900,
+        "int_get": 719600
+      },
+      "peak": 8876032,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "int_set": 391600,
+        "int_get": 267700
+      },
+      "peak": 6504448,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "mix": 11808100,
+        "array": 1570800,
+        "str_set": 1709800,
+        "str_get": 7838500
+      },
+      "peak": 15466496,
+      "checks": {
+        "mix": 2831923491,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "mix": 11836800,
+        "array": 1650500,
+        "str_set": 7406400,
+        "str_get": 13061900
+      },
+      "peak": 19623936,
+      "checks": {
+        "mix": 2831923491,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "has": 14293600,
+        "miss": 15423400,
+        "get": 14798600
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17189568512
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "has": 8539100,
+        "miss": 5117200,
+        "get": 8505400
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17189568512
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 19,
+      "ns": {
+        "has": 7188600,
+        "miss": 5861800,
+        "get": 58100900
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137516548096
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 19,
+      "ns": {
+        "has": 15663600,
+        "miss": 15143300,
+        "get": 123530200
+      },
+      "peak": 18067456,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137516548096
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "scan": 1884700,
+        "symbols": 8422400
+      },
+      "peak": 19226624,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "scan": 1882800,
+        "symbols": 5457000
+      },
+      "peak": 11530240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "matrix": 2159800,
+        "sqrt": 617800,
+        "sin": 2106500,
+        "fib": 5481100
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268413924952,
+        "sqrt": 518493965569,
+        "sin": 346559638337,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "matrix": 2215400,
+        "sqrt": 641800,
+        "sin": 16194500,
+        "fib": 5730400
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268413924952,
+        "sqrt": 518493965569,
+        "sin": 346559638337,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "push": 2448500,
+        "list_get": 1022700,
+        "record_new": 2136700,
+        "record_read": 2405500
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549764726784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "push": 1993600,
+        "list_get": 876500,
+        "record_new": 2191100,
+        "record_read": 2572000
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549764726784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "chain32": 13788300,
+        "chain64": 13821700,
+        "array32": 2946800,
+        "array64": 9428100
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 70213288,
+        "chain64": 19139222117967304,
+        "array32": 7142507771985920,
+        "array64": 7142507752831016
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "chain32": 13898300,
+        "chain64": 13864700,
+        "array32": 2977500,
+        "array64": 9434700
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 70213288,
+        "chain64": 19139222117967304,
+        "array32": 7142507771985920,
+        "array64": 7142507752831016
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "copies": 21503000
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17189568512
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "copies": 14302600
+      },
+      "peak": 13352960,
+      "checks": {
+        "copies": 17189568512
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "builder": 2232600,
+        "concat": 26100
+      },
+      "peak": 13377536,
+      "checks": {
+        "builder": 678035456,
+        "concat": 55628800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "builder": 14449800,
+        "concat": 9275000
+      },
+      "peak": 63922176,
+      "checks": {
+        "builder": 678035456,
+        "concat": 55628800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "write": 5308700,
+        "read": 14168100,
+        "hash": 5374000
+      },
+      "peak": 135012352,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "write": 2414600,
+        "read": 5876900,
+        "hash": 5508300
+      },
+      "peak": 22126592,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "sort": 16185700
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35457125996419224
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 19,
+      "ns": {
+        "sort": 16402700
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35457125996419224
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "int_set": 374300,
+        "int_get": 265300
+      },
+      "peak": 6500352,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "int_set": 2843900,
+        "int_get": 792300
+      },
+      "peak": 8880128,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "mix": 12234500,
+        "array": 1547100,
+        "str_set": 8038200,
+        "str_get": 13694600
+      },
+      "peak": 19623936,
+      "checks": {
+        "mix": 1837275235,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "mix": 11991700,
+        "array": 1542200,
+        "str_set": 1709800,
+        "str_get": 8238200
+      },
+      "peak": 15458304,
+      "checks": {
+        "mix": 1837275235,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "has": 9057900,
+        "miss": 5463000,
+        "get": 7664000
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17190092800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "has": 15624200,
+        "miss": 14747500,
+        "get": 14437100
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17190092800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 20,
+      "ns": {
+        "has": 14438800,
+        "miss": 14581800,
+        "get": 114355900
+      },
+      "peak": 18067456,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137520742400
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 20,
+      "ns": {
+        "has": 7969600,
+        "miss": 5256500,
+        "get": 58719000
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137520742400
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "scan": 1875300,
+        "symbols": 5187000
+      },
+      "peak": 11534336,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "scan": 1923400,
+        "symbols": 9158300
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "matrix": 2338700,
+        "sqrt": 621300,
+        "sin": 16449800,
+        "fib": 3605500
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268414716621,
+        "sqrt": 518493986154,
+        "sin": 346559729650,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "matrix": 2623800,
+        "sqrt": 664400,
+        "sin": 2110800,
+        "fib": 3385900
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268414716621,
+        "sqrt": 518493986154,
+        "sin": 346559729650,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "push": 2023800,
+        "list_get": 895500,
+        "record_new": 2109100,
+        "record_read": 2402300
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549765251072
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "push": 2178500,
+        "list_get": 887500,
+        "record_new": 2175200,
+        "record_read": 2420800
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549765251072
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "chain32": 13791700,
+        "chain64": 13810900,
+        "array32": 2856700,
+        "array64": 9478500
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 71611384,
+        "chain64": 19602806858069528,
+        "array32": 7145172687040512,
+        "array64": 7145172692327717
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "chain32": 14080000,
+        "chain64": 13787400,
+        "array32": 2651000,
+        "array64": 9483300
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 71611384,
+        "chain64": 19602806858069528,
+        "array32": 7145172687040512,
+        "array64": 7145172692327717
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "copies": 13810400
+      },
+      "peak": 13357056,
+      "checks": {
+        "copies": 17190092800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "copies": 20635500
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17190092800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "builder": 14407300,
+        "concat": 9312300
+      },
+      "peak": 63913984,
+      "checks": {
+        "builder": 929693696,
+        "concat": 443470848
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "builder": 2119800,
+        "concat": 22300
+      },
+      "peak": 13381632,
+      "checks": {
+        "builder": 929693696,
+        "concat": 443470848
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "write": 2692500,
+        "read": 6463400,
+        "hash": 5428000
+      },
+      "peak": 22130688,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "write": 7315400,
+        "read": 14787200,
+        "hash": 5499000
+      },
+      "peak": 135008256,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "sort": 16470900
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35510097394239550
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 20,
+      "ns": {
+        "sort": 16409600
+      },
+      "peak": 7020544,
+      "checks": {
+        "sort": 35510097394239550
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "int_set": 2563700,
+        "int_get": 807200
+      },
+      "peak": 8876032,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "int_set": 390800,
+        "int_get": 309800
+      },
+      "peak": 6508544,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "mix": 12007800,
+        "array": 1572600,
+        "str_set": 1664000,
+        "str_get": 7703500
+      },
+      "peak": 15458304,
+      "checks": {
+        "mix": 1990725288,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "mix": 11953800,
+        "array": 1580100,
+        "str_set": 7433300,
+        "str_get": 14997400
+      },
+      "peak": 19628032,
+      "checks": {
+        "mix": 1990725288,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "has": 15239000,
+        "miss": 14134000,
+        "get": 13398300
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17190617088
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "has": 7777700,
+        "miss": 7280000,
+        "get": 7445800
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17190617088
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 21,
+      "ns": {
+        "has": 7882100,
+        "miss": 5104800,
+        "get": 60484900
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137524936704
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 21,
+      "ns": {
+        "has": 15077700,
+        "miss": 14792800,
+        "get": 110805000
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137524936704
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "scan": 1907300,
+        "symbols": 8688900
+      },
+      "peak": 19230720,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "scan": 1955200,
+        "symbols": 5105400
+      },
+      "peak": 11526144,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "matrix": 2683500,
+        "sqrt": 618200,
+        "sin": 2109000,
+        "fib": 5532800
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268415507918,
+        "sqrt": 518494006669,
+        "sin": 346559820707,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "matrix": 2012000,
+        "sqrt": 617500,
+        "sin": 16160200,
+        "fib": 5924300
+      },
+      "peak": 6496256,
+      "checks": {
+        "matrix": 268415507918,
+        "sqrt": 518494006669,
+        "sin": 346559820707,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "push": 2285800,
+        "list_get": 853500,
+        "record_new": 2445000,
+        "record_read": 4092900
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549765775360
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "push": 2023500,
+        "list_get": 1095100,
+        "record_new": 3082300,
+        "record_read": 3105000
+      },
+      "peak": 25935872,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549765775360
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "chain32": 13864000,
+        "chain64": 13820600,
+        "array32": 2745500,
+        "array64": 9761300
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 73009488,
+        "chain64": 20066391598175296,
+        "array32": 7147837577523200,
+        "array64": 7147837631824584
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "chain32": 13828800,
+        "chain64": 13831700,
+        "array32": 2978500,
+        "array64": 9623300
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 73009488,
+        "chain64": 20066391598175296,
+        "array32": 7147837577523200,
+        "array64": 7147837631824584
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "copies": 22146200
+      },
+      "peak": 17530880,
+      "checks": {
+        "copies": 17190617088
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "copies": 14106200
+      },
+      "peak": 13357056,
+      "checks": {
+        "copies": 17190617088
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "builder": 2256600,
+        "concat": 23000
+      },
+      "peak": 13377536,
+      "checks": {
+        "builder": 1449787392,
+        "concat": 1940706304
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "builder": 14593900,
+        "concat": 9973500
+      },
+      "peak": 63918080,
+      "checks": {
+        "builder": 1449787392,
+        "concat": 1940706304
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "write": 5753900,
+        "read": 14983400,
+        "hash": 5403600
+      },
+      "peak": 135008256,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "write": 2716700,
+        "read": 5511000,
+        "hash": 5409600
+      },
+      "peak": 22134784,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "sort": 16362400
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35457593538569357
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 21,
+      "ns": {
+        "sort": 17280900
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35457593538569357
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "int_set": 382600,
+        "int_get": 267300
+      },
+      "peak": 6500352,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "int_set": 2913800,
+        "int_get": 1108300
+      },
+      "peak": 8871936,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "mix": 11859000,
+        "array": 1575000,
+        "str_set": 7715700,
+        "str_get": 13855500
+      },
+      "peak": 19628032,
+      "checks": {
+        "mix": 1435254265,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "mix": 11829600,
+        "array": 1629300,
+        "str_set": 1791400,
+        "str_get": 8460600
+      },
+      "peak": 15458304,
+      "checks": {
+        "mix": 1435254265,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "has": 8401900,
+        "miss": 5294500,
+        "get": 7051200
+      },
+      "peak": 13905920,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17191141376
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "has": 14943700,
+        "miss": 14286700,
+        "get": 15258600
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17191141376
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 22,
+      "ns": {
+        "has": 14451900,
+        "miss": 15132900,
+        "get": 109957000
+      },
+      "peak": 18067456,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137529131008
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 22,
+      "ns": {
+        "has": 7414800,
+        "miss": 5235100,
+        "get": 59809900
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137529131008
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "scan": 1835900,
+        "symbols": 4786700
+      },
+      "peak": 11530240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "scan": 1914800,
+        "symbols": 8870000
+      },
+      "peak": 19234816,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "matrix": 2230300,
+        "sqrt": 617900,
+        "sin": 16259000,
+        "fib": 4148100
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268416318421,
+        "sqrt": 518494027115,
+        "sin": 346559911496,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "matrix": 2343600,
+        "sqrt": 618200,
+        "sin": 2120900,
+        "fib": 3615400
+      },
+      "peak": 6492160,
+      "checks": {
+        "matrix": 268416318421,
+        "sqrt": 518494027115,
+        "sin": 346559911496,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "push": 1705200,
+        "list_get": 893600,
+        "record_new": 2820700,
+        "record_read": 3247700
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549766299648
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "push": 2493100,
+        "list_get": 1115800,
+        "record_new": 2014100,
+        "record_read": 2347500
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549766299648
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "chain32": 13792700,
+        "chain64": 14074900,
+        "array32": 2932500,
+        "array64": 9650600
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 74407592,
+        "chain64": 20529976338279196,
+        "array32": 7150502569598976,
+        "array64": 7150502571321425
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "chain32": 13946000,
+        "chain64": 13823600,
+        "array32": 2593400,
+        "array64": 9409400
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 74407592,
+        "chain64": 20529976338279196,
+        "array32": 7150502569598976,
+        "array64": 7150502571321425
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "copies": 11603900
+      },
+      "peak": 13357056,
+      "checks": {
+        "copies": 17191141376
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "copies": 21835400
+      },
+      "peak": 17522688,
+      "checks": {
+        "copies": 17191141376
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "builder": 14684100,
+        "concat": 9670300
+      },
+      "peak": 63913984,
+      "checks": {
+        "builder": 1701445632,
+        "concat": 264950784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "builder": 2060500,
+        "concat": 19900
+      },
+      "peak": 13373440,
+      "checks": {
+        "builder": 1701445632,
+        "concat": 264950784
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "write": 2368200,
+        "read": 6148100,
+        "hash": 5434200
+      },
+      "peak": 22134784,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "write": 7034700,
+        "read": 16218900,
+        "hash": 5396600
+      },
+      "peak": 135012352,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "sort": 16329100
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35468974851848945
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 22,
+      "ns": {
+        "sort": 16403500
+      },
+      "peak": 7016448,
+      "checks": {
+        "sort": 35468974851848945
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "int_set": 2568900,
+        "int_get": 706800
+      },
+      "peak": 8945664,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "int_set": 433900,
+        "int_get": 302100
+      },
+      "peak": 6504448,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "mix": 11931200,
+        "array": 1543600,
+        "str_set": 1685800,
+        "str_get": 8832400
+      },
+      "peak": 15466496,
+      "checks": {
+        "mix": 1319545650,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "mix": 11933700,
+        "array": 1641100,
+        "str_set": 6776800,
+        "str_get": 14155500
+      },
+      "peak": 19615744,
+      "checks": {
+        "mix": 1319545650,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "has": 14493900,
+        "miss": 15124600,
+        "get": 13189400
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17191665664
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "has": 7935400,
+        "miss": 5880800,
+        "get": 7343000
+      },
+      "peak": 13910016,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17191665664
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 23,
+      "ns": {
+        "has": 7778100,
+        "miss": 5055100,
+        "get": 59069500
+      },
+      "peak": 13905920,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137533325312
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 23,
+      "ns": {
+        "has": 14727800,
+        "miss": 14303100,
+        "get": 107751800
+      },
+      "peak": 18075648,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137533325312
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "scan": 1912000,
+        "symbols": 8594500
+      },
+      "peak": 19234816,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "scan": 1837900,
+        "symbols": 5068500
+      },
+      "peak": 11522048,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "matrix": 2293200,
+        "sqrt": 617700,
+        "sin": 2112800,
+        "fib": 5545500
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268417200815,
+        "sqrt": 518494047494,
+        "sin": 346560002006,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "matrix": 2281100,
+        "sqrt": 618100,
+        "sin": 16404800,
+        "fib": 5845000
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268417200815,
+        "sqrt": 518494047494,
+        "sin": 346560002006,
+        "fib": 3524578
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "push": 2084600,
+        "list_get": 843500,
+        "record_new": 2251500,
+        "record_read": 3295900
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549766823936
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "push": 1726500,
+        "list_get": 906600,
+        "record_new": 2234900,
+        "record_read": 3265900
+      },
+      "peak": 25927680,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549766823936
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "chain32": 13784200,
+        "chain64": 13817400,
+        "array32": 2541100,
+        "array64": 9419400
+      },
+      "peak": 11198464,
+      "checks": {
+        "chain32": 75805688,
+        "chain64": 20993561078386672,
+        "array32": 7153167569117184,
+        "array64": 7153167510818158
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "chain32": 13876300,
+        "chain64": 13926200,
+        "array32": 2843100,
+        "array64": 9662200
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 75805688,
+        "chain64": 20993561078386672,
+        "array32": 7153167569117184,
+        "array64": 7153167510818158
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "copies": 22258100
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17191665664
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "copies": 13864800
+      },
+      "peak": 13361152,
+      "checks": {
+        "copies": 17191665664
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "builder": 2185300,
+        "concat": 21300
+      },
+      "peak": 13377536,
+      "checks": {
+        "builder": 678035456,
+        "concat": 55628800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "builder": 14819400,
+        "concat": 9585700
+      },
+      "peak": 63922176,
+      "checks": {
+        "builder": 678035456,
+        "concat": 55628800
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "write": 7414900,
+        "read": 14797400,
+        "hash": 5374200
+      },
+      "peak": 135012352,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "write": 2479800,
+        "read": 5075600,
+        "hash": 5534000
+      },
+      "peak": 22130688,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "sort": 16816500
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35492290251263871
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 23,
+      "ns": {
+        "sort": 16265500
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35492290251263871
+      }
+    },
+    {
+      "version": "after",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "int_set": 375200,
+        "int_get": 270200
+      },
+      "peak": 6504448,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "integers",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "int_set": 3091400,
+        "int_get": 888800
+      },
+      "peak": 8876032,
+      "checks": {
+        "int_set": 32768,
+        "int_get": 2147418112
+      }
+    },
+    {
+      "version": "before",
+      "mode": "base",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "mix": 11852900,
+        "array": 1569400,
+        "str_set": 7759200,
+        "str_get": 13341300
+      },
+      "peak": 19619840,
+      "checks": {
+        "mix": 257527143,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "base",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "mix": 12236200,
+        "array": 1533400,
+        "str_set": 1703400,
+        "str_get": 8755500
+      },
+      "peak": 15462400,
+      "checks": {
+        "mix": 257527143,
+        "array": 549755289600,
+        "str_get": 17179607040
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "has": 8253200,
+        "miss": 6048400,
+        "get": 9170500
+      },
+      "peak": 13914112,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17192189952
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "has": 19740200,
+        "miss": 14245800,
+        "get": 13968600
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 17192189952
+      }
+    },
+    {
+      "version": "before",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 24,
+      "ns": {
+        "has": 14384900,
+        "miss": 14300000,
+        "get": 115483200
+      },
+      "peak": 18071552,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137537519616
+      }
+    },
+    {
+      "version": "after",
+      "mode": "maps",
+      "repeat": 8,
+      "run": 24,
+      "ns": {
+        "has": 7981000,
+        "miss": 5399000,
+        "get": 57880500
+      },
+      "peak": 13905920,
+      "checks": {
+        "has": 524288,
+        "miss": -524288,
+        "get": 137537519616
+      }
+    },
+    {
+      "version": "after",
+      "mode": "source",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "scan": 1933200,
+        "symbols": 5120300
+      },
+      "peak": 11530240,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "source",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "scan": 1839900,
+        "symbols": 9287800
+      },
+      "peak": 19226624,
+      "checks": {
+        "scan": 743396,
+        "symbols": 65288010
+      }
+    },
+    {
+      "version": "before",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "matrix": 2572300,
+        "sqrt": 631100,
+        "sin": 17159200,
+        "fib": 3706600
+      },
+      "peak": 6488064,
+      "checks": {
+        "matrix": 268418037908,
+        "sqrt": 518494067805,
+        "sin": 346560092223,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "compute",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "matrix": 2872200,
+        "sqrt": 624000,
+        "sin": 2106500,
+        "fib": 3383700
+      },
+      "peak": 6500352,
+      "checks": {
+        "matrix": 268418037908,
+        "sqrt": 518494067805,
+        "sin": 346560092223,
+        "fib": 2178309
+      }
+    },
+    {
+      "version": "after",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "push": 1761900,
+        "list_get": 838100,
+        "record_new": 2069200,
+        "record_read": 2361800
+      },
+      "peak": 25931776,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549767348224
+      }
+    },
+    {
+      "version": "before",
+      "mode": "containers",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "push": 2108400,
+        "list_get": 859500,
+        "record_new": 2400300,
+        "record_read": 2337800
+      },
+      "peak": 25923584,
+      "checks": {
+        "push": 524288,
+        "list_get": 137438691328,
+        "record_new": 524288,
+        "record_read": 549767348224
+      }
+    },
+    {
+      "version": "before",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "chain32": 13802900,
+        "chain64": 13813100,
+        "array32": 2731800,
+        "array64": 8664700
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 77203792,
+        "chain64": 21457145818493488,
+        "array32": 7155832461037568,
+        "array64": 7155832450315128
+      }
+    },
+    {
+      "version": "after",
+      "mode": "fp",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "chain32": 13979900,
+        "chain64": 13875500,
+        "array32": 2968800,
+        "array64": 9336400
+      },
+      "peak": 11194368,
+      "checks": {
+        "chain32": 77203792,
+        "chain64": 21457145818493488,
+        "array32": 7155832461037568,
+        "array64": 7155832450315128
+      }
+    },
+    {
+      "version": "after",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "copies": 13011400
+      },
+      "peak": 13357056,
+      "checks": {
+        "copies": 17192189952
+      }
+    },
+    {
+      "version": "before",
+      "mode": "copies",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "copies": 20607400
+      },
+      "peak": 17526784,
+      "checks": {
+        "copies": 17192189952
+      }
+    },
+    {
+      "version": "before",
+      "mode": "text",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "builder": 14612400,
+        "concat": 9241700
+      },
+      "peak": 63922176,
+      "checks": {
+        "builder": 929693696,
+        "concat": 443470848
+      }
+    },
+    {
+      "version": "after",
+      "mode": "text",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "builder": 2032400,
+        "concat": 19400
+      },
+      "peak": 13373440,
+      "checks": {
+        "builder": 929693696,
+        "concat": 443470848
+      }
+    },
+    {
+      "version": "after",
+      "mode": "io",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "write": 2966600,
+        "read": 5968200,
+        "hash": 5452800
+      },
+      "peak": 22134784,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "io",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "write": 8541900,
+        "read": 13968200,
+        "hash": 5388400
+      },
+      "peak": 135008256,
+      "checks": {
+        "write": 8388608,
+        "read": 8388608,
+        "hash": 297802522
+      }
+    },
+    {
+      "version": "before",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "sort": 16917300
+      },
+      "peak": 7012352,
+      "checks": {
+        "sort": 35455012099535319
+      }
+    },
+    {
+      "version": "after",
+      "mode": "sort",
+      "repeat": 1,
+      "run": 24,
+      "ns": {
+        "sort": 16368800
+      },
+      "peak": 7020544,
+      "checks": {
+        "sort": 35455012099535319
+      }
+    }
+  ],
+  "check": [
+    {
+      "version": "before",
+      "run": 1,
+      "ns": 379303300,
+      "peak": 360665088
+    },
+    {
+      "version": "after",
+      "run": 1,
+      "ns": 348931300,
+      "peak": 337096704
+    },
+    {
+      "version": "after",
+      "run": 2,
+      "ns": 353335500,
+      "peak": 337096704
+    },
+    {
+      "version": "before",
+      "run": 2,
+      "ns": 400363500,
+      "peak": 360669184
+    },
+    {
+      "version": "before",
+      "run": 3,
+      "ns": 398796400,
+      "peak": 360665088
+    },
+    {
+      "version": "after",
+      "run": 3,
+      "ns": 364699300,
+      "peak": 337100800
+    },
+    {
+      "version": "after",
+      "run": 4,
+      "ns": 364445600,
+      "peak": 337096704
+    },
+    {
+      "version": "before",
+      "run": 4,
+      "ns": 398411200,
+      "peak": 360665088
+    },
+    {
+      "version": "before",
+      "run": 5,
+      "ns": 395651300,
+      "peak": 360665088
+    },
+    {
+      "version": "after",
+      "run": 5,
+      "ns": 373069900,
+      "peak": 337096704
+    },
+    {
+      "version": "after",
+      "run": 6,
+      "ns": 357323700,
+      "peak": 337100800
+    },
+    {
+      "version": "before",
+      "run": 6,
+      "ns": 390848600,
+      "peak": 360669184
+    },
+    {
+      "version": "before",
+      "run": 7,
+      "ns": 390824400,
+      "peak": 360669184
+    },
+    {
+      "version": "after",
+      "run": 7,
+      "ns": 366807800,
+      "peak": 337096704
+    },
+    {
+      "version": "after",
+      "run": 8,
+      "ns": 366232400,
+      "peak": 337100800
+    },
+    {
+      "version": "before",
+      "run": 8,
+      "ns": 398790800,
+      "peak": 360660992
+    },
+    {
+      "version": "before",
+      "run": 9,
+      "ns": 402122300,
+      "peak": 360669184
+    },
+    {
+      "version": "after",
+      "run": 9,
+      "ns": 348179000,
+      "peak": 337100800
+    },
+    {
+      "version": "after",
+      "run": 10,
+      "ns": 350198300,
+      "peak": 337100800
+    },
+    {
+      "version": "before",
+      "run": 10,
+      "ns": 390334700,
+      "peak": 360669184
+    }
+  ],
+  "payload": "358d5ef41eb0246d5a1a18fcc29410a09a6b23776cc3a9b7a69f93d367d0c845",
+  "src": "932ae9f69acb77cc6293206734efb0d116887b416eba3a9be673760849dff2fc",
+  "check_report": "9786a73ad25149bb6b39349813862d4e31b3b7ed08a69de040cc185e45a6e849"
+}

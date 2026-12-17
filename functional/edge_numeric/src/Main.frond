@@ -12,6 +12,7 @@
 // 新发现限制（见文件末尾注释 + 报告）：
 //   Limit-A: u128 MAX 字面量无法表示（parse_int 返回 i128，超 i128 范围 → None → 静默失败）
 
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

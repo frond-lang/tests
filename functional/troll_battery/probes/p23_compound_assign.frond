@@ -1,4 +1,5 @@
 // p23_compound_assign.frond — 复合赋值运算符专项测试（含位运算复合赋值）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

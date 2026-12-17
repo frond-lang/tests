@@ -1,0 +1,30 @@
+// EXPECT-EXIT 0
+// Exercise the UTF-8 runtime primitives used by StringIterator and Path.from.
+import std.io.Path
+import std.core.types.Str
+
+fun main(): i32 {
+    val sample = "Aé中🎯"
+    val it = str_iter(sample)
+    if (it.next() ?? -1) != 65 { return 1 }
+    if (it.next() ?? -1) != 233 { return 2 }
+    if (it.next() ?? -1) != 20013 { return 3 }
+    if (it.next() ?? -1) != 127919 { return 4 }
+    if it.next() != null || it.next() != null { return 5 }
+    if Path.from("C:folder").is_absolute_path() {
+        return 11
+    }
+    if Path.from("🎯:folder").is_absolute_path() {
+        return 12
+    }
+    if (Path.from("🎯/folder").filename() ?? "") != "folder" {
+        return 13
+    }
+    if Str.join([], "、") != "" || Str.join(["", ""], "") != "" {
+        return 14
+    }
+    if Str.join(["", sample, "\u{0}", ""], "、") != "、Aé中🎯、\u{0}、" {
+        return 15
+    }
+    0
+}

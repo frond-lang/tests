@@ -1,4 +1,5 @@
 // 功能验证：泛型类型别名（CmpFn<T> 经任何应用点展开为真实函数类型）
+import std.io.Console.{println}
 type CmpFn<T> = (T, T) -> i32
 type ElemArr<E> = E[]
 

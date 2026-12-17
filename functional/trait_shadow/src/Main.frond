@@ -9,6 +9,8 @@
 // 本套件用引擎支持的形态：抽象方法显式实现 + trait 形参 vtable 分派 +
 // 子 trait 默认方法内经 this 的抽象分派。
 
+import std.io.Console.{println}
+import std.core.reflect.Reflect
 var failures: i32 = 0
 
 fun check(ok: bool, label: str): void {

@@ -1,0 +1,27 @@
+// EXPECT-EXIT 0
+type Pick = | Skip | Take
+var effects: i32 = 0
+
+fun mark(): bool { effects = effects + 10; true }
+
+fun apply(x: Pick): void {
+    match x {
+        Skip => { effects = effects + 1 }
+        Take => { mark() }
+    }
+}
+
+fun select_value(x: Pick): i32 {
+    match x {
+        Skip => 3
+        Take => 7
+    }
+}
+
+fun main(): i32 {
+    apply(Take)
+    apply(Skip)
+    if effects != 11 { return 1 }
+    if select_value(Take) != 7 || select_value(Skip) != 3 { return 2 }
+    0
+}

@@ -13,6 +13,7 @@ import std.encoding.Hex
 import std.io.Fs
 import std.io.Path
 import std.core.types.Str
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

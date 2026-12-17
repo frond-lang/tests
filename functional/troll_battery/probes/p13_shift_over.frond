@@ -1,4 +1,5 @@
 // 移位位数 >= 位宽
+import std.io.Console.{println}
 fun main(): void {
     val s1: i32 = 1i32 << 32i32
     val s2: i32 = 1i32 << 33i32

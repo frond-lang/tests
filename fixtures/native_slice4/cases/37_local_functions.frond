@@ -1,0 +1,37 @@
+// EXPECT-EXIT 0
+// The same local body must use the concrete signature of each outer instance.
+fun read<T>(value: T): T {
+    fun get(): T { value }
+    get()
+}
+
+fun calc(n: i32): i32 { n + 1 }
+
+type Counter = Counter(value: i32) {
+    fun current(): i32 { value }
+    fun reader(): () -> i32 {
+        fun get(): i32 { this.value + value + current() }
+        get
+    }
+}
+
+fun main(): i32 {
+    val before = calc(2)
+    fun calc(n: i32) { n + 4 }
+    val inner = {
+        fun calc(n: i32): i32 { n + 7 }
+        calc(2)
+    }
+    if before != 3 || inner != 9 || calc(2) != 6 { return 1 }
+
+    val base = 2
+    fun product(n: i32): i32 {
+        if n == 0 { base } else { n * product(n - 1) }
+    }
+    val indirect = product
+    if product(5) != 240 || indirect(3) != 12 { return 2 }
+    if read(42) != 42 || read("ok") != "ok" { return 3 }
+    val get = Counter(14).reader()
+    if get() != 42 { return 4 }
+    0
+}

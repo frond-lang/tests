@@ -1,4 +1,5 @@
 // 功能验证：引用写穿（`&x` 静态重绑——名字读/写与 `*r` 读/写共享同一 Cell）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

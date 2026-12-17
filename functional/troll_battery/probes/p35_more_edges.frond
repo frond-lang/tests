@@ -1,4 +1,5 @@
 // p35_more_edges.frond — 更多边缘测试：for-in array, string ops, defer in loop, nullable chains
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

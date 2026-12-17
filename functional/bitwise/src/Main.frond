@@ -1,4 +1,5 @@
 // 功能验证：位运算（AND/OR/XOR/NOT/移位/优先级/位操作）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

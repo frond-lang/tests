@@ -1,4 +1,5 @@
 // p37_p2_batch2.frond — P2 探测：trait 继承、关联类型、闭包捕获、字符串模板、浮点边缘
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

@@ -1,4 +1,5 @@
 // p31_misc_features.frond — 杂项特性测试：escape sequences, neg literal boundary, as cast, sci notation
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

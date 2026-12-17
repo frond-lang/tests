@@ -1,4 +1,5 @@
 // EXPECT: no method 'fnv1a' on type 'i32'
+import std.io.Console.{println}
 fun main(): void {
     val x = 42
     val h = x.fnv1a()

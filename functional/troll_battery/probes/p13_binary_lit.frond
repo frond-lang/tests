@@ -1,4 +1,5 @@
 // 二进制字面量
+import std.io.Console.{println}
 fun main(): void {
     val bin: i32 = 0b1010i32
     println("bin={bin}")

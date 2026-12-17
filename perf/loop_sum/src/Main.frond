@@ -1,5 +1,6 @@
 // 性能测试：大循环求和（压测循环/算术/类型转换）
 import std.time.Instant
+import std.io.Console.{println}
 
 fun main(): void {
     println("=== Loop Sum Benchmark ===")

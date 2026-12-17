@@ -1,4 +1,5 @@
 // EXPECT: missing return value
+import std.io.Console.{println}
 fun main(): void {
     val f = fun(): i32 { val x: i32 = 1 }
     println("{f()}")

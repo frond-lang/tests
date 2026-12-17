@@ -6,6 +6,7 @@
 // the module-qualified form.
 // EXPECT: function 'starts_with' expects 2 argument(s) but got 1
 import std.core.types.Str.{starts_with}
+import std.io.Console.{println}
 
 fun main(): void {
     println(starts_with("abc"))

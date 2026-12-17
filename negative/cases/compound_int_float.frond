@@ -1,4 +1,5 @@
 // EXPECT: cannot operate on 'i32' and 'f64'
+import std.io.Console.{println}
 fun main(): void {
     var x: i32 = 1
     x += 2.0

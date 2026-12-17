@@ -1,0 +1,25 @@
+// EXPECT-EXIT 0
+import std.os.Thread
+import std.time.Timer
+
+fun main(): i32 {
+    var n = 1
+    fun add(i: i32): void { n += i }
+    val run = async fun(): Async<i32> {
+        Timer(1).await()
+        add(2)
+        n
+    }
+    val t = run()
+    add(39)
+    if t.await() != 42 || n != 42 { return 1 }
+
+    // The worker receives an independent copy of the captured graph.
+    fun compute(): i32 { add(1); n }
+    val result = match Thread.spawn(compute) {
+        Ok(h) => match h.join() { Ok(v) => v, Err(_) => 0 },
+        Err(_) => 0,
+    }
+    if n != 42 || result != 43 { return 2 }
+    0
+}

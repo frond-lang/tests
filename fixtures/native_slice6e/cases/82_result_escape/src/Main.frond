@@ -1,0 +1,56 @@
+// EXPECT-EXIT 0
+type Cell = Cell(pub value: i64)
+type Choice = | Empty | Item(Cell)
+
+fun maybe(c: Cell, hit: bool): Cell? {
+    if !hit { return null }
+    c
+}
+
+fun read(c: Cell, fail: bool): Throw<Cell, Cell> {
+    if fail { throw c }
+    Ok(c)
+}
+
+fun relay(c: Cell, fail: bool): Throw<i64, Cell> {
+    val item = read(c, fail)?
+    Ok(item.value)
+}
+
+fun retain(c: Cell): Throw<Cell, Cell> {
+    match read(c, false) { whole => whole }
+}
+
+fun nested(c: Cell): Throw<Cell?, Cell> {
+    Ok(maybe(c, true))
+}
+
+fun main(): i32 {
+    val first = Cell(42)
+    val saved = maybe(first, true)
+    val escaped = retain(first)
+    val failed = relay(first, true)
+    val wrapped = nested(first)
+    var i: i64 = 0
+    while i < 8193 {
+        val c = Cell(i)
+        if maybe(c, false) != null || maybe(c, true)!.value != i { return 1 }
+        if (relay(c, false) ?? -1i64) != i { return 2 }
+        match Item(c) {
+            Item(x) => { x.value = i + 1 },
+            _ => { return 3 },
+        }
+        if c.value != i + 1 || Item(c) == Empty { return 4 }
+        match read(c, true) {
+            Error(x) => { if x.value != i + 1 { return 5 } },
+            _ => { return 6 },
+        }
+        i = i + 1
+    }
+    first.value = 73
+    if saved!.value != 73 { return 7 }
+    match escaped { Ok(x) => { if x.value != 73 { return 8 } }, _ => { return 9 } }
+    match failed { Error(x) => { if x.value != 73 { return 10 } }, _ => { return 11 } }
+    match wrapped { Ok(x) => { if x!.value != 73 { return 12 } }, _ => { return 13 } }
+    0
+}

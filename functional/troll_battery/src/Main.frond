@@ -1,3 +1,4 @@
+import std.io.Console.{println}
 type Color = | Red | Green | Blue
 fun toStr(c: Color): str {
     match c {

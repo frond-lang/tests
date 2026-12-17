@@ -1,4 +1,5 @@
 // p26_defer_minitest.frond — defer 赋值最小化测试
+import std.io.Console.{println}
 var g: i32 = 0
 var s: str = ""
 

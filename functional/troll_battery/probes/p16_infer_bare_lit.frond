@@ -1,4 +1,5 @@
 // 类型推断:整数字面量与浮点统一
+import std.io.Console.{println}
 fun id<T>(x: T): T { x }
 fun main(): void {
     val a = id(1)

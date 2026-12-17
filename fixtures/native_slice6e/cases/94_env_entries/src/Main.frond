@@ -1,0 +1,48 @@
+// EXPECT-EXIT 0
+import std.os.Env
+import std.os.Info
+
+fun contains_entry(expected: str): bool {
+    val entries = Env.vars()
+    var i: usize = 0
+    while i < entries.len() {
+        if entries[i] == expected { return true }
+        i = i + 1
+    }
+    false
+}
+
+fun main(): i32 {
+    val key = "FROND_NATIVE_测试_94"
+    match Env.set(key, "值=🌿") {
+        Ok(_) => {},
+        Err(_) => return 1,
+    }
+    if Env.get(key) != "值=🌿" { return 2 }
+    if !contains_entry(key + "=值=🌿") { return 3 }
+    match Env.set(key + "=invalid", "wrong") {
+        Ok(_) => return 4,
+        Err(_) => {},
+    }
+    match Env.set(key + "\u{0}suffix", "wrong") {
+        Ok(_) => return 5,
+        Err(_) => {},
+    }
+    if Env.get(key) != "值=🌿" { return 6 }
+    match Env.set(key, "") {
+        Ok(_) => {},
+        Err(_) => return 7,
+    }
+    if Env.get(key) != "" { return 8 }
+    if contains_entry(key + "=") == (Info.os_name() == "windows") { return 9 }
+    match Env.set(key, "second") {
+        Ok(_) => {},
+        Err(_) => return 10,
+    }
+    match Env.remove(key) {
+        Ok(_) => {},
+        Err(_) => return 11,
+    }
+    if Env.get(key) != "" || contains_entry(key + "=second") { return 12 }
+    0
+}

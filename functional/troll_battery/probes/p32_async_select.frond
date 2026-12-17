@@ -1,4 +1,5 @@
 // p32_async_select.frond — async + select 表达式测试（顶层 async 函数）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {
@@ -24,8 +25,8 @@ async fun inc_async(x: i32): i32 { x + 1 }
 
 val ch1 = channel<i32>(1)
 val ch2 = channel<i32>(1)
-async fun producer1(): void { ch1.send(42) }
-async fun producer2(): void { ch2.send(99) }
+async fun producer1(): void { match ch1.send(42) { Ok(_) => {}, Error(_) => {} } }
+async fun producer2(): void { match ch2.send(99) { Ok(_) => {}, Error(_) => {} } }
 
 pub fun main(): void {
     println("=== Async + Select ===")

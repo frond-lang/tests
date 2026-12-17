@@ -2,6 +2,7 @@
 // Bug #87: 移位曾被排在相等/关系比较之下（SHIFT_PREC=7 < EQUALITY=8），
 // `1 << flag == MASK` 被解析为 `1 << (flag == MASK)` 且 bool 静默转 0/1。
 // C 系惯例：移位必须高于比较（`* /` > `+ -` > 移位 > 关系 > 相等 > `&` > `^` > `|`）。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

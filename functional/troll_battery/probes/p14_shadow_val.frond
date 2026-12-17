@@ -1,4 +1,5 @@
 // val 遮蔽(同名重新声明)
+import std.io.Console.{println}
 fun main(): void {
     val x: i32 = 1i32
     val x: i32 = 2i32

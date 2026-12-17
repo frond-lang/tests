@@ -8,6 +8,7 @@ import A
 import B
 import std.collections.Map
 import std.collections.List
+import std.io.Console.{println}
 
 type WEnt = WEnt(pub trait_name: str, pub type_id: i64, pub slots: Map<str, i64>, pub type_name: str)
 

@@ -3,6 +3,7 @@
 // 等待者（而非 SubgraphComplete），否则 await 之后的续执行静默丢失。
 import std.io.Fs
 import std.io.File
+import std.io.Console.{print, println}
 
 var failures: i32 = 0
 

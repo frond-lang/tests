@@ -1,0 +1,14 @@
+// EXPECT-EXIT 0
+import Left
+import Right
+import std.io.Console.{println}
+
+fun main(): i32 {
+    if Left.read() != 11 || Right.read() != 22 { return 1 }
+    Left.update()
+    if Left.read() != 16 || Right.read() != 22 { return 2 }
+    Right.update()
+    if Left.read() != 16 || Right.read() != 37 { return 3 }
+    println("isolated")
+    0
+}

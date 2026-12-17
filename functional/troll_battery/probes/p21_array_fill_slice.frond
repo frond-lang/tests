@@ -1,4 +1,5 @@
 // p21_array_fill_slice.frond — 数组 fill 语法 + 切片操作专项测试
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

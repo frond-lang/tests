@@ -1,4 +1,5 @@
 // p29_defer_toplevel.frond — defer 字段赋值测试（顶层类型）
+import std.io.Console.{println}
 type Box = Box(v: i32) {
     pub fun &defer_field(x: i32): void {
         defer this.v = x

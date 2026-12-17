@@ -1,4 +1,5 @@
 // EXPECT: lambda body type incompatible with declared return type
+import std.io.Console.{println}
 fun main(): void {
     val f = fun(): str { 1 }
     println("{f()}")

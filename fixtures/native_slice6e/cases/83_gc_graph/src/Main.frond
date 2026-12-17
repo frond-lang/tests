@@ -1,0 +1,61 @@
+// EXPECT-EXIT 0
+type Link = Link(pub id: i64, pub next: Link?)
+type Bucket = Bucket(pub items: Link[])
+
+var saved = Link(41, null)
+var visits: i64 = 0
+
+fun make(id: i64): Link { Link(id, null) }
+fun visit(): void { visits = visits + 1 }
+fun pair(x: Link, y: Link): bool { x.id == 71 && y.id == 72 }
+
+fun wrap(x: Link, depth: i64): Throw<Link, Link> {
+    defer visit()
+    if depth == 0 { return Ok(x) }
+    val y = wrap(x, depth - 1)?
+    if y.id < 0 { throw y }
+    Ok(y)
+}
+
+fun replace(b: Bucket, n: i64): void {
+    val x = make(n)
+    x.next = x
+    b.items[0] = x
+    saved.next = x
+}
+
+fun main(): i32 {
+    val b = Bucket([make(11), make(12), make(13)])
+    val c = b.items[0..2] ++ [make(14)]
+    val alias = b.items[0]
+    alias.next = c[1]
+    c[1].next = alias
+    val text = "a{make(1).id}b{make(2).id}c{make(3).id}"
+    if text != "a1b2c3" { return 1 }
+    var n: i64 = 0
+    while n < 9000 {
+        replace(b, n)
+        if b.items[0].next!.id != n || saved.next!.id != n { return 2 }
+        n = n + 1
+    }
+    if c[0].next!.next!.id != 11 || saved.id != 41 { return 3 }
+    saved.next!.id = 91
+    if b.items[0].id != 91 { return 4 }
+    match wrap(c[2], 12) {
+        Ok(k) => { if k.id != 14 || visits != 13 { return 5 } },
+        _ => { return 6 },
+    }
+    match wrap(make(-1), 3) {
+        Error(e) => { if e.id != -1 || visits != 17 { return 7 } },
+        _ => { return 8 },
+    }
+    // The first argument is only an SSA temporary while the second argument
+    // executes statements that clear their own temporary slots.
+    val valid = pair(make(71), if saved.id == 41 {
+        val middle = make(73)
+        middle.next = make(74)
+        make(middle.next!.id - 2)
+    } else { make(0) })
+    if !valid { return 9 }
+    0
+}

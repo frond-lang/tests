@@ -1,0 +1,33 @@
+// EXPECT-EXIT 0
+type Marker = Marker(pub id: i64)
+
+fun make(i: i64): Throw<i64[], Marker> {
+    if (i & 1) == 1 { throw Marker(i) }
+    Ok([i, i + 1, i + 2])
+}
+
+fun main(): i32 {
+    val first = make(0)
+    val saved = [first, ..8193]
+    var i: usize = 0
+    while i < saved.len() {
+        saved[i] = make(i as i64)
+        i = i + 1
+    }
+    while i > 0 {
+        i = i - 1
+        val n = i as i64
+        match saved[i] {
+            Ok(a) => {
+                if (n & 1) != 0 || a.len() != 3 || a[0] != n || a[2] != n + 2 { return 1 }
+                a[1] = -1
+            },
+            Error(e) => { if (n & 1) == 0 || e.id != n { return 2 } }
+        }
+    }
+    match first {
+        Ok(a) => { if a[1] != 1 { return 3 } },
+        Error(_) => { return 4 }
+    }
+    0
+}

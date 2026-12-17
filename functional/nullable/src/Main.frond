@@ -1,4 +1,5 @@
 // 功能验证：可空类型（T?/?? 合并/! 断言/? 传播/? . 链式访问）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

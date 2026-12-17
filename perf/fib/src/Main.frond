@@ -1,5 +1,6 @@
 // 性能测试：Fibonacci 递归（压测函数调用栈/递归/整数算术）
 import std.time.Instant
+import std.io.Console.{println}
 
 fun fib(n: i64): i64 {
     if n < 2 { n } else { fib(n - 1) + fib(n - 2) }

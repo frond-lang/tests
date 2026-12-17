@@ -1,4 +1,5 @@
 // p27_defer_capture.frond — defer 捕获局部变量 vs 全局变量
+import std.io.Console.{println}
 var g_s: str = ""
 
 pub fun main(): void {

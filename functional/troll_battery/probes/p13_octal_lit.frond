@@ -1,4 +1,5 @@
 // 八进制字面量
+import std.io.Console.{println}
 fun main(): void {
     val oct: i32 = 0o17i32
     println("oct={oct}")

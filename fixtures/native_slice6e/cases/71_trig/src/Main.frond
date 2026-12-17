@@ -1,0 +1,36 @@
+// EXPECT-EXIT 0
+import std.math.Trig
+
+fun invalid(x: f64): bool {
+    val s = Trig.sin(x)
+    val c = Trig.cos(x)
+    val t = Trig.tan(x)
+    s != s && c != c && t != t
+}
+
+fun invalid32(x: f32): bool {
+    val s = Trig.sin(x)
+    val c = Trig.cos(x)
+    val t = Trig.tan(x)
+    s != s && c != c && t != t
+}
+
+fun main(): i32 {
+    if Trig.sin(0.0) != 0.0 || Trig.cos(-0.0) != 1.0 { return 1 }
+    if 1.0 / Trig.sin(-0.0) >= 0.0 || 1.0 / Trig.tan(-0.0) >= 0.0 { return 2 }
+    if 1.0f32 / Trig.sin(-0.0f32) >= 0.0f32 || 1.0f32 / Trig.tan(-0.0f32) >= 0.0f32 { return 3 }
+    if Trig.sin(0x1p-1074) != 0x1p-1074 || Trig.tan(0x1p-149f32) != 0x1p-149f32 { return 4 }
+    if !invalid(1.0 / 0.0) || !invalid(-1.0 / 0.0) || !invalid(0.0 / 0.0) { return 5 }
+    if !invalid32(1.0f32 / 0.0f32) || !invalid32(-1.0f32 / 0.0f32) || !invalid32(0.0f32 / 0.0f32) { return 6 }
+    val quarter = 0x1.921fb54442d18p+0
+    if Trig.sin(quarter) != 1.0 || Trig.cos(quarter * 2.0) != -1.0 { return 7 }
+    if Trig.tan(quarter) < 1.63e16 || Trig.tan(quarter) > 1.64e16 { return 8 }
+    val large = 0x1.fffffffffffffp+1023
+    val s = Trig.sin(large)
+    val c = Trig.cos(large)
+    if !(s > 0.00496195478918 && s < 0.00496195478919) { return 9 }
+    if !(c < -0.99998768942655 && c > -0.99998768942657) { return 10 }
+    if Trig.sin(-large) != -s || Trig.cos(-large) != c { return 11 }
+    if Trig.sin(1.0f32) != 0.8414709848f32 || Trig.cos(1.0f32) != 0.5403023059f32 { return 12 }
+    0
+}

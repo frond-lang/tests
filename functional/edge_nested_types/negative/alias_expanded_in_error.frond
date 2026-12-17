@@ -2,6 +2,7 @@
 // 期望（frond debug --stage check，exit 1）：
 //   type annotation mismatch: expected 'Mat2D', found 'i64[2][1]'
 //   type annotation mismatch: expected 'I64Arr', found 'i32[2]'
+import std.io.Console.{println}
 type Mat2D = i32[][]
 type I64Arr = i64[]
 fun main(): void {

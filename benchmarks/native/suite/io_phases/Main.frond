@@ -1,0 +1,44 @@
+import std.io.File
+import std.io.Fs
+import std.io.Path
+import std.os.Proc
+import std.time.Instant
+import std.io.Console.{println}
+
+// Isolate opening a recently written file and the cost of a fresh buffer.
+// This probe uses the same read primitive as File. A short read is a failed
+// sample because this test controls the exact contents and expected length.
+async fun sample(): Async<Throw<i32, IOError>> {
+    val src = Path.from("input.bin")
+    val dst = Path.from("output.bin")
+    val bytes = Fs.read_file_bytes(src).await()?
+    val reuse = [0u8, ..bytes.len()]
+    val after_write = Proc.args()[0] == "rewrite"
+    var i = 0
+    while i < 8 {
+        if after_write { Fs.write_file_bytes(dst, bytes).await()? }
+        val t0 = Instant.now()
+        val f = File.open(dst, File.read_only()).await()?
+        val t1 = Instant.now()
+        val info = File.stat_of(dst).await()?
+        val t2 = Instant.now()
+        val n = info.size as usize
+        if n != reuse.len() { return Ok(2) }
+        val data = if i % 2 == 0 { [0u8, ..n] } else { reuse }
+        val t3 = Instant.now()
+        val got = __file_read_into(f.fd(), data, n)
+        val t4 = Instant.now()
+        val tail = f.read(8192).await()?
+        val t5 = Instant.now()
+        f.close().await()?
+        val t6 = Instant.now()
+        if got != n as i64 || tail.len() != 0 || data != bytes { return Ok(3) }
+        println("{i} {t1.ns() - t0.ns()} {t2.ns() - t1.ns()} {t3.ns() - t2.ns()} {t4.ns() - t3.ns()} {t5.ns() - t4.ns()} {t6.ns() - t5.ns()}")
+        // Ensure the next read actually changes the reused buffer.
+        if i % 2 != 0 { data[0] = data[0] ^ 255u8 }
+        i = i + 1
+    }
+    Ok(0)
+}
+
+async fun main(): Async<i32> { sample().await() ?? 1 }

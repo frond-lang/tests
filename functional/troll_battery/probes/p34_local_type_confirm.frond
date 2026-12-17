@@ -1,4 +1,5 @@
 // p34_local_type_confirm.frond — 确认局部类型（函数体内定义的类型）bug
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

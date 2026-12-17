@@ -11,6 +11,7 @@
 // 新发现限制（见文件末尾注释 + 报告）：
 //   Limit-B (Bug #26 已修复): 同一 val 数组跨多个 while 循环复用时，后续循环现已正确读取数组元素
 
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

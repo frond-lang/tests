@@ -1,4 +1,5 @@
 // EXPECT: cannot bind a nullable value
+import std.io.Console.{println}
 fun main(): void {
     val x: i32? = null
     val a: i32 = x

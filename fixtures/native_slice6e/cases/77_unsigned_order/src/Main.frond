@@ -1,0 +1,31 @@
+// EXPECT-EXIT 0
+import std.collections.IntMap
+
+fun ordered(x: u32, y: u32): bool {
+    x > y && x >= y && y < x && y <= x &&
+        !(x < y) && !(x <= y) && !(y > x) && !(y >= x) &&
+        x != y && x == x && x <= x && x >= x
+}
+
+fun main(): i32 {
+    val keys = [0u32, 1u32, 0x7fffffffu32, 0x80000000u32, 0xffffffffu32]
+    var i: usize = 1
+    while i < keys.len() {
+        if !ordered(keys[i], keys[i - 1]) { return 1 }
+        i = i + 1
+    }
+    if 0x80000000u32 < 2u32 || !(0xffffffffu32 > 1u32) { return 2 }
+    if 0xffu8 <= 0x7fu8 || 0xffffu16 <= 0x7fffu16 { return 3 }
+    if 0xffffffffffffffffu64 <= 0x7fffffffffffffffu64 { return 4 }
+    if (0xffffffffffffffffu64 as usize) <= (1 as usize) { return 5 }
+    if (keys[3] as i32) >= 0i32 || (keys[4] as i32) >= 0i32 { return 6 }
+    val table = IntMap.empty<str>()
+    var j: i64 = 0
+    while j < 500 {
+        table.set(j * 7 - 500, "value")
+        j = j + 1
+    }
+    if (table.get(-500 + 7 * 10) ?? "") != "value" { return 7 }
+    if !table.remove(-430i64) || table.has(-500 + 7 * 10) { return 8 }
+    0
+}

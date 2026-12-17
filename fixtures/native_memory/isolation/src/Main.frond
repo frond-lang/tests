@@ -1,0 +1,11 @@
+// These names also occur in the compiler's private runtime.
+fun raw_load(v: u64): u64 { v + 1 }
+fun collect(n: i32): i32 { n + 2 }
+fun rt_frond_gc_poll(n: u64): u64 { n + 2 }
+
+fun main(): i32 {
+    if raw_load(41) != 42 { return 1 }
+    if collect(40) != 42 { return 2 }
+    if rt_frond_gc_poll(40) != 42 { return 3 }
+    0
+}

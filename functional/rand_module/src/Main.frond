@@ -2,6 +2,7 @@
 // 确定性(seed 复现)/前进性/值域(f64∈[0,1)、range 含端点)/seed(0) 安全/
 // usize 与 len/索引的直接组合。
 import std.rand.Rand
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

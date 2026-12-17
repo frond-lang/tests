@@ -1,0 +1,9 @@
+var offsets: i32[] = [20]
+var count: i32 = 2
+
+pub fun update(): void {
+    offsets = [30]
+    count = 7
+}
+
+pub fun read(): i32 { offsets[0] + count }

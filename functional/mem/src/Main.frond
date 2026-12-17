@@ -7,6 +7,7 @@
 import std.core.mem
 import std.math
 import std.time.Instant
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

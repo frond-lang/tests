@@ -7,6 +7,7 @@ import std.os.Info
 import std.os.Os
 import std.io.Path
 import std.core.types.Str
+import std.io.Console.{println}
 
 var failures: i32 = 0
 
@@ -169,7 +170,9 @@ fun main(): void {
     // 长跑子进程:短超时 Ok(null)(未退出,句柄仍可用)→ kill → wait_timeout
     // 收割退出码(Windows TerminateProcess=1;POSIX SIGKILL=137)。
     if on_windows {
-        match Proc.spawn("cmd", ["/c", "ping", "-n", "10", "127.0.0.1"]) {
+        // Start the long-running program directly. Killing a shell would leave
+        // ping alive with the test runner's stdout pipe after the final result.
+        match Proc.spawn("ping", ["-n", "10", "127.0.0.1"]) {
             Ok(p) => {
                 val timed_out = match p.wait_timeout(300) {
                     Ok(c) => c == null,
@@ -187,7 +190,7 @@ fun main(): void {
             Err(e) => check(false, "spawn ping ({e.message})"),
         }
     } else {
-        match Proc.spawn("sh", ["-c", "sleep 5"]) {
+        match Proc.spawn("sleep", ["5"]) {
             Ok(p) => {
                 val timed_out = match p.wait_timeout(300) {
                     Ok(c) => c == null,

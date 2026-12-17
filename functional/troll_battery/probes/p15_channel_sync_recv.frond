@@ -1,4 +1,5 @@
 // 同步 channel recv 返回值
+import std.io.Console.{println}
 fun main(): void {
     val ch = channel<i32>(2)
     ch.send(42)

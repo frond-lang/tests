@@ -9,6 +9,7 @@
 //   Bug #39: 递归数组后 inline concat 失效 → 本测试不依赖数组 inline concat
 //
 // 探测目标：栈深度极限、TCO 实际上限、相互递归环、Ackermann 增长
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

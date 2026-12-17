@@ -1,4 +1,5 @@
 // defer 基本执行(语句形式,LIFO)
+import std.io.Console.{println}
 fun main(): void {
     println("before defer")
     defer println("defer 1")

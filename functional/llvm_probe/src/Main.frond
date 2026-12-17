@@ -10,6 +10,8 @@ import std.core.types.Str
 import std.os.Env
 import std.os.Info
 import std.os.Proc
+import std.io.Console.{println}
+import std.ffi.FfiError
 
 // 资产解析序(最终形态的雏形,BOOTSTRAP_PLAN 4b):发布态由
 // Assets.extract 从内嵌字节解出(默认)→ 开发态 FRONDC_TOOLCHAIN
@@ -137,9 +139,13 @@ fun run_probe(): Throw<void, FfiError> {
     check(out.exit_code == 0, "lld linked {exe} (exit {out.exit_code})")
 
     // 5) 跑产物,断言退出码 42
-    val runner = Proc.spawn("./" + exe, [])?
-    val rc = runner.wait()?
-    check(rc == 42, "probe exits 42 (got {rc})")
+    match Proc.spawn("./" + exe, []) {
+        Ok(runner) => match runner.wait() {
+            Ok(rc) => check(rc == 42, "probe exits 42 (got {rc})"),
+            Err(e) => check(false, "wait for probe failed: {e.message}"),
+        },
+        Err(e) => check(false, "spawn probe failed: {e.message}"),
+    }
 
     Ok(void)
 }

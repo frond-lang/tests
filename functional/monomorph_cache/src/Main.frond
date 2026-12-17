@@ -11,6 +11,7 @@ import CrossA
 import CrossB
 import std.math
 import std.core.hash
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

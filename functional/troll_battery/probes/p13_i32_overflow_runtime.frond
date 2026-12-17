@@ -1,4 +1,5 @@
 // i32 运行时溢出:MAX + 1
+import std.io.Console.{println}
 fun main(): void {
     val maxI32: i32 = 2147483647i32
     val over: i32 = maxI32 + 1i32

@@ -1,4 +1,5 @@
 // 多个 async 并发修改全局变量(数据竞争探测)
+import std.io.Console.{println}
 var counter: i32 = 0i32
 
 async fun bump(): Async<void> {

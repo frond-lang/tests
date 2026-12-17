@@ -1,4 +1,5 @@
 // EXPECT: cannot pass a nullable value
+import std.io.Console.{println}
 fun want(v: i32): i32 { v + 1 }
 
 fun main(): void {

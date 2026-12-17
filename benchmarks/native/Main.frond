@@ -1,0 +1,74 @@
+import std.collections.Map
+import std.os.Proc
+import std.time.Instant
+import std.io.Console.{println}
+
+fun mix(seed: u32): u32 {
+    var x = seed
+    var i = 0
+    while i < 10000000 {
+        x = x ^ (x << 13u32)
+        x = x ^ (x >> 17u32)
+        x = x ^ (x << 5u32)
+        i = i + 1
+    }
+    x
+}
+
+fun array_sum(seed: u32): i64 {
+    val a = [0u32, ..1048576]
+    var i: usize = 0
+    while i < a.len() {
+        a[i] = (i as u32) ^ seed
+        i = i + 1
+    }
+    var sum: i64 = 0
+    i = 0
+    while i < a.len() {
+        val pos = (i * 4099) & 1048575
+        sum = sum + (a[pos] as i64)
+        i = i + 1
+    }
+    sum
+}
+
+fun build_table(keys: str[]): Map<str, i64> {
+    val m = Map.empty<str, i64>()
+    var i: usize = 0
+    while i < keys.len() {
+        m.set(keys[i], i as i64)
+        i = i + 1
+    }
+    m
+}
+
+fun lookup(m: Map<str, i64>, keys: str[]): i64 {
+    var sum: i64 = 0
+    var i: usize = 0
+    while i < 524288 {
+        val pos = (i * 4099) & 65535
+        sum = sum + (m.get(keys[pos]) ?? -1i64)
+        i = i + 1
+    }
+    sum
+}
+
+fun main(): void {
+    val seed = Proc.args()[0].len() as u32
+    val keys = ["", ..65536]
+    var i: usize = 0
+    while i < keys.len() {
+        keys[i] = "symbol_{i}"
+        i = i + 1
+    }
+    val t0 = Instant.now()
+    val x = mix(seed)
+    val t1 = Instant.now()
+    val y = array_sum(seed)
+    val t2 = Instant.now()
+    val m = build_table(keys)
+    val t3 = Instant.now()
+    val z = lookup(m, keys)
+    val t4 = Instant.now()
+    println("{x} {y} {z} {t1.ns() - t0.ns()} {t2.ns() - t1.ns()} {t3.ns() - t2.ns()} {t4.ns() - t3.ns()}")
+}

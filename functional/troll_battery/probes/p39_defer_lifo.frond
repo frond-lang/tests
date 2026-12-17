@@ -1,4 +1,5 @@
 // p39_defer_lifo.frond — 专门验证 defer LIFO 顺序
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

@@ -1,0 +1,38 @@
+// EXPECT-EXIT 0
+trait BaseScore {
+    fun bias(): i32
+    fun score(n: i32): i32 { this.bias() + n }
+}
+trait Doubled(BaseScore) {
+    fun score(n: i32): i32 { 2 * super.score(n + 1) }
+}
+
+// Each specialization has a different offset for delta. The parent body
+// must call bias on the concrete receiver even when reached via super.
+type Score<T>: Doubled = Score(prefix: T, delta: i32) {
+    fun bias(): i32 { delta }
+    override fun score(n: i32): i32 { super.score(n) + 3 }
+}
+type Simple<T>: Doubled = Simple(prefix: T, delta: i32) {
+    fun bias(): i32 { delta }
+}
+
+// The call through Counter and the super call use the same base method.
+// Only the former should dispatch to Offset when its task starts.
+type Counter = Counter(value: i32) {
+    async fun count(n: i32): Async<i32> { value + n }
+}
+type Offset(Counter) = Offset() {
+    async fun count(n: i32): Async<i32> { super.count(n).await() + 10 }
+}
+fun via_base(obj: Counter): i32 { obj.count(2).await() }
+
+fun main(): i32 {
+    if Score("prefix", 4).score(5) != 23 { return 1 }
+    if Score(1i32, 7).score(2) != 23 { return 2 }
+    if Simple(3i64, 8).score(2) != 22 { return 3 }
+    if Simple(1i32, 6).score(2) != 18 { return 4 }
+    if via_base(Offset(7)) != 19 { return 5 }
+    if via_base(Counter(7)) != 9 { return 6 }
+    0
+}

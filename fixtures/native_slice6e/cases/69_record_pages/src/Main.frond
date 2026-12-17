@@ -1,0 +1,27 @@
+// EXPECT-EXIT 0
+type Pair = Pair(pub n: i64, pub text: str)
+type Cell<T> = Cell(pub value: T) { pub fun read(): T { value } }
+type Tiny = Tiny(pub bit: bool)
+
+fun make(i: i64, s: str): Pair { Pair(i, "{s}_{i}") }
+
+fun main(): i32 {
+    val prefix = "keep".bytes() as str
+    val early = make(-1, prefix)
+    val saved = [Cell(early), ..12291]
+    var i: usize = 0
+    while i < saved.len() {
+        val tiny = Tiny((i & 1) != 0)
+        val p = make(i as i64, prefix)
+        saved[i] = Cell(p)
+        if tiny.bit != ((i & 1) != 0) { return 1 }
+        i = i + 1
+    }
+    while i > 0 {
+        i = i - 1
+        val p = saved[i].read()
+        if p.n != (i as i64) || p.text != "keep_{i}" { return 2 }
+    }
+    if early.n != -1 || early.text != "keep_-1" || prefix != "keep" { return 3 }
+    0
+}

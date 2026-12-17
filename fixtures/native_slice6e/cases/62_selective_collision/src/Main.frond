@@ -1,0 +1,9 @@
+// EXPECT-EXIT 0
+import Left.{resolve as left_resolve}
+import Right.{resolve as right_resolve}
+
+fun main(): i32 {
+    if left_resolve(20) != 21 { return 1 }
+    if right_resolve(20) != 30 { return 2 }
+    0
+}

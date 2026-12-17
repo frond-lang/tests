@@ -1,4 +1,5 @@
 // 验证 #84 修复的通用性：多种 divergence 形式后的不可达代码
+import std.io.Console.{println}
 fun alwaysThrow(): Throw<void, Error> {
     throw Error("always")
 }

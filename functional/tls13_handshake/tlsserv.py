@@ -11,13 +11,13 @@ import threading
 import os
 import datetime
 
-from cryptography import x509
-from cryptography.x509.oid import NameOID
-from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import ec
-
 
 def make_cert(dirpath):
+    from cryptography import x509
+    from cryptography.x509.oid import NameOID
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+
     key = ec.generate_private_key(ec.SECP256R1())
     name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "localhost")])
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -82,6 +82,10 @@ def main():
                         line = buf[:idx+1]
                         buf = buf[idx+1:]
                         tls.sendall(line)
+        except (ssl.SSLEOFError, ConnectionResetError, ConnectionAbortedError):
+            # The readiness probe closes before ClientHello. The negative
+            # pin and trust-anchor cases intentionally abandon the connection.
+            return
         except Exception as e:
             print("SERV", e, file=sys.stderr, flush=True)
 

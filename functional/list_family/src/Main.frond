@@ -12,6 +12,7 @@ import std.collections.List
 import std.collections.ArrayList
 import std.collections.LinkedList
 import std.collections.IntSet
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

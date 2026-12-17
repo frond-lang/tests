@@ -1,0 +1,17 @@
+// EXPECT-EXIT 0
+import std.ffi.FfiError
+type Wrapped(FfiError) = Wrapped(pub note: str)
+
+fun main(): i32 {
+    match Lib.open("frond-missing-ffi-error-base") {
+        Ok(lib) => { lib.close(); return 1 }
+        Error(err) => {
+            match err.kind {
+                OpenFailed => {}
+                _ => { return 2 }
+            }
+            if err.message.len() == 0 { return 3 }
+        }
+    }
+    0
+}

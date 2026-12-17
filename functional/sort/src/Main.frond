@@ -1,11 +1,13 @@
-// 功能验证：builtin/sort — 数组排序与有序数组二分
+// 功能验证：std.core.sort — 数组排序与有序数组二分
 // 公开形态=方法糖：arr.sort() / arr.sort_by(cmp) / arr.is_sorted() /
 // arr.lower_bound(v) / arr.upper_bound(v)（与 arr.iter() 同款机制）。
-// 标量元素数组走 C 堆排序快路；str[] 与自定义比较器走纯 Frond 堆排序。
+// 宿主对标量数组直接排序；str[] 与自定义比较器走纯 Frond 堆排序。
 // 排序为原地、不稳定、升序。
 import std.core.mem
 import std.math
 import std.time.Instant
+import std.io.Console.{println}
+import std.core.sort.Sort
 
 var failures: i32 = 0
 
@@ -30,12 +32,12 @@ fun summary(): void {
 type Pair = Pair(k: i32, v: str)
 
 fun main(): void {
-    println("=== builtin/sort ===")
+    println("=== std.core.sort ===")
 
-    // ── sort：标量 C 快路 ────────────────────────────────
+    // ── sort：标量数组 ────────────────────────────────
     val a: i32[] = [5, 3, 9, 1, 7, 3, 8, 2, 6, 4]
     a.sort()
-    check(a.is_sorted(), "sort i32 (C) + is_sorted")
+    check(a.is_sorted(), "sort i32 + is_sorted")
     check(a[0] == 1 && a[9] == 9, "sort i32 endpoints")
 
     val neg: i32[] = [-5, 3, -9, 0, 2147483647, -2147483648, 3]
@@ -66,11 +68,11 @@ fun main(): void {
     // bool/char（全宽补齐批）
     val sb: bool[] = [true, false, true, false]
     sb.sort()
-    check(!sb[0] && !sb[1] && sb[2] && sb[3], "sort bool (C)")
+    check(!sb[0] && !sb[1] && sb[2] && sb[3], "sort bool")
 
     val sc: char[] = ['中', 'a', 'B', '7']
     sc.sort()
-    check(sc[0] == '7' && sc[1] == 'B' && sc[2] == 'a' && sc[3] == '中', "sort char code points (C)")
+    check(sc[0] == '7' && sc[1] == 'B' && sc[2] == 'a' && sc[3] == '中', "sort char code points")
 
     // i128/u128/f16/f128（全宽补齐第二批：C 路四类型）
     // 注意：数组字面量里裸整型字面量是 i32 标签（存量推断缺口——元素不随
@@ -81,7 +83,7 @@ fun main(): void {
     val i128_max = (i128_one << 127) - i128_one
     val si128: i128[] = [i128_one - i128_one, i128_max, -i128_one, i128_min, i128_one + 4]
     si128.sort()
-    check(si128[0] == i128_min && si128[4] == i128_max && si128.is_sorted(), "sort i128 extremes (C)")
+    check(si128[0] == i128_min && si128[4] == i128_max && si128.is_sorted(), "sort i128 extremes")
     check(si128[1] == -i128_one && si128[2] == 0 && si128[3] == 5, "sort i128 full order")
 
     val u128_zero: u128 = 0
@@ -89,16 +91,16 @@ fun main(): void {
     val u128_max = ~u128_zero
     val su128: u128[] = [u128_max, u128_one, u128_zero, u128_max - u128_one]
     su128.sort()
-    check(su128[0] == u128_zero && su128[1] == u128_one && su128[2] == u128_max - u128_one && su128[3] == u128_max, "sort u128 top range (C)")
+    check(su128[0] == u128_zero && su128[1] == u128_one && su128[2] == u128_max - u128_one && su128[3] == u128_max, "sort u128 top range")
 
     val sf16: f16[] = [3.5f16, -1.5f16, 0.0f16, -0.0f16, 2.5f16]
     sf16.sort()
-    check(sf16[0] == -1.5f16 && sf16[4] == 3.5f16, "sort f16 numeric (C)")
+    check(sf16[0] == -1.5f16 && sf16[4] == 3.5f16, "sort f16 numeric")
     check(sf16[1] == 0.0f16 && sf16[2] == 0.0f16 && sf16[3] == 2.5f16, "sort f16 zeros collapse to middle")
 
     val sf128: f128[] = [1.5f128, -0.0f128, 0.0f128, -2.5f128]
     sf128.sort()
-    check(sf128[0] == -2.5f128 && sf128[3] == 1.5f128, "sort f128 totalOrder (C)")
+    check(sf128[0] == -2.5f128 && sf128[3] == 1.5f128, "sort f128 totalOrder")
     // totalOrder 区分 ±0：-0.0 必须排在 +0.0 前（1/x 的符号可判别）
     check(1.0f128 / sf128[1] < 0.0f128 && 1.0f128 / sf128[2] > 0.0f128,
           "sort f128 -0.0 strictly before +0.0")
@@ -193,7 +195,7 @@ fun main(): void {
     val ws: str[] = ["apple", "fig", "pear"]
     check(ws.lower_bound("fig") == 1 && ws.upper_bound("fig") == 2, "bounds str[]")
 
-    // ── C 路/泛型路一致性（随机置换两种路同结果）────────
+    // ── 乱序数组排序────────
     val perm: i32[] = [9, 4, 7, 2, 8, 1, 6, 3, 5, 0]
     perm.sort()
     var all_eq = true
@@ -202,9 +204,9 @@ fun main(): void {
         if perm[i] != i as i32 { all_eq = false }
         i = i + 1
     }
-    check(all_eq, "sort permutation identity (C path)")
+    check(all_eq, "sort permutation identity")
 
-    // ── 性能锚点（防退化回纯 Frond 路）─────────────────
+    // ── 性能锚点（宿主标量列）─────────────────
     println("")
     println("  perf anchors:")
     val n = 1048576 as usize

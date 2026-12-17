@@ -1,0 +1,20 @@
+// EXPECT-EXIT 0
+import Shapes
+import std.core.types.Str
+
+fun main(): i32 {
+    val pair = Shapes.Pair(12, 30)
+    var visits = 0
+    if "frond".starts_with("fro") {
+        match pair.left {
+            12 => { visits = visits + 1; pair }
+            _ => { return 1 }
+        }
+    }
+    if visits != 1 { return 2 }
+    val total = match visits {
+        1 => { if pair.left < pair.right { pair.left + pair.right } else { 0 } }
+        _ => 0
+    }
+    if total == 42 { 0 } else { 3 }
+}

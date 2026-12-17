@@ -1,0 +1,60 @@
+// EXPECT-EXIT 0
+import std.collections.ArrayList
+import std.collections.LinkedList
+import std.collections.List
+import std.collections.HashMap
+import std.core.hash.Hash
+import std.core.reflect.Reflect
+
+// Writing and reading through different static types exposes a dispatch
+// error that a push/pop pair through the same base could hide.
+fun append(xs: List<i64>): void { xs.push(9i64) }
+fun label(xs: List<str>): void { xs.push("nine") }
+fun first(xs: List<i64>): i64 { xs.get(0) ?? -1i64 }
+
+type Left = Left(pub marker: i64)
+type Right = Right(pub value: str) {
+    fun read(): str { value }
+    fun show(): str { "[" + read() + "]" }
+}
+type Both(Left, Right) = Both(pub suffix: str) {
+    fun read(): str { super.read() + suffix }
+}
+
+fun update(r: Right): str {
+    r.value = "new"
+    r.show()
+}
+
+type Distance = Distance(f64)
+
+fun main(): i32 {
+    val unused = LinkedList.empty()
+    if unused.as_array().len() != 0 || unused.pop() != null { return 1 }
+    val xs = LinkedList.empty()
+    append(xs)
+    if (xs.get(0) ?? -1i64) != 9i64 || xs.capacity() != 0 { return 2 }
+    xs.push_front(7i64)
+    if first(xs) != 7i64 { return 3 }
+    val ys = LinkedList.empty()
+    label(ys)
+    if ys.as_array() != ["nine"] { return 4 }
+    val plain = ArrayList.empty()
+    append(plain)
+    if first(plain) != 9i64 { return 5 }
+    val map = HashMap.empty()
+    map.set("k", 13i64)
+    if (map.get("k") ?? 0i64) != 13i64 { return 6 }
+
+    val obj = Both(17i64, "old", "!")
+    if update(obj) != "[new!]" || obj.marker != 17i64 || obj.value != "new" { return 7 }
+    if update(Right("old")) != "[new]" { return 8 }
+    val copy = obj.clone()
+    copy.suffix = "?"
+    if update(copy) != "[new?]" || obj.show() != "[new!]" { return 9 }
+    if Distance(1.5).repr() != "Distance(1.5)" { return 10 }
+    val empty: i32[] = []
+    if empty.type_name() != "array" || Hash.fnv1a(empty) != Hash.fnv1a("") { return 11 }
+    if Hash.fnv1a([1i32]) != 0 { return 12 }
+    0
+}

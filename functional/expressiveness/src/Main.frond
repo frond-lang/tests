@@ -5,6 +5,7 @@
 // 验收:RESULT: ALL PASSED。
 
 import std.core.types.Str
+import std.io.Console.{println}
 
 import Arena
 import Mutate

@@ -1,4 +1,5 @@
 // EXPECT: method 'Counter.probe' cannot be called through the type name
+import std.io.Console.{println}
 pub type Counter = Counter(n: i32) {
     pub fun probe(v: i32): i32 { v }
 }

@@ -1,5 +1,6 @@
 // 性能测试：字符串构建（压测字符串拼接/内存分配）
 import std.time.Instant
+import std.io.Console.{println}
 
 fun main(): void {
     println("=== String Build Benchmark ===")

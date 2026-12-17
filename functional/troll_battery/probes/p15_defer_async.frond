@@ -1,4 +1,5 @@
 // defer 在 async 函数里执行
+import std.io.Console.{println}
 var log: str = ""
 
 async fun withDeferAsync(): Async<i32> {

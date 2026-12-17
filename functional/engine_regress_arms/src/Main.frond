@@ -7,6 +7,7 @@
 //    错落末臂:hex_val('b') 曾返回 43 而非 11);
 // ④ \x/\u{} 转义解码字节(③的下游可见症状:\x1b 曾解码成 0x3B ';')。
 import std.collections.List
+import std.io.Console.{println}
 
 type SB = SB(out: str, n: usize)
 

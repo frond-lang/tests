@@ -1,0 +1,16 @@
+// EXPECT-EXIT 0
+fun int_left(a: i64?, b: i64): bool { a == b }
+fun bool_right(a: bool, b: bool?): bool { a != b }
+fun float_left(a: f64?, b: f64): bool { a == b }
+fun float_right(a: f64, b: f64?): bool { a != b }
+fun float_pair(a: f64?, b: f64?): bool { a == b }
+
+fun main(): i32 {
+    if int_left(null, 0) || !int_left(0i64, 0) || int_left(1i64, 0) { return 1 }
+    if !bool_right(false, null) || bool_right(false, false) { return 2 }
+    if float_left(null, 0.0) || !float_left(1.5, 1.5) || float_left(2.0, 1.5) { return 3 }
+    if !float_right(0.0, null) || float_right(1.5, 1.5) { return 4 }
+    if !float_pair(null, null) || float_pair(null, 0.0) { return 5 }
+    if !float_pair(1.5, 1.5) || float_pair(2.0, 1.5) { return 6 }
+    0
+}

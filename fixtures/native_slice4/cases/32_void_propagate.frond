@@ -1,0 +1,41 @@
+// EXPECT-EXIT 0
+// A failed ? returns from the void callee, skipping later registrations.
+var log: str = ""
+
+fun read(fail: bool): Throw<i32, i32> {
+    if fail { throw 17 }
+    Ok(7)
+}
+
+fun run(fail: bool): void {
+    defer { log = log + "a" }
+    defer {
+        log = log + "b"
+        read(true)?
+        log = log + "bad"
+    }
+    val n = read(fail)?
+    defer { log = log + "c" }
+    log = log + "{n}"
+}
+
+fun result(): Throw<i32, i32> {
+    defer { log = log + "d" }
+    defer {
+        val n = read(false)?
+        log = log + "{n}"
+        read(true)?
+        log = log + "bad"
+    }
+    Ok(23)
+}
+
+fun main(): i32 {
+    run(true)
+    if log != "ba" { return 1 }
+    run(false)
+    if log != "ba7cba" { return 2 }
+    val n = match result() { Ok(v) => v, Err(_) => -1 }
+    if n != 23 || log != "ba7cba7d" { return 3 }
+    0
+}

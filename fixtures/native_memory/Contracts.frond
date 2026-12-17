@@ -1,0 +1,514 @@
+// Test-only shutdown entry. The runner renames the production entry to
+// shutdown_heap in a temporary copy. No test symbols enter normal binaries.
+import builtin.address.Raw.{raw_load8, raw_store8, raw_fill, raw_os_putchar, raw_os_exit, raw_os___instant_now_ns}
+import memory.target.heap.Immix.{copied_young, copied_mature, rt_frond_gc_alloc, rt_frond_gc_bytes}
+import memory.target.lxr.Parallel.{parallel_batches}
+import memory.target.lxr.Trace.{traces, cycle_bytes}
+import memory.target.lxr.Worker.{unavailable}
+import std.core.mem.Layout.{aligned_size}
+import std.core.mem.internal.Bump.{try_bump}
+import std.core.mem.internal.Bitmap.{next_set_bit}
+import std.core.mem.internal.WordBuffer.{buffer_put}
+
+var chain_alloc_ns: u64 = 0
+var chain_free_ns: u64 = 0
+
+fun test_now_ns(): u64 { raw_os___instant_now_ns() as u64 }
+
+fun primitives(): void {
+    require(aligned_size(0, 16) == 16 && aligned_size(17, 16) == 32, 90)
+    require(aligned_size(1, 3) == 0 && aligned_size(2, 0) == 0, 91)
+    require(aligned_size(0xffffffffffffffffu64, 16) == 0, 92)
+    val slot = zeroed(16)
+    raw_store(slot, 64)
+    raw_store(slot + 8, 96)
+    require(try_bump(slot, 33) == 0 && try_bump(slot, 32) == 64 && try_bump(slot, 1) == 0, 93)
+    raw_store(slot, 0x8000000000000001u64)
+    raw_store(slot + 8, 1)
+    require(next_set_bit(slot, 2, 1) == 63 && next_set_bit(slot, 2, 64) == 64, 94)
+    require(next_set_bit(slot, 2, 65) == 128 && next_set_bit(slot, 0, 0) == 0, 95)
+    raw_os_free(slot)
+    val q = buffer_new()
+    var i = 0u64
+    while i < 129 { buffer_push(q, i) i = i + 1 }
+    buffer_put(q, 64, 4242)
+    require(buffer_get(q, 64) == 4242 && buffer_pop(q) == 128 && buffer_len(q) == 128, 96)
+    buffer_clear(q)
+    buffer_trim(q, 0)
+    require(buffer_len(q) == 0 && raw_load(q) == 0, 97)
+    buffer_free(q)
+}
+
+fun require(ok: bool, code: i32): void {
+    if !ok { raw_os_exit(code) }
+}
+
+fun number(v: u64): void {
+    if v >= 10 { number(v / 10) }
+    raw_os_putchar(48 + (v % 10) as i32)
+}
+
+fun report(value: u64): void {
+    number(value)
+    raw_os_putchar(32)
+}
+
+fun new_frame(): u64 {
+    val frame = zeroed(96)
+    raw_store(frame + 24, frame + 64)
+    raw_store(frame + 32, frame + 72)
+    raw_store(frame + 40, frame + 80)
+    rt_frond_gc_push(frame, 3, 4)
+    frame
+}
+
+fun drop_frame(frame: u64): void {
+    rt_frond_gc_pop(frame)
+    raw_os_free(frame)
+    shutdown_heap()
+    require(worker == 0 && blocks == 0 && committed == 0 && roots == 0 && holders == 0, 10)
+}
+
+fun ref_array(desc: u64, n: u64): u64 {
+    val obj = rt_frond_gc_alloc(16 + n * 8, desc)
+    raw_store(obj, n)
+    obj
+}
+
+fun sizes(): void {
+    val f = new_frame()
+    var n = 0u64
+    while n <= 32784 {
+        val p = rt_frond_gc_bytes(n)
+        require((p & 15) == 0 && extent(p) >= n + 16, 11)
+        if n != 0 { raw_store8(p + n - 1, 42u8) }
+        if (n & 511) == 511 {
+            raw_store(f + 48, p)
+            collect(1)
+            require(mature(owner(p), p) && raw_load8(p + n - 1) == 42, 12)
+        }
+        n = n + 1
+    }
+    raw_store(f + 48, 0)
+    collect(1)
+    require(occupied == 0 && blocks == 0 && committed == empty_count * 33760, 13)
+    drop_frame(f)
+}
+
+fun coalescing(refs: u64, one: u64): void {
+    val f = new_frame()
+    val a = ref_array(refs, 2048)
+    raw_store(f + 64, a)
+    val x = rt_frond_gc_alloc(8, one)
+    raw_store(a + 16, x)
+    raw_store(a + 24, x)
+    collect(8)
+    val old = raw_load(a + 16)
+    require((raw_load(old - 8) & 3) == 2 && old == raw_load(a + 24), 20)
+    var i = 0u64
+    while i < 50000 {
+        rt_frond_gc_write(a, a + 16, rt_frond_gc_bytes(16))
+        i = i + 1
+    }
+    require(log_count == 1 && buffer_len(updates) == 1 && buffer_get(updates, 0) == old, 21)
+    collect(8)
+    require((raw_load(old - 8) & 3) == 1 && log_count == 0, 22)
+    val b = rt_frond_gc_alloc(8, one)
+    raw_store(b, b)
+    i = 0u64
+    while i < 2048 {
+        rt_frond_gc_write(a, a + 16 + i * 8, b)
+        i = i + 1
+    }
+    require(log_count == 2048 && log_capacity == 0 && buffer_len(updates) == 2048, 23)
+    collect(8)
+    val sticky = raw_load(a + 16)
+    require((raw_load(sticky - 8) & 3) == 3 && raw_load(sticky) == sticky, 24)
+    // One gap after a long contiguous run must not rehash the run. Writing
+    // its last slot again must retain the original old-value snapshot.
+    i = 0
+    while i < 1536 {
+        rt_frond_gc_write(a, a + 16 + i * 8, sticky)
+        i = i + 1
+    }
+    rt_frond_gc_write(a, a + 16 + 2047 * 8, sticky)
+    rt_frond_gc_write(a, a + 16 + 1535 * 8, sticky)
+    rt_frond_gc_write(a, a + 16, sticky)
+    require(log_count == 1537 && log_capacity == 128, 26)
+    i = 2048
+    while i > 1536 {
+        i = i - 1
+        rt_frond_gc_write(a, a + 16 + i * 8, sticky)
+    }
+    require(log_count == 2048 && log_capacity == 1024 && buffer_len(updates) == 3072, 27)
+    collect(8)
+    require(log_count == 0, 28)
+    val before = cycle_bytes
+    raw_store(f + 64, 0)
+    collect(1)
+    require(occupied == 0 && cycle_bytes > before, 25)
+    drop_frame(f)
+}
+
+// Contiguous writes starting in the middle must not allocate an index.
+// Overwriting either run again keeps the original, including null. A
+// later write to another owner must not change either run's geometry.
+fun wrapped_log(refs: u64): void {
+    val f = new_frame()
+    val a = ref_array(refs, 8192)
+    val b = ref_array(refs, 16)
+    raw_store(f + 64, a)
+    raw_store(f + 72, b)
+    raw_store(a + 16, rt_frond_gc_bytes(8))
+    raw_store(a + 16 + 7000 * 8, rt_frond_gc_bytes(8))
+    collect(8)
+    val first = raw_load(a + 16 + 7000 * 8)
+    val second = raw_load(a + 16)
+    var i = 0u64
+    while i < 8192 {
+        rt_frond_gc_write(a, a + 16 + ((7000 + i) & 8191) * 8, 0)
+        i = i + 1
+    }
+    val obj = rt_frond_gc_bytes(8)
+    raw_store(obj, 123)
+    rt_frond_gc_write(a, a + 16, obj)
+    rt_frond_gc_write(a, a + 16 + 7000 * 8, obj)
+    require(first_length() == 1192 && prefix_length() == 8192 && log_capacity == 0, 100)
+    require(buffer_len(updates) == 8192 && raw_load(updates + 16) == 8192, 101)
+    require(buffer_get(updates, 0) == first && buffer_get(updates, 1192) == second, 102)
+    val log = updates
+    collect(8)
+    require(log == decrements && log_count == 0 && buffer_len(decrements) == 0, 103)
+    val alias = raw_load(a + 16)
+    require(alias == raw_load(a + 16 + 7000 * 8) && raw_load(alias) == 123, 104)
+    require(occupied == extent(a) + extent(b) + 32 && (raw_load(alias - 8) & 3) == 2, 105)
+
+    rt_frond_gc_write(a, a + 16 + 7000 * 8, 0)
+    rt_frond_gc_write(a, a + 16, 0)
+    rt_frond_gc_write(b, b + 16, rt_frond_gc_bytes(8))
+    rt_frond_gc_write(a, a + 16 + 7000 * 8, 0)
+    rt_frond_gc_write(a, a + 16, 0)
+    rt_frond_gc_write(b, b + 16, 0)
+    rt_frond_gc_write(a, a + 24, rt_frond_gc_bytes(8))
+    require(prefix_length() == 2 && log_count == 4 && buffer_len(updates) == 8, 106)
+    val mixed = updates
+    collect(8)
+    require(updates == mixed && log_count == 0 && occupied == extent(a) + extent(b) + 32, 107)
+    require(raw_load(b + 16) == 0 && mature(owner(raw_load(a + 24)), raw_load(a + 24)), 108)
+    drop_frame(f)
+}
+
+fun deep_chain(one: u64): void {
+    val f = new_frame()
+    var top = 0u64
+    var i = 0u64
+    val begin_alloc = test_now_ns()
+    while i < 100000 {
+        val obj = rt_frond_gc_alloc(8, one)
+        raw_store(obj, top)
+        top = obj
+        i = i + 1
+    }
+    chain_alloc_ns = test_now_ns() - begin_alloc
+    raw_store(f + 64, top)
+    raw_store(f + 48, top)
+    collect(8)
+    require(occupied == 3200000 && raw_load(f + 64) == top && copied_young > 0, 30)
+    var cursor = top
+    i = 0u64
+    while cursor != 0 {
+        cursor = raw_load(cursor)
+        i = i + 1
+    }
+    require(i == 100000, 31)
+    raw_store(f + 64, 0)
+    raw_store(f + 48, 0)
+    val begin_free = test_now_ns()
+    collect(0)
+    rendezvous()
+    chain_free_ns = test_now_ns() - begin_free
+    require(occupied == 0 && buffer_len(decrements) == 0, 32)
+    collect(1)
+    require(blocks == 0 && empty_count <= 2 && committed <= 67520, 33)
+    drop_frame(f)
+}
+
+fun spanning_trace(refs: u64, one: u64): void {
+    val f = new_frame()
+    val a = ref_array(refs, 600000)
+    val b = rt_frond_gc_alloc(8, one)
+    val c = rt_frond_gc_alloc(8, one)
+    raw_store(b, c)
+    raw_store(c, b)
+    raw_store(a + 16 + 599999 * 8, b)
+    raw_store(f + 64, a)
+    collect(2)
+    rendezvous()
+    require(tracing_now && buffer_len(trace_queue) != 0, 40)
+    rt_frond_gc_write(a, a + 16 + 599999 * 8, 0)
+    val live = rt_frond_gc_alloc(8, one)
+    raw_store(live, live)
+    rt_frond_gc_write(a, a + 16, live)
+    collect(0)
+    rendezvous()
+    require(tracing_now, 41)
+    collect(1)
+    val survivor = raw_load(a + 16)
+    require(!tracing_now && raw_load(survivor) == survivor, 42)
+    require(occupied == extent(a) + 96, 43)
+    collect(1)
+    require(occupied == extent(a) + 32, 44)
+    // Simulate a foreign store bypassing the barrier and force precise rebuild.
+    raw_store(a + 16, rt_frond_gc_bytes(64))
+    collect(4)
+    require(occupied == extent(a) + 80 && mature(owner(raw_load(a + 16)), raw_load(a + 16)), 45)
+    drop_frame(f)
+}
+
+fun relocation(refs: u64, one: u64): void {
+    val f = new_frame()
+    val a = ref_array(refs, 4)
+    val b = rt_frond_gc_alloc(8, one)
+    val c = rt_frond_gc_alloc(8, one)
+    raw_store(a + 16, b)
+    raw_store(a + 24, b)
+    raw_store(b, c)
+    raw_store(c, b)
+    raw_store(f + 64, a)
+    collect(8)
+    val first = raw_load(a + 16)
+    val bytes_before = copied_mature
+    collect(1)
+    val after = raw_load(a + 16)
+    require(copied_mature > bytes_before && after != first && raw_load(a + 24) == after, 50)
+    require(raw_load(raw_load(after)) == after && raw_load(f + 64) == a, 51)
+    raw_store(f + 48, after)
+    collect(1)
+    require(raw_load(a + 16) == after && raw_load(raw_load(after)) == after, 52)
+    raw_store(f + 48, 0)
+    raw_store(f + 64, 0)
+    collect(1)
+    require(occupied == 0, 53)
+    drop_frame(f)
+}
+
+fun bulk_aliases(refs: u64): void {
+    val f = new_frame()
+    val n = 16391u64
+    val a = ref_array(refs, n * 2)
+    raw_store(f + 64, a)
+    val before = parallel_batches
+    var i = 0u64
+    while i < n {
+        val value = rt_frond_gc_bytes(8)
+        raw_store(value, i)
+        raw_store(a + 16 + i * 8, value)
+        raw_store(a + 16 + (i + n) * 8, value)
+        i = i + 1
+    }
+    collect(0)
+    rendezvous()
+    require(occupied == extent(a) + n * 32, 70)
+    i = 0
+    while i < n {
+        val value = raw_load(a + 16 + i * 8)
+        require((raw_load(value - 8) & 3) == 2 && raw_load(value) == i, 71)
+        rt_frond_gc_write(a, a + 16 + i * 8, 0)
+        i = i + 1
+    }
+    collect(0)
+    rendezvous()
+    require(unavailable || parallel_batches == before + 2, 72)
+    i = 0
+    while i < n {
+        val value = raw_load(a + 16 + (i + n) * 8)
+        require((raw_load(value - 8) & 3) == 1 && raw_load(value) == i, 73)
+        i = i + 1
+    }
+    // Every increment must read the final slot even when a 256-item
+    // claim straddles the two runs or crosses into the sparse suffix.
+    val mixed_before = parallel_batches
+    i = 0
+    while i < n {
+        val pos = if i < 4099 { (i + 321) % 4099 } else { n - 1 - (i - 4099) }
+        val obj = rt_frond_gc_bytes(8)
+        raw_store(obj, pos)
+        rt_frond_gc_write(a, a + 16 + pos * 8, obj)
+        i = i + 1
+    }
+    require(log_count == n && prefix_length() == 4099 && first_length() == 3778, 75)
+    collect(0)
+    rendezvous()
+    require(unavailable || parallel_batches == mixed_before + 1, 76)
+    require(occupied == extent(a) + n * 64, 77)
+    i = 0
+    while i < n {
+        val obj = raw_load(a + 16 + i * 8)
+        require(mature(owner(obj), obj) && raw_load(obj) == i && (raw_load(obj - 8) & 3) == 1, 78)
+        i = i + 1
+    }
+    raw_store(f + 64, 0)
+    collect(1)
+    require(occupied == 0, 74)
+    drop_frame(f)
+}
+
+// A separate graph of integer IDs is the oracle. No oracle pointer keeps a
+// heap object alive. Rebuild the address table from current references after
+// every pause so stale aliases, dropped edges and duplicate copies all fail.
+var rng: u64 = 0
+
+fun pick(limit: u64): u64 {
+    rng = rng * 6364136223846793005u64 + 1442695040888963407u64
+    (rng >> 32) % limit
+}
+
+fun oracle_visit(seen: u64, pending: u64, id: u64, obj: u64): void {
+    if id == 0 {
+        require(obj == 0, 80)
+        return
+    }
+    require(obj != 0 && mature(owner(obj), obj) && raw_load(obj + 16) == id, 81)
+    val old = raw_load(seen + id * 8)
+    if old == 0 {
+        raw_store(seen + id * 8, obj)
+        buffer_push(pending, id)
+    } else { require(old == obj, 82) }
+}
+
+fun random_graph(refs: u64): void {
+    val f = new_frame()
+    val pairs = zeroed(24)
+    raw_store(pairs, 2)
+    raw_store(pairs + 16, 8)
+    val nodes = zeroed(65536 * 16)
+    val expected = zeroed(128 * 8)
+    val seen = zeroed(65536 * 8)
+    val pending = buffer_new()
+    val a = ref_array(refs, 128)
+    raw_store(f + 64, a)
+    var id = 0u64
+    var epoch = 0u64
+    rng = 1456789
+    while epoch < 400 {
+        var k = 0u64
+        while k < 256 {
+            val pos = pick(128) * 8
+            val other = pick(128) * 8
+            val action = pick(6)
+            val src = raw_load(a + 16 + pos)
+            val dst = raw_load(a + 16 + other)
+            val dst_id = raw_load(expected + other)
+            if src == 0 || action == 0 {
+                id = id + 1
+                require(id < 65536, 83)
+                val obj = rt_frond_gc_alloc(24, pairs)
+                raw_store(obj + 16, id)
+                raw_store(obj, dst)
+                raw_store(nodes + id * 16, dst_id)
+                raw_store(expected + pos, id)
+                rt_frond_gc_write(a, a + 16 + pos, obj)
+            } else if action == 1 || action == 2 {
+                val value = if action == 1 { 0u64 } else { dst }
+                raw_store(expected + pos, if action == 1 { 0u64 } else { dst_id })
+                rt_frond_gc_write(a, a + 16 + pos, value)
+            } else {
+                val offset = pick(2) * 8
+                raw_store(nodes + raw_load(expected + pos) * 16 + offset, dst_id)
+                rt_frond_gc_write(src, src + offset, dst)
+            }
+            k = k + 1
+        }
+        val exact = epoch % 13 == 0
+        if exact {
+            collect(1)
+            collect(1)
+        } else { collect(if epoch % 5 == 0 { 2u64 } else { 0u64 }) }
+        // Concurrent scans must not mutate reachable payloads.
+        require(raw_load(a) == 128, 84)
+        rendezvous()
+        raw_fill(seen, 0u8, (id + 1) * 8)
+        k = 0
+        while k < 128 {
+            oracle_visit(seen, pending, raw_load(expected + k * 8), raw_load(a + 16 + k * 8))
+            k = k + 1
+        }
+        var count = 0u64
+        while buffer_len(pending) != 0 {
+            val item = buffer_pop(pending)
+            val obj = raw_load(seen + item * 8)
+            count = count + 1
+            oracle_visit(seen, pending, raw_load(nodes + item * 16), raw_load(obj))
+            oracle_visit(seen, pending, raw_load(nodes + item * 16 + 8), raw_load(obj + 8))
+        }
+        if exact { require(occupied == extent(a) + count * 48, 85) }
+        epoch = epoch + 1
+    }
+    buffer_free(pending)
+    raw_os_free(seen)
+    raw_os_free(expected)
+    raw_os_free(nodes)
+    drop_frame(f)
+    raw_os_free(pairs)
+}
+
+fun churn(refs: u64): void {
+    val f = new_frame()
+    val a = ref_array(refs, 8192)
+    raw_store(f + 64, a)
+    val pauses = buffer_new()
+    val begin = test_now_ns()
+    var i = 0u64
+    while i < 8000000 {
+        val obj = rt_frond_gc_bytes(16)
+        raw_store(obj, i)
+        rt_frond_gc_write(a, a + 16 + (i & 8191) * 8, obj)
+        if allocated >= trigger || log_count >= log_flush_threshold {
+            val t = test_now_ns()
+            rt_frond_gc_poll(0)
+            buffer_push(pauses, test_now_ns() - t)
+        }
+        i = i + 1
+    }
+    rendezvous()
+    val elapsed = test_now_ns() - begin
+    i = 0
+    while i < 8192 {
+        val obj = raw_load(a + 16 + i * 8)
+        require(raw_load(obj) >= 8000000 - 8192 && (raw_load(obj) & 8191) == i, 60)
+        i = i + 1
+    }
+    require(buffer_len(pauses) > 10 && traces > 0 && epochs > traces, 61)
+    report(worker_batches)
+    report(epochs)
+    report(traces)
+    report(elapsed)
+    report(chain_alloc_ns)
+    report(chain_free_ns)
+    i = 0
+    while i < buffer_len(pauses) {
+        report(buffer_get(pauses, i))
+        i = i + 1
+    }
+    raw_os_putchar(10)
+    buffer_free(pauses)
+    drop_frame(f)
+}
+
+fun rt_frond_gc_shutdown(): void {
+    shutdown_heap()
+    val desc = zeroed(24)
+    raw_store(desc, 0xffffffffffffffffu64)
+    raw_store(desc + 8, 1)
+    primitives()
+    sizes()
+    coalescing(desc, desc + 8)
+    wrapped_log(desc)
+    deep_chain(desc + 8)
+    spanning_trace(desc, desc + 8)
+    relocation(desc, desc + 8)
+    bulk_aliases(desc)
+    random_graph(desc)
+    churn(desc)
+    raw_os_free(desc)
+}

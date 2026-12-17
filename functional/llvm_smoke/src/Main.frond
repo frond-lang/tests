@@ -10,6 +10,8 @@ import std.os.Info
 import std.io.Fs
 import std.io.Path
 import std.core.types.Str
+import std.io.Console.{println}
+import std.ffi.FfiError
 
 var failures: i32 = 0
 
@@ -164,9 +166,10 @@ fun build_and_emit(): Throw<void, FfiError> {
         },
         Error(e) => check(false, "read back .s ({e})"),
     }
-    val obj_bytes = Fs.read_file_bytes(Path.from("out/add.o")).await()?
-    val obj_len = obj_bytes.len()
-    check(obj_len > 64, ".o non-trivial object emitted")
+    match Fs.read_file_bytes(Path.from("out/add.o")).await() {
+        Ok(obj_bytes) => check(obj_bytes.len() > 64, ".o non-trivial object emitted"),
+        Error(e) => check(false, "read back .o ({e})"),
+    }
 
     // ── dispose 链 + 负向 ──
     val tm_dispose: ForeignFn<void> = lib.lookup("LLVMDisposeTargetMachine", "u64")?

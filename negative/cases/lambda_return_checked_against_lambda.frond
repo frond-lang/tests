@@ -1,4 +1,5 @@
 // EXPECT: return type mismatch
+import std.io.Console.{println}
 type IntFn = () -> i64
 fun make(): IntFn {
     fun(): i64 {

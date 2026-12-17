@@ -1,4 +1,5 @@
 // 功能验证：ADT 代数数据类型（枚举/带数据构造器/泛型 Option/递归类型/模式匹配/相等不等）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

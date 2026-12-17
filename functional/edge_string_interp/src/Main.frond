@@ -6,6 +6,7 @@
 //   Bug #17: 字符串插值中 bool == bool 恒返回 true（已修复）
 //   Bug #46: {[]} 被当作数组字面量解析（无转义机制）
 //   Bug #16: str + int 拼接（已修复，底层为插值）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

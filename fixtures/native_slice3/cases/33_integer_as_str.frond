@@ -1,0 +1,36 @@
+// EXPECT-EXIT 0
+import std.core.reflect.Reflect
+fun i8_text(value: i8): str { value as str }
+fun u8_text(value: u8): str { value as str }
+fun i16_text(value: i16): str { value as str }
+fun u16_text(value: u16): str { value as str }
+fun i32_text(value: i32): str { value as str }
+fun u32_text(value: u32): str { value as str }
+fun i64_text(value: i64): str { value as str }
+fun u64_text(value: u64): str { value as str }
+fun i128_text(value: i128): str { value as str }
+fun u128_text(value: u128): str { value as str }
+
+fun i128_min(): i128 {
+    -170141183460469231731687303715884105727i128 - 1i128
+}
+
+fun u128_max(): u128 { (-1i128) as u128 }
+
+fun main(): i32 {
+    if "type_name=#" + i64_text(0i64) != "type_name=#0" { return 12 }
+    if i8_text(-128i8) != "-128" || i8_text(-1i8) != "-1" { return 1 }
+    if u8_text(255u8) != "255" { return 2 }
+    if i16_text(-32768i16) != "-32768" || u16_text(65535u16) != "65535" { return 3 }
+    if i32_text(-2147483648i32) != "-2147483648" { return 4 }
+    if u32_text(4294967295u32) != "4294967295" { return 5 }
+    if i64_text(-9223372036854775808i64) != "-9223372036854775808" { return 6 }
+    if i64_text(0i64) != "0" || i64_text(9223372036854775807i64) != "9223372036854775807" { return 7 }
+    if u64_text(18446744073709551615u64) != "18446744073709551615" { return 8 }
+    if i128_text(i128_min()) != "-170141183460469231731687303715884105728" { return 9 }
+    if i128_text(170141183460469231731687303715884105727i128) != "170141183460469231731687303715884105727" { return 10 }
+    if u128_text(u128_max()) != "340282366920938463463374607431768211455" { return 11 }
+    val wide = u128_max()
+    if wide.repr() != u128_text(wide) || "{wide}" != u128_text(wide) { return 13 }
+    0
+}

@@ -1,0 +1,17 @@
+{
+  "runs": 9,
+  "system": "Windows-11-10.0.26300-SP0",
+  "compiler": "c36cb178c5ca31034aa206cc469d4af0e7c2c99422e80f07a48a9899185460d6",
+  "go": "go version go1.27.1 windows/amd64",
+  "java": "java version \"25.0.4.1\" 2026-08-18 LTS\nJava(TM) SE Runtime Environment (build 25.0.4.1+1-LTS-5)\nJava HotSpot(TM) 64-Bit Server VM (build 25.0.4.1+1-LTS-5, mixed mode, sharing)",
+  "files": 34,
+  "corpus_bytes": 1474183,
+  "corpus_sha256": "2341ea71902c800dc3a313579d8d4d7a1f922ebef4a661a9e9e8f5a3f0117d00",
+  "payload_sha256": "358d5ef41eb0246d5a1a18fcc29410a09a6b23776cc3a9b7a69f93d367d0c845",
+  "executable_bytes": {
+    "Bench$Point.class": 1217,
+    "Bench.class": 7496,
+    "gobench.exe": 2706944,
+    "Main.exe": 75264
+  }
+}

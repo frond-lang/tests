@@ -1,4 +1,5 @@
 // async 基本执行
+import std.io.Console.{println}
 async fun compute(): Async<i32> {
     42
 }

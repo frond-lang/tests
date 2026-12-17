@@ -4,6 +4,7 @@
 // 第二层:`while cont`(裸变量条件)的 cond 节点是循环外的既有绑定节点,
 //        reset_condition_tree 只收集子图内节点 → 第二轮无可重评估节点,
 //        循环静默退出(条件变量每轮都被写的循环因 WriteBack 唤醒而掩盖)。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

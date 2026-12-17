@@ -1,5 +1,6 @@
 // EXPECT: field 'Instant.nanos' is private
 import std.time.Instant
+import std.io.Console.{println}
 
 fun main(): void {
     val t = Instant.now()

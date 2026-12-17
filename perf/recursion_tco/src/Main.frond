@@ -1,5 +1,6 @@
 // 性能测试：尾递归 TCO（压测递归优化/栈深度）
 import std.time.Instant
+import std.io.Console.{println}
 
 fun countDown(n: i32, acc: i32): i32 {
     if n <= 0 { acc } else { countDown(n - 1, acc + 1) }

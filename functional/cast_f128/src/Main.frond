@@ -1,6 +1,7 @@
 // 功能验证：整数/bool → f128 转换精度（回归：Bug #86）
 // Bug #86: from_i128/from_u128 曾以 pack(exp=0) 构造，所有整数被缩放 2^-112
 // （3 → 5.78e-34）；bool → f128 恒为 0。修复后必须精确。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

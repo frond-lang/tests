@@ -1,0 +1,21 @@
+// EXPECT-EXIT 0
+// A shared T inferred from a value and null must retain its nullable
+// representation when later comparisons constrain the payload.
+fun pick<T>(a: T, b: T): T { a }
+
+fun main(): i32 {
+    val word = pick("ok", null)
+    if word != "ok" || word == null { return 1 }
+    val empty = pick(null, "ok")
+    if empty == "ok" || empty != null { return 2 }
+    val flag = pick(true, null)
+    if flag != true || flag == null { return 3 }
+    val missing = pick(null, true)
+    if missing == true || missing != null { return 4 }
+    val number = pick(30i64, null)
+    if number != 30 || (number ?? 0i64) != 30i64 { return 5 }
+    val both: i32? = pick(null, null)
+    if both != null { return 6 }
+    if pick(1, 2) + 2 != 3 { return 7 }
+    0
+}

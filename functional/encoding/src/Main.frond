@@ -10,6 +10,7 @@ import std.io.File
 import std.io.Fs
 import std.io.Dir
 import std.io.Path
+import std.io.Console.{println}
 
 var failures: i32 = 0
 

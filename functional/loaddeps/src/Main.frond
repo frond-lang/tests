@@ -6,6 +6,7 @@ import Helper
 import Store
 import Store.Memory
 import std.time.TimeComponents
+import std.io.Console.{println}
 
 var failures: i64 = 0
 

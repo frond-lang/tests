@@ -6,6 +6,8 @@ import std.io.Fs
 import std.io.File
 import std.os.Info
 import std.os.Os
+import std.io.Console.{println}
+import std.core.reflect.Reflect
 
 var failures: i32 = 0
 

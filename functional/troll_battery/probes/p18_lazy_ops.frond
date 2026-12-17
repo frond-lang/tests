@@ -1,4 +1,5 @@
 // p18_lazy_ops.frond — Lazy<T> 的构造、memoization 和自动 force 验证
+import std.io.Console.{println}
 var force_count: i32 = 0
 
 fun expensive(x: i32): i32 {

@@ -3,6 +3,7 @@
 // through as a "repeat idiom" (Bug I's original fix spared it) and produced a
 // garbage len-0 array at runtime — it must be a compile error.
 // EXPECT: arrays support no arithmetic
+import std.io.Console.{println}
 fun main(): void {
     val a = [1] * 3
     println(a.len())

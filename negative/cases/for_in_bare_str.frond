@@ -1,4 +1,5 @@
 // EXPECT: does not implement Iterator
+import std.io.Console.{println}
 fun main(): void {
     for c in "abc" { println("{c}") }
 }

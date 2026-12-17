@@ -9,6 +9,7 @@
 // ⑤ 排空臂先消费 stash 再取回帧，取回落空时藏单未回填即销毁；
 // ⑥ 兜底：静止清扫（末位活跃 worker 入睡前重推搁浅 Ready 帧 + 带藏单的
 //    Suspended 帧）——任何未知的丢失唤醒在 10ms 级自愈。
+import std.io.Console.{println}
 type Node = Node(next: Node?)
 
 async fun make_cycle(): Node {

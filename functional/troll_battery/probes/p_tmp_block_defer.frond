@@ -1,3 +1,4 @@
+import std.io.Console.{println}
 fun main(): void {
     var log: str = ""
     {

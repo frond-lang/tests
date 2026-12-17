@@ -5,6 +5,8 @@
 // 这是"平表时代必须报错"（原负向用例 type_name_collides_std）的转正证明。
 
 import std.collections.List
+import std.io.Console.{println}
+import std.core.reflect.Reflect
 
 // 本模块自己的链表 ADT —— 裸名与 std.collections.List 相同。
 type List = | Nil | Cons(i64, List) {

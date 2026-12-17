@@ -8,6 +8,7 @@
 //   6. & 接收者（可变）与默认接收者（按值）的语义
 //   7. 局部变量遮蔽实例字段（优先级：局部 > 字段）
 //   8. 迭代器模式（隐式 this 字段读+写在 if 条件/数组索引/赋值中）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

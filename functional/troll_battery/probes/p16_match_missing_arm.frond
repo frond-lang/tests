@@ -1,4 +1,5 @@
 // match 缺少通配符,但有 default
+import std.io.Console.{println}
 type Shape = | Circle(f64) | Rect(f64, f64)
 fun area(s: Shape): f64 {
     match s {

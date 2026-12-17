@@ -1,4 +1,5 @@
 // p38_ir_bugs.frond — 专门验证触发 IR 错误的边缘用例
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

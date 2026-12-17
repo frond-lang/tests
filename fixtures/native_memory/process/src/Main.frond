@@ -1,0 +1,32 @@
+import std.os.Proc
+import std.os.Proc.{SpawnOptions}
+import std.io.Path
+import std.core.types.Str
+import std.io.Console.{eprintln}
+
+fun main(): i32 {
+    val args = Proc.args()
+    if args.len() != 3 { return 1 }
+    val exe = args[0]
+    val script = args[1]
+    val cwd = Path.from(args[2])
+    val options = SpawnOptions(cwd, ["FROND_TEST=frond", "PYTHONUTF8=1"])
+    val values = ["", "a b", "trailing\\", "two\\\\", "one\"quote", "a\\\"b", "汉字"]
+    val result = Proc.capture_with_options(exe, ["-X", "utf8", "-c", script] ++ values, options) ?? { return 2 }
+    if result.exit_code != 17 {
+        eprintln(result.output)
+        return 3
+    }
+    if !Str.starts_with(result.output, "OK ") || !Str.ends_with(result.output, " END") { return 4 }
+    if result.output.bytes().len() != 131079 { return 5 }
+    val plain = Proc.spawn(exe, ["-c", script, "plain"]) ?? { return 6 }
+    val code = plain.wait() ?? { return 7 }
+    if code != 0 { return 8 }
+    match Proc.capture("__frond_missing_program_for_test__", []) {
+        Ok(_) => { return 9 },
+        Error(_) => {},
+    }
+    val inherited = Proc.capture(exe, ["-c", args[1], "inherit"]) ?? { return 10 }
+    if inherited.exit_code != 0 || inherited.output != "inherited" { return 11 }
+    0
+}

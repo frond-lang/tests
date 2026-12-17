@@ -1,4 +1,5 @@
 // EXPECT: missing return value
+import std.io.Console.{println}
 type T = | T {
     fun bad(): i32 { val x: i32 = 1 }
 }

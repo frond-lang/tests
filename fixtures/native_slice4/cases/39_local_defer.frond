@@ -1,0 +1,36 @@
+// EXPECT-EXIT 0
+type Read = () -> i32
+var log = ""
+
+fun outer(fail: bool): Throw<str, str> {
+    val arg = "arg"
+    fun work(): Throw<i32, str> {
+        defer log = log + "a"
+        if fail { throw "err " + arg }
+        Ok(1)
+    }
+    defer log = log + "b"
+    val value = work()?
+    Ok("value {value}")
+}
+
+fun main(): i32 {
+    val e = match outer(true) { Ok(_) => "bad", Err(e) => e }
+    val v = match outer(false) { Ok(v) => v, Err(_) => "bad" }
+    if e != "err arg" || v != "value 1" || log != "abab" { return 1 }
+    log = ""
+    fun zero(): i32 { 0 }
+    var f: Read = zero
+    var g: Read = zero
+    for i in 1..4 {
+        var n = i as i32
+        fun read(): i32 { n }
+        fun next(): i32 { n += 1; n }
+        if i == 1 { f = next } else { g = next }
+        defer log = log + "{n}{read()}"
+        n += 1
+    }
+    if log != "443322" { return 2 }
+    if f() != 3 || f() != 4 || g() != 5 { return 3 }
+    0
+}

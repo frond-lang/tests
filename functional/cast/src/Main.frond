@@ -1,4 +1,5 @@
 // 功能验证：类型转换（widening/narrowing/int-float/链式cast）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {
@@ -32,6 +33,13 @@ fun main(): void {
     check(256i32 as u8 == 0, "narrow i32 256 to u8 (wrap)")
     check((-1i32) as u8 == 255, "narrow i32 -1 to u8 (wrap)")
     check(50000u16 as u8 == 80, "narrow u16 50000 to u8 (wrap)")
+
+    val array_src = [257i32, 0i32, -1i32]
+    val bytes = array_src as u8[]
+    val wide = bytes as i64[]
+    check(bytes[0] == 1u8 && bytes[2] == 255u8, "narrow scalar array elements")
+    check(wide[0] == 1i64 && wide[1] == 0i64 && wide[2] == 255i64, "widen converted array elements")
+    check(array_src[0] == 257i32 && array_src[2] == -1i32, "array cast preserves source")
 
     // Int → Float
     check(42i32 as f64 == 42.0f64, "i32 to f64")
@@ -149,6 +157,7 @@ fun main(): void {
     check(255u8 as u128 == 255u128, "u8 255 to u128 zero extend")
     check(0u8 as u128 == 0u128, "u8 0 to u128")
     check(u128_max as i128 == -1i128, "u128 MAX to i128 = -1 (bit reinterpret)")
+    check(u128_max as str == "340282366920938463463374607431768211455", "u128 MAX to str")
 
     // 符号扩展 vs 零扩展对照
     val neg_byte: i8 = -1

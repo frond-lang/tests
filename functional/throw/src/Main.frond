@@ -1,4 +1,5 @@
 // 功能验证：Throw 错误处理（throw/Ok/match/? 传播/错误子类型/defer）
+import std.io.Console.{println}
 var failures: i32 = 0
 var deferLog: str = ""
 
@@ -36,6 +37,16 @@ fun chainDiv(a: i32, b: i32, c: i32): Throw<i32, Error> {
 // 错误子类型
 type UserNotFound: Err = UserNotFound(message: str)
 type Timeout: Err = Timeout(message: str)
+type RequestFailed: Err = RequestFailed(code: i32, message: str)
+
+fun request(): Throw<i32, RequestFailed> {
+    throw RequestFailed(409, "conflict")
+}
+
+fun propagateRequest(): Throw<i32, Error> {
+    val result = request()?
+    Ok(result)
+}
 
 fun lookup(id: i32): Throw<str, Error> {
     if id < 0 { throw UserNotFound("negative id") }
@@ -99,6 +110,14 @@ fun main(): void {
     val ok1 = Ok(5)
     val ok2 = Ok(5)
     check(ok1 == ok2, "Ok value equality")
+    check(safeDiv(1, 0) == safeDiv(2, 0), "equal errors with independent allocations")
+    check(safeDiv(1, 0) != safeDiv(1, 1), "different Throw arms")
+    check(lookup(-1) != lookup(0), "different errors")
+    check(errMsg(RequestFailed(409, "conflict")) == "conflict", "Error view projects non-leading message")
+    match propagateRequest() {
+        Error(RequestFailed(code, msg)) => check(code == 409 && msg == "conflict", "propagated error keeps both fields")
+        _ => check(false, "propagated error lost concrete type")
+    }
 
     val err1 = Error("msg")
     check(true, "Error constructed")

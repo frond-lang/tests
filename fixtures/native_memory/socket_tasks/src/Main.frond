@@ -1,0 +1,70 @@
+import std.net.Addr
+import std.net.TcpStream
+import std.net.TcpListener
+import std.net.UdpSocket
+import std.net.Dns
+import std.time.Timer
+import std.io.Console.{println}
+
+fun exercise(): Throw<i32, IOError> {
+    val lookup = Dns.resolve("localhost")
+    Timer(1000000i64).await()
+    val resolved = lookup.await()?
+    if resolved.len() == 0 { return Ok(11) }
+    val addr = Addr.socket_from(Addr.ip_from_v4(Addr.v4_loopback()), 0u16)
+    val listener = TcpListener.bind(addr, true).await()?
+    defer listener.close().await()
+    val local = listener.local_addr()
+    if local.port == 0 { return Ok(7) }
+    // The listener must yield before a client on this very thread can connect.
+    val accepting = listener.accept()
+    Timer(1000000i64).await()
+    val client = TcpStream.connect(local, 300000000i64).await()?
+    defer client.close().await()
+    val client_local = client.local_addr()?
+    val peer = accepting.await()?
+    if peer.peer_addr.port != client_local.port || peer.peer_addr.port == local.port { return Ok(9) }
+    val server = TcpStream.from_accept_fd(peer.stream_fd, peer.peer_addr)
+    defer server.close().await()
+    val incoming = server.read(8)
+    Timer(1000000i64).await()
+    client.write_all("ping".bytes(), 4).await()?
+    val got = incoming.await()?
+    if got.len() != 4 || got[0] != 112u8 { return Ok(1) }
+    val abandoned = server.read(1)
+    Timer(1000000i64).await()
+    abandoned.cancel()
+    client.write_all("ok".bytes(), 2).await()?
+    val after = server.read(2).await()?
+    if after.len() != 2 || after[0] != 111u8 { return Ok(2) }
+    val udp = UdpSocket.bind(addr, true).await()?
+    val udp_local = udp.local_addr()
+    val sender = UdpSocket.bind(Addr.socket_from(addr.ip, 0u16), true).await()?
+    defer sender.close().await()
+    val sender_local = sender.local_addr()
+    val recv = udp.recv_from(16)
+    Timer(1000000i64).await()
+    sender.send_to(udp_local, "udp".bytes()).await()?
+    val message = recv.await()?
+    if message.data.len() != 3 { return Ok(3) }
+    if message.src_addr.port != sender_local.port || message.src_addr.port == udp_local.port { return Ok(10) }
+    val pending = udp.recv_from(16)
+    Timer(1000000i64).await()
+    udp.close().await()?
+    match pending.await() {
+        Ok(_) => { return Ok(4) }
+        Error(_) => {}
+    }
+    match client.read(1).await() {
+        Ok(_) => { return Ok(5) }
+        Error(e) => if e.kind != TimedOut { return Ok(6) }
+    }
+    Ok(0)
+}
+
+fun main(): i32 {
+    match exercise() {
+        Ok(code) => code,
+        Error(e) => { println(e.message); 7 },
+    }
+}

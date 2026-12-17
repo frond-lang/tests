@@ -1,0 +1,75 @@
+// EXPECT-EXIT 0
+import std.io.File
+import std.io.Fs
+import std.io.Path
+import std.io.Buffered
+
+async fun round_trip(path: Path): Async<Throw<i32, IOError>> {
+    val writer = File.open(path, File.create_rw()).await()?
+    val data: u8[] = [0u8, 10u8, 26u8, 255u8, 99u8]
+    if writer.write(data, 4).await()? != 4 { return Ok(2) }
+    if writer.write(data, 0).await()? != 0 { return Ok(3) }
+    writer.close().await()?
+
+    val append = File.open(path, File.append_mode()).await()?
+    val tail: u8[] = [7u8]
+    if append.write(tail, 8).await()? != 1 { return Ok(4) }
+    append.close().await()?
+
+    val reader = File.open(path, File.read_only()).await()?
+    val first = reader.read(2).await()?
+    if first.len() != 2 || first[0] != 0u8 || first[1] != 10u8 { return Ok(5) }
+    val rest = reader.read(16).await()?
+    if rest.len() != 3 || rest[0] != 26u8 || rest[1] != 255u8 || rest[2] != 7u8 { return Ok(6) }
+    val eof = reader.read(1).await()?
+    if eof.len() != 0 { return Ok(7) }
+    reader.close().await()?
+    reader.close().await()?
+    val buffered = Fs.read_file_bytes(path).await()?
+    if buffered.len() != 5 || buffered[3] != 255u8 || buffered[4] != 7u8 { return Ok(11) }
+
+    // Consume one byte first so read_to_end starts with a partially read buffer.
+    // The remaining data crosses two full reads and ends with a short read.
+    val block: u8[] = [255u8, ..32769]
+    block[0] = 42u8
+    block[8191] = 0u8
+    block[16384] = 26u8
+    block[32768] = 7u8
+    Fs.write_file_bytes(path, block).await()?
+    val input = File.open(path, File.read_only()).await()?
+    val buffered_reader = Buffered.new_reader(input)
+    val first_byte = buffered_reader.read_byte().await()?
+    if first_byte != 42u8 { return Ok(12) }
+    val remainder = buffered_reader.read_to_end().await()?
+    if remainder.len() != block.len() - 1 { return Ok(13) }
+    var i: usize = 0
+    while i < remainder.len() {
+        if remainder[i] != block[i + 1] { return Ok(14) }
+        i = i + 1
+    }
+    val empty = buffered_reader.read_to_end().await()?
+    if empty.len() != 0 { return Ok(15) }
+    input.close().await()?
+    Ok(0)
+}
+
+async fun main(): Async<i32> {
+    val path = Path.from("frond-自举-文件.bin")
+    match File.open(path, File.read_only()).await() {
+        Ok(existing) => {
+            existing.close().await()
+            return 1
+        },
+        Error(e) => {
+            match e.kind {
+                NotFound => {}
+                _ => { return 8 }
+            }
+        },
+    }
+    val rc = round_trip(path).await() ?? 9
+    match File.remove(path).await() {
+        Ok(_) => rc,
+        Error(_) => 10,
+    }
+}

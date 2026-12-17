@@ -3,6 +3,7 @@
 // and the IR builder crashed with "missing ExprInfo" instead of diagnosing
 // the arity mismatch (Bug #160).
 // EXPECT: function 'two' expects 2 argument(s) but got 3
+import std.io.Console.{println}
 fun two(a: i32, b: i32): i32 { a + b }
 
 fun main(): void {

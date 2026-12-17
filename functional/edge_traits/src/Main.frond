@@ -1,3 +1,4 @@
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {
@@ -167,7 +168,7 @@ fun main(): void {
 
     // ─── 2. trait 方法互相调用 ───
     println("--- Trait Mutual Method Call ---")
-    val mc = MutCheck()
+    val mc = MutCheck(0)
     check(mc.isEven(4), "isEven 4")
     check(!mc.isEven(5), "isEven 5 false")
     check(mc.isOdd(5), "isOdd 5 (calls isEven)")
@@ -311,7 +312,7 @@ fun main(): void {
 
     // ─── 12. trait 方法参数（非 this 参数）───
     println("--- Trait Method with Extra Params ---")
-    val mc2 = MutCheck()
+    val mc2 = MutCheck(0)
     // isEven/isOdd 接受额外参数 n
     check(mc2.isEven(100), "isEven 100")
     check(mc2.isOdd(101), "isOdd 101")
@@ -323,7 +324,7 @@ fun main(): void {
 
     // ─── 13. trait 方法返回 bool 并组合 ───
     println("--- Trait Method Returning Bool ---")
-    val check_pair = MutCheck()
+    val check_pair = MutCheck(0)
     val combined = check_pair.isEven(6) && check_pair.isOdd(7)
     check(combined, "isEven(6) && isOdd(7)")
     val either = check_pair.isEven(7) || check_pair.isOdd(7)

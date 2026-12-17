@@ -1,4 +1,5 @@
 // 功能验证：算术运算（整数/浮点/运算符优先级/混合类型）
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {
@@ -125,6 +126,20 @@ fun main(): void {
     // div/mod 不变式在边界
     check((i32_max / 7) * 7 + (i32_max % 7) == i32_max, "div/mod invariant at MAX")
     check((i32_min / 7) * 7 + (i32_min % 7) == i32_min, "div/mod invariant at MIN")
+    check(i32_min / -1 == i32_min, "i32 MIN / -1 wraps")
+    check(i32_min % -1 == 0, "i32 MIN % -1 is zero")
+    var wrap_div: i32 = i32_min
+    wrap_div /= -1
+    check(wrap_div == i32_min, "compound i32 MIN / -1 wraps")
+    var wrap_mod: i32 = i32_min
+    wrap_mod %= -1
+    check(wrap_mod == 0, "compound i32 MIN % -1 is zero")
+    check(i64_min / -1i64 == i64_min, "i64 MIN / -1 wraps")
+    check(i64_min % -1i64 == 0i64, "i64 MIN % -1 is zero")
+    val i128_one: i128 = 1
+    val i128_min = -(i128_one << 127)
+    check(i128_min / -1i128 == i128_min, "i128 MIN / -1 wraps")
+    check(i128_min % -1i128 == 0i128, "i128 MIN % -1 is zero")
 
     // ─── 浮点边缘 ───
 

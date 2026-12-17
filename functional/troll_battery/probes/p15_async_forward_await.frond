@@ -1,4 +1,5 @@
 // async 转发:显式 await
+import std.io.Console.{println}
 async fun compute(): Async<i32> {
     99
 }

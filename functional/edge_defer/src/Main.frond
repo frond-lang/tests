@@ -5,6 +5,7 @@
 //           避免嵌套 if-else 尾调用（Bug #45）。
 // 关键语义：返回值在 defer 执行前已求值，defer 无法修改返回值。
 //   故返回局部变量的函数返回 defer 前的值。defer 对全局变量的修改可被外部观测。
+import std.io.Console.{println}
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {

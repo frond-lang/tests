@@ -1,0 +1,79 @@
+// EXPECT-EXIT 0
+// Registration fixes the binding, while the slot remains live until cleanup.
+var log: str = ""
+
+fun fail(): Throw<void, str> { throw "stop" }
+
+fun empty_entry(): void {
+    { defer log = log + "a" }
+}
+
+fun shadow(): void {
+    var name = "old"
+    defer { log = log + name }
+    name = "outer"
+    if true {
+        val name = "inner"
+        defer { log = log + name }
+        fail()?
+        log = log + "bad"
+    }
+}
+
+fun nested(): i32? {
+    defer { return 9 }
+    defer {
+        defer { log = log + "n" }
+        log = log + "d"
+        fail()?
+        log = log + "bad"
+    }
+    7
+}
+
+type Item = | Left(i32) | Right(i32) | Empty
+
+fun from_branch(item: Item): void {
+    match item {
+        Left(n) | Right(n) => {
+            var x = 1
+            defer log = log + "{n}{x}"
+            x = 2
+        },
+        Empty => { log = log + "e" },
+    }
+    fail()?
+}
+
+fun scoped(stop: bool): void {
+    defer { log = log + "a" }
+    if stop { defer { log = log + "b" } }
+    for i in 1..4 {
+        if stop && i == 3 { break }
+        defer { log = log + "{i}" }
+    }
+    log = log + "z"
+    defer { log = log + "c" }
+}
+
+fun main(): i32 {
+    empty_entry()
+    if log != "a" { return 1 }
+    log = ""
+    shadow()
+    if log != "innerouter" { return 2 }
+    log = ""
+    val result = nested() ?? 0
+    if result != 7 || log != "dn" { return 3 }
+    log = ""
+    scoped(false)
+    if log != "321zca" { return 4 }
+    log = ""
+    scoped(true)
+    if log != "21zcba" { return 5 }
+    log = ""
+    from_branch(Right(7))
+    from_branch(Empty)
+    if log != "72e" { return 6 }
+    0
+}

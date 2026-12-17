@@ -1,0 +1,19 @@
+// EXPECT-EXIT 0
+type Item = | Left(i32, i32) | Right(i32, i32) | Third(i32, i32) | Empty
+
+fun read(item: Item): i32 {
+    val x = 40
+    val pair = match item {
+        Left(x, y) | Right(y, x) | Third(x, y) if x > 0 => x * 10 + y
+        _ => 0
+    }
+    pair + x
+}
+
+fun main(): i32 {
+    if read(Left(1, 2)) != 52 { return 1 }
+    if read(Right(3, 4)) != 83 { return 2 }
+    if read(Third(5, 6)) != 96 { return 3 }
+    if read(Right(7, 0)) != 40 || read(Empty) != 40 { return 4 }
+    0
+}

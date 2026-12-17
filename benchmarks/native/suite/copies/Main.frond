@@ -1,0 +1,30 @@
+import std.collections.Map
+import std.os.Proc
+import std.time.Instant
+import std.io.Console.{println}
+
+// Copy through an independent byte array before timing. This also works
+// on older compilers without support for string reference equality.
+fun main(): i32 {
+    val seed = Proc.args()[0].len() as i64
+    val queries = ["", ..65536]
+    val table = Map.empty<str, i64>()
+    var i: usize = 0
+    while i < queries.len() {
+        val key = "symbol_{i}"
+        table.set(key, (i as i64) + seed)
+        queries[i] = key.bytes() as str
+        i = i + 1
+    }
+    i = 0
+    var total: i64 = 0
+    val start = Instant.now()
+    while i < 524288 {
+        val pos = (i * 4099) & 65535
+        total = total + (table.get(queries[pos]) ?? -1i64)
+        i = i + 1
+    }
+    val end = Instant.now()
+    println("{total} {end.ns() - start.ns()}")
+    0
+}

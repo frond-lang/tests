@@ -1,4 +1,5 @@
 // 泛型参数未在函数体使用
+import std.io.Console.{println}
 fun unused<T>(x: i32): i32 {
     x
 }
