@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# 1A 词法差分:Rust debug --stage tokens vs frondc lex,逐文件逐字节 diff。
-# 用法: ./diff_lex.sh <file.frond>...   (不带参数 = std + frondc + tests + apps)
-# 性能:frondc 侧走 lexmany 批量(一次冷启动),Rust 侧每文件 ~30ms。
+# Compare the Rust host's token dump with frondc's output byte for byte.
+# With no arguments, scan the standard library, compiler, tests and apps.
 set -u
 cd "$(dirname "$0")"
 
@@ -22,9 +21,8 @@ fi
 tmpdir="$(mktemp -d)"
 trap 'rm -rf "$tmpdir"' EXIT
 
-# 批量跑 frondc 侧,按 "===== <path>" 分隔切片
-# 分批调用(每批 100):Windows 命令行长度上限约 32K,453+ 语料一次性
-# 传参会 exec 失败(exit 126);分批保序追加,冷启动 ×5 可忽略。
+# Batch files to stay within the Windows command-line length limit.
+# Append each batch in argument order so the results pair with the inputs.
 : > "$tmpdir/all.txt"
 _batch=()
 for _f in "$@"; do
@@ -35,8 +33,8 @@ for _f in "$@"; do
     fi
 done
 [ ${#_batch[@]} -gt 0 ] && (cd "$ROOT/Frond/frondc" && "$FROND" run -- lexmany "${_batch[@]}" >> "$tmpdir/all.txt" 2>/dev/null)
-# 纯 bash 切片(字节忠实):Windows gawk 按文本模式剥 ,会无声损坏
-# 含 CRLF 词素(RawBlock 内嵌 C)的 chunk。
+# Preserve carriage returns in embedded C tokens. On Windows, gawk removes
+# them when reading input in text mode, which changes the token stream.
 n=0
 fn=""
 while IFS= read -r line; do
@@ -61,8 +59,8 @@ for f in "$@"; do
     [ -f "$f" ] || continue
     n=$((n+1))
     chunk="$tmpdir/$(printf 'c%05d' $n)"
-    # 按序配对(lexmany/parsemany 保序处理参数);MSYS 会把传给原生进程的
-    # 路径改写成 Windows 形态,故不比对 .path 字符串,只保留作诊断。
+    # MSYS rewrites paths passed to native executables. Match by position
+    # and use the saved header only to detect read errors.
     if [ ! -f "$chunk" ]; then
         fail=$((fail+1))
         echo "FAIL (missing chunk): $f"

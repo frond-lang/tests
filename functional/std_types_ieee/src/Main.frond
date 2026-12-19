@@ -9,22 +9,29 @@ import std.core.types
 import std.math
 import std.io.Console.{println}
 
+var failures: i32 = 0
+
 fun ck(name: str, cond: bool): void {
-    if !cond { println("FAIL " + name) }
+    if cond {
+        println("  PASS: {name}")
+    } else {
+        failures = failures + 1
+        println("  FAIL: {name}")
+    }
 }
 
 // Ok-path check: parses and equals expect.
 fun okv<T>(name: str, r: Throw<T, ParseError>, expect: T): void {
     match r {
         Ok(v) => ck(name, v == expect),
-        Err(e) => println("FAIL " + name + " (unexpected error)"),
+        Err(e) => ck(name + " (unexpected error)", false),
     }
 }
 
 // Err-path check: errors with the wanted kind (true = Malformed, false = Overflow).
 fun errv<T>(name: str, r: Throw<T, ParseError>, want_malformed: bool): void {
     match r {
-        Ok(v) => println("FAIL " + name + " (unexpected Ok)"),
+        Ok(v) => ck(name + " (unexpected Ok)", false),
         Err(e) => match e.kind {
             Malformed => ck(name, want_malformed),
             Overflow => ck(name, !want_malformed),
@@ -45,13 +52,16 @@ fun main(): void {
     okv("f64_inf", F64.parse("inf"), Math.inf_f64())
     okv("f64_neginf", F64.parse("-INF"), Math.neg_inf_f64())
     val nn = F64.parse("nan")
-    match nn { Ok(v) => ck("f64_nan", v != v), Err(e) => println("FAIL f64_nan") }
+    match nn { Ok(v) => ck("f64_nan", v != v), Err(e) => ck("f64_nan", false) }
     okv("f64_hex", F64.parse("0x1.8p3"), 12.0)
     okv("f64_plus", F64.parse("+1.5"), 1.5)
     errv("f64_space", F64.parse(" 1"), true)
     errv("f64_junk", F64.parse("1x"), true)
     errv("f64_empty", F64.parse(""), true)
-    match F64.parse("-1.5e-320") { Ok(v) => ck("f64_sub", v != 0.0 && v < 0.0), Err(e) => println("FAIL f64_sub") }
+    match F64.parse("-1.5e-320") {
+        Ok(v) => ck("f64_sub", v != 0.0 && v < 0.0),
+        Err(e) => ck("f64_sub", false),
+    }
     okv("f64_negzero", F64.parse("-0.0"), 0.0)
     // ── F32 ──
     okv("f32_round", F32.parse("0.1"), 0.1f32)
@@ -70,7 +80,13 @@ fun main(): void {
     okv("f16_min_sub", F16.parse("5.960464477539063e-08"), F16.MIN_SUBNORMAL)
     okv("f16_under", F16.parse("1e-9"), 0.0f16)
     okv("f16_inf", F16.parse("infinity"), Math.inf_f16())
-    match F16.parse("nan") { Ok(a) => match F16.parse("nan") { Ok(b2) => ck("f16_nan", a != b2), Err(e) => println("FAIL f16_nan") }, Err(e) => println("FAIL f16_nan") }
+    match F16.parse("nan") {
+        Ok(a) => match F16.parse("nan") {
+            Ok(b2) => ck("f16_nan", a != b2),
+            Err(e) => ck("f16_nan", false),
+        },
+        Err(e) => ck("f16_nan", false),
+    }
     okv("f16_neg", F16.parse("-2.5"), 0.0f16 - 2.5f16)
     ck("f16_eps", F16.EPSILON == 0x1p-10f16)
     // ── F128: exact hex ──
@@ -103,7 +119,13 @@ fun main(): void {
     okv("d_neg", F128.parse("-2.75e-100"), -2.75e-100f128)
     okv("d_50dig", F128.parse("12345678901234567890123456789012345678901234567890"), 12345678901234567890123456789012345678901234567890.0f128)
     okv("d_inf", F128.parse("inf"), Math.inf_f128())
-    match F128.parse("nan") { Ok(a) => match F128.parse("nan") { Ok(b2) => ck("d_nan", a != b2), Err(e) => println("FAIL d_nan") }, Err(e) => println("FAIL d_nan") }
+    match F128.parse("nan") {
+        Ok(a) => match F128.parse("nan") {
+            Ok(b2) => ck("d_nan", a != b2),
+            Err(e) => ck("d_nan", false),
+        },
+        Err(e) => ck("d_nan", false),
+    }
     errv("d_malformed", F128.parse("1.2.3"), true)
     errv("d_hex_ovf", F128.parse("0x1p+16384"), false)
     errv("d_hex_junk", F128.parse("0x1p+1q"), true)
@@ -135,5 +157,9 @@ fun main(): void {
     errv("int_empty", I32.parse(""), true)
     errv("int_sign_only", I32.parse("+"), true)
     errv("int_junk", I32.parse("12x3"), true)
-    println("RESULT: ALL PASSED")
+    if failures == 0 {
+        println("RESULT: ALL PASSED")
+    } else {
+        println("RESULT: {failures} FAILED")
+    }
 }

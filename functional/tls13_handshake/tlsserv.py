@@ -68,6 +68,11 @@ def main():
         # must not wedge this thread forever
         conn.settimeout(10)
         try:
+            # The readiness probe closes without a ClientHello. Peek so a
+            # real client's first byte stays available to the TLS handshake.
+            if not conn.recv(1, socket.MSG_PEEK):
+                conn.close()
+                return
             with ctx.wrap_socket(conn, server_side=True) as tls:
                 tls.settimeout(30)
                 buf = b""
@@ -83,8 +88,7 @@ def main():
                         buf = buf[idx+1:]
                         tls.sendall(line)
         except (ssl.SSLEOFError, ConnectionResetError, ConnectionAbortedError):
-            # The readiness probe closes before ClientHello. The negative
-            # pin and trust-anchor cases intentionally abandon the connection.
+            # The negative pin and trust-anchor cases abandon the connection.
             return
         except Exception as e:
             print("SERV", e, file=sys.stderr, flush=True)

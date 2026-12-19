@@ -33,7 +33,7 @@ def main():
     )
     parser.add_argument(
         "--host-frond", type=Path,
-        help="Rust host executable used to run a .fndo seed",
+        help="Rust host for running a .fndo seed and checking arithmetic parity",
     )
     parser.add_argument(
         "--functional", action="store_true",
@@ -41,11 +41,12 @@ def main():
     )
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
+    host = args.host_frond.resolve(strict=True) if args.host_frond is not None else None
     command = [compiler]
     if compiler.suffix == ".fndo":
-        if args.host_frond is None:
+        if host is None:
             parser.error("a .fndo seed requires --host-frond")
-        command = [args.host_frond.resolve(strict=True), "run", compiler, "--"]
+        command = [host, "run", compiler, "--"]
     root = Path(__file__).resolve().parents[2]
     source = root / "Frond/frondc/src/Main.frond"
     std = root / "Frond/std"
@@ -81,13 +82,22 @@ def main():
             raise SystemExit("the compiler did not finish its own semantic report")
         print("generation 3 checked the compiler source: 0 errors")
         arithmetic = Path(__file__).with_name("native_arithmetic.py")
-        subprocess.run(
-            [sys.executable, os.fspath(arithmetic), os.fspath(compiler)],
-            cwd=root, env=env, check=True,
-        )
+        arithmetic_cmd = [sys.executable, arithmetic, compiler]
+        if host is not None:
+            arithmetic_cmd.extend(["--host-frond", host])
+        subprocess.run(arithmetic_cmd, cwd=root, env=env, check=True)
         if args.functional:
             runner = Path(__file__).with_name("native_functional.py")
             results = Path(tmp) / "native-functional.json"
+            # At O0, dead branches can retain imports for the wrong OS.
+            # Exercise the platform bindings before the full optimized suite.
+            print("O0 process, network and f128 regressions", flush=True)
+            subprocess.run(
+                [sys.executable, runner, compiler, "edge_os_proc", "net_basic",
+                 "cast_f128", "std_types_ieee", "--opt", "0"],
+                cwd=root, env=env, check=True,
+            )
+            print("O2 native functional suite", flush=True)
             subprocess.run(
                 [sys.executable, os.fspath(runner),
                  os.fspath(compiler), "--json", os.fspath(results)],

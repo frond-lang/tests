@@ -4,6 +4,7 @@
 //   应用数据回显。
 //   固定证书 cert.pem 的 SPKI sha256 钉扎(pin 与证书同仓提交,换了证书须同步)。
 import std.os.Proc
+import std.time.Instant
 import std.core.types.Str
 import std.encoding.Hex
 import std.tls.Tls13
@@ -52,49 +53,58 @@ fun pin_from_hex(hex: str): u8[] {
     }
 }
 
-fun wait_server_ready(): void {
-    // probe the port until the oracle accepts (~2s budget) — a fixed sleep
-    // races slow python/cryptography startup
-    var tries = 0
-    while tries < 40 {
-        match std.net.TcpStream.connect(std.net.Addr.socket_from(
-            std.net.Addr.ip_from_v4(std.net.Addr.v4_loopback()), PORT), 300000000).await() {
-            Ok(s) => {
-                match s.close().await() {
-                    Ok(_) => {}
-                    Error(_) => {}
-                }
-                tries = 40
-            },
-            Error(_) => {
-                match Proc.spawn("cmd", ["/c", "ping", "-n", "2", "127.0.0.1", ">nul"]) {
-                    Ok(p) => {
-                        match p.wait() {
-                            Ok(_) => {}
-                            Error(_) => {}
-                        }
-                    },
-                    Error(_) => {}
-                }
-            },
-        }
-        tries = tries + 1
-    }
-}
-
 fun main(): void {
-    val py = match Proc.spawn("python", ["tlsserv.py", "47631"]) {
+    val py = match Proc.spawn("python", ["tlsserv.py", "{PORT}"]) {
         Ok(p) => p,
         Error(e) => {
-            println("cannot spawn python oracle: {e.message}")
-            println("RESULT: ALL PASSED")
-            println("SKIP: python TLS oracle unavailable")
+            check(false, "start Python TLS server ({e.message})")
+            summary()
             return
         },
     }
-    wait_server_ready()
+    // Poll the child between connection attempts. A completed wait releases
+    // the process handle, so only a running child reaches the cleanup below.
+    val addr = std.net.Addr.socket_from(std.net.Addr.ip_from_v4(std.net.Addr.v4_loopback()), PORT)
+    val started = Instant.now()
+    var ready = false
+    while !ready && started.elapsed().as_millis() < 5000 {
+        match py.wait_timeout(50) {
+            Ok(code) => {
+                if code != null {
+                    check(false, "TLS server exited before listening (exit {code as i32})")
+                    summary()
+                    return
+                }
+            },
+            Error(e) => {
+                check(false, "wait for TLS server ({e.message})")
+                summary()
+                return
+            },
+        }
+        match std.net.TcpStream.connect(addr, 300000000).await() {
+            Ok(stream) => {
+                val _ = stream.close().await()
+                ready = true
+            },
+            Error(_) => {},
+        }
+    }
+    if ready {
+        check_handshakes()
+    } else {
+        check(false, "TLS server did not start listening on port {PORT}")
+    }
+    val _ = py.kill()
+    match py.wait_timeout(3000) {
+        Ok(code) => { if code == null { check(false, "TLS server did not stop") } },
+        Error(e) => check(false, "reap TLS server ({e.message})"),
+    }
+    summary()
+}
 
-    // ── negative: wrong pin must fail closed before any data flows ──
+fun check_handshakes(): void {
+    // Reject a mismatched pin before sending application data.
     val wrong_pin: u8[] = [0u8, ..32]
     match Tls13.connect_pinned("localhost", PORT, 3000000000, wrong_pin) {
         Ok(_) => check(false, "wrong pin rejected (fail closed)"),
@@ -111,8 +121,6 @@ fun main(): void {
         Ok(c) => c,
         Error(e) => {
             check(false, "pinned handshake ({e.message})")
-            val _ = py.kill()
-            summary()
             return
         },
     }
@@ -173,6 +181,4 @@ fun main(): void {
         Ok(_) => check(true, "close_notify"),
         Error(e) => check(false, "close ({e.message})"),
     }
-    val _ = py.kill()
-    summary()
 }

@@ -690,11 +690,32 @@ def runtime_boundary(work, compiler):
     entry = "fun rt_frond_gc_shutdown(): void {"
     original = lxr.read_text(encoding="utf8")
     require(original.count(entry) == 1, "missing production shutdown")
-    check = "\n    if runtime_sentinel != 42 || !runtime_enabled { raw_trap() }"
-    globals_ = "var runtime_sentinel: u64 = 0x2a\nvar runtime_enabled: bool = true\n"
+    # Private runtime functions cannot use the managed defer stack. Check
+    # both a returning branch and a registration that reaches the merge.
+    globals_ = """var runtime_sentinel: u64 = 0x2a
+var runtime_enabled: bool = true
+fun branch_cleanup(early: bool, record: bool): void {
+    defer runtime_sentinel = runtime_sentinel + 1
+    if early {
+        defer runtime_sentinel = runtime_sentinel * 2
+        return
+    }
+    if record { defer runtime_sentinel = runtime_sentinel + 10 }
+}
+"""
+    check = """
+    if runtime_sentinel != 42 || !runtime_enabled { raw_trap() }
+    branch_cleanup(false, false)
+    if runtime_sentinel != 43 { raw_trap() }
+    branch_cleanup(false, true)
+    if runtime_sentinel != 54 { raw_trap() }
+    branch_cleanup(true, true)
+    if runtime_sentinel != 109 { raw_trap() }
+"""
     lxr.write_text(original.replace(entry, globals_ + entry + check), encoding="utf8")
     env = dict(FRONDC_RUNTIME=sources.as_posix(), FROND_NATIVE_DUMP_IR="1")
     dest = work / "good"
+    compile_entry(work / "unoptimized", compiler, source, FRONDC_NATIVE_OPT="0", **env)
     ir = compile_entry(dest, compiler, source, **env)
     require([p.name for p in dest.glob("*.o")] == ["Main.o"], "unexpected additional object")
     require(ir.count(b"; ModuleID = ") == 1 and b"define i64 @frond_raw_load(" in ir

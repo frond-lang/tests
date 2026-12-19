@@ -14,7 +14,7 @@ import tomllib
 from native_memory import ENV, EXE, ROOT, STD
 
 
-def execute(compiler, project, work):
+def execute(compiler, project, work, opt=2):
     name = project.name
     manifest = project / "Root.toml"
     package = tomllib.loads(manifest.read_text(encoding="utf8")).get("package", {})
@@ -23,7 +23,7 @@ def execute(compiler, project, work):
     program = dest / source.with_suffix(Path(EXE).suffix).name
     (dest / "out").mkdir(parents=True)
     for stage, command in (
-        ("compile", [compiler, "native", "--std", STD, source]),
+        ("compile", [compiler, "native", f"-O{opt}", "--std", STD, source]),
         ("run", [program]),
     ):
         try:
@@ -58,8 +58,15 @@ def execute(compiler, project, work):
         else:
             ok = out.rstrip().endswith(b"RESULT: ALL PASSED") and b"FAIL: " not in out and not err
         if proc.returncode or not ok:
-            diagnostic = (err or out).decode("utf-8", "replace").strip()
-            return dict(name=name, stage=stage, exit_code=proc.returncode, error=diagnostic[-3000:])
+            # fronc prints the linker diagnostics to stdout and its exit
+            # summary to stderr. Reserve space for both in the failure report.
+            streams = [
+                stream.decode("utf-8", "replace").strip()
+                for stream in (out, err) if stream.strip()
+            ]
+            limit = 1500 if len(streams) == 2 else 3000
+            diagnostic = "\n".join(stream[-limit:] for stream in streams)
+            return dict(name=name, stage=stage, exit_code=proc.returncode, error=diagnostic)
     result = dict(name=name, stage="passed", pass_lines=out.count(b"PASS: "))
     notes = [line.strip() for line in out.decode("utf8", "replace").splitlines() if "SKIP:" in line]
     if notes:
@@ -71,6 +78,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
     parser.add_argument("names", nargs="*", help="project names, defaults to all functional projects")
+    parser.add_argument("--opt", type=int, choices=range(4), default=2, help="native optimization level")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--json", type=Path, help="write per-project results and diagnostics")
     args = parser.parse_args()
@@ -94,7 +102,7 @@ def main():
         parser.error("no runnable projects selected")
     with tempfile.TemporaryDirectory(prefix="frond-functional-") as tmp:
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            for result in pool.map(lambda source: execute(compiler, source, Path(tmp)), sources):
+            for result in pool.map(lambda source: execute(compiler, source, Path(tmp), args.opt), sources):
                 results.append(result)
                 if "error" in result:
                     print(f"{result['name']} [{result['stage']}] {result['error']}", flush=True)
