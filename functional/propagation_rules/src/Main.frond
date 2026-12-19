@@ -1,0 +1,90 @@
+import std.io.Console.{println}
+
+var failures: i32 = 0
+
+fun check(condition: bool, name: str): void {
+    if condition { println("PASS: {name}") }
+    else {
+        failures = failures + 1
+        println("FAIL: {name}")
+    }
+}
+
+fun fail(): Throw<i32, str> { throw "original" }
+fun success(): Throw<i32, str> { Ok(4) }
+
+fun propagate(): Throw<i32, str> {
+    val value = fail()?
+    Ok(value)
+}
+
+fun infer_local_propagation(): i32 {
+    fun inner() {
+        val value = success()?
+        Ok(value)
+    }
+    match inner() {
+        Ok(value) => check(value == 4, "deferred propagation check resolves to Throw")
+        Err(_) => check(false, "deferred propagation check resolves to Throw")
+    }
+    1
+}
+
+fun infer_local_throw(): i32 {
+    fun inner(should_throw: bool) {
+        if should_throw { throw "local error" }
+        Ok(8)
+    }
+    match inner(true) {
+        Ok(_) => check(false, "inferred local throw reports its declared error type")
+        Err(error) => check(error == "local error", "inferred local throw reports its declared error type")
+    }
+    match inner(false) {
+        Ok(value) => check(value == 8, "inferred local throw keeps its success value")
+        Err(_) => check(false, "inferred local throw keeps its success value")
+    }
+    1
+}
+
+fun propagate_in_void(): void {
+    val _ = success()?
+}
+
+fun maybe(): i32? { 12 }
+
+fun propagate_nullable(): i32? {
+    val value = maybe()?
+    value
+}
+
+async fun async_fail(): Async<Throw<i32, str>> {
+    throw "async error"
+}
+
+async fun async_propagate(): Async<Throw<i32, str>> {
+    val value = async_fail().await()?
+    Ok(value)
+}
+
+fun defer_propagate(): i32 {
+    defer { val ignored = fail()? }
+    29
+}
+
+fun main(): void {
+    match propagate() {
+        Ok(_) => check(false, "throw statement is accepted in a Throw function")
+        Err(value) => check(value == "original", "throw statement is accepted in a Throw function")
+    }
+    check(infer_local_propagation() == 1, "inferred local Throw function accepts ?")
+    check(infer_local_throw() == 1, "inferred local throw checks its error type")
+    propagate_in_void()
+    check(propagate_nullable() == 12, "nullable propagation is accepted in a nullable function")
+    match async_propagate().await() {
+        Ok(_) => check(false, "async Throw propagation preserves errors")
+        Err(error) => check(error == "async error", "async Throw propagation preserves errors")
+    }
+    check(defer_propagate() == 29, "defer propagation does not replace the enclosing return")
+    if failures == 0 { println("RESULT: ALL PASSED") }
+    else { println("RESULT: {failures} FAILED") }
+}

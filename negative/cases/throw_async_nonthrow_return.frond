@@ -1,0 +1,6 @@
+// EXPECT: throw statement requires a Throw<T, E> return type
+async fun bad(): Async<i32> {
+    throw "original"
+}
+
+fun main(): void {}

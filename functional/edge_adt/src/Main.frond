@@ -1,8 +1,6 @@
 // 大胆 ADT 边缘测试：深递归 ADT/多变体/复杂嵌套模式/ADT 相等性/ADT 数组
 //
-// 已知 bug 绕过（见 BUG_REPORT.md）：
-//   Bug #19: 嵌套函数不能自递归 → 递归函数放顶层
-//   Bug #21: 超范围字面量静默退出 → 所有字面量加显式类型后缀
+// 回归覆盖多字段、递归和嵌套 ADT 模式。
 import std.io.Console.{println}
 var failures: i32 = 0
 
@@ -97,6 +95,21 @@ fun shapeArea(s: Shape): f64 {
 // ─── 嵌套 ADT（Shape 含在记录中）───
 type Drawing = Drawing(shapes: Shape[])
 
+// Large constructor followed by an array of wide records. This exercises the
+// field order used by nested patterns at the end of an ADT payload.
+type WideTail = WideTail(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32, g: i32, h: i32, i: i32)
+type WidePayload = | WidePayload(i32, i32, i32, i32, i32, i32, WideTail[])
+
+fun widePayloadSum(value: WidePayload): i32 {
+    match value {
+        WidePayload(a, b, c, d, e, f, tails) => {
+            val tail = tails[0]
+            a + b + c + d + e + f + tail.a + tail.b + tail.c + tail.d +
+                tail.e + tail.f + tail.g + tail.h + tail.i
+        }
+    }
+}
+
 // ─── 链表 ADT ───
 type IntList =
     | Nil
@@ -135,7 +148,7 @@ fun optGet(o: Opt, default: i32): i32 {
     }
 }
 
-// 链表反转（顶层函数，避免 Bug #19 嵌套递归）
+// 链表反转辅助函数
 fun reverseList(l: IntList, acc: IntList): IntList {
     match l {
         Nil => acc
@@ -145,6 +158,10 @@ fun reverseList(l: IntList, acc: IntList): IntList {
 
 fun main(): void {
     println("=== Edge ADT ===")
+
+    check(widePayloadSum(WidePayload(1, 2, 3, 4, 5, 6,
+        [WideTail(7, 8, 9, 10, 11, 12, 13, 14, 15)])) == 120,
+        "wide ADT pattern keeps final record-array field aligned")
 
     // ─── 1. 二叉树深度递归 ───
     println("--- Binary Tree ---")
@@ -337,7 +354,7 @@ fun main(): void {
     check(listLen(nums) == 10, "10-list length")
     check(listSum(nums) == 55, "10-list sum 1..10 = 55")
 
-    // 链表反转（reverseList 已移至顶层，避免 Bug #19）
+    // 链表反转
     val reversed = reverseList(nums, Nil)
     check(listLen(reversed) == 10, "reversed list length")
     check(listSum(reversed) == 55, "reversed list sum (same)")

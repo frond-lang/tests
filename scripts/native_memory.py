@@ -109,7 +109,7 @@ def functional_suite(work, compiler, name, count):
 
 def local_functions(work, compiler):
     for name, count in (("edge_defer", 32), ("edge_defer_capture", 6), ("closures", 32),
-                        ("edge_closures", 67), ("inline_capture", 11), ("edge_async", 30)):
+                        ("edge_closures", 67), ("inline_capture", 11), ("edge_async", 32)):
         functional_suite(work / name, compiler, name, count)
     source = FIXTURES / "native_slice4/cases/37_local_functions.frond"
     ir = compile_entry(work / "direct", compiler, source, FROND_NATIVE_DUMP_IR="1")
@@ -151,7 +151,7 @@ def defer_async(work, compiler):
 
     for name, signature, result, diagnostic in (
         ("plain", "i32", "n", b"'?' requires a Throw or void return type"),
-        ("mismatch", "Throw<i32, i32>", "Ok(n)", b"cannot propagate 'str' as 'i32'"),
+        ("mismatch", "Throw<i32, i32>", "Ok(n)", b"'?' error type does not match the enclosing Throw return type"),
     ):
         dest = work / name
         dest.mkdir()
@@ -226,13 +226,31 @@ fun main(): i32 {
 
 
 def task_join(work, compiler):
-    source = FIXTURES / "native_memory/task_join/src/Main.frond"
-    for mode in ("", "stress", "compact", "sync"):
-        dest = work / (mode or "default")
-        compile_entry(dest, compiler, source, FRONDC_GC=mode)
-        for _ in range(4):
-            run(dest, [dest / EXE])
-    print("thread affinity, repeat await, cancellation cleanup and duplicate join passed", flush=True)
+    fixtures = (
+        (FIXTURES / "native_memory/task_join/src/Main.frond", None, "task-join"),
+        (ROOT / "tests/functional/async_shared_waiters/src/Main.frond", 5, "async-shared-waiters"),
+        (ROOT / "tests/functional/async_join_cancellation/src/Main.frond", 4, "async-join-cancellation"),
+        (ROOT / "tests/functional/async_join_last_handle/src/Main.frond", 2, "async-join-last-handle"),
+    )
+    for source, count, label in fixtures:
+        for mode in ("", "stress", "compact", "sync"):
+            dest = work / label / (mode or "default")
+            if count is None:
+                compile_entry(dest, compiler, source, FRONDC_GC=mode)
+            else:
+                def check_suite(output, errors, expected=count):
+                    require(output.count(b"PASS: ") == expected
+                            and b"FAIL: " not in output
+                            and output.rstrip().endswith(b"RESULT: ALL PASSED")
+                            and not errors, (label, mode, output, errors))
+
+                compile_entry(dest, compiler, source, check_output=check_suite, FRONDC_GC=mode)
+            for _ in range(4):
+                output, errors, *_ = run(dest, [dest / EXE])
+                if count is not None:
+                    check_suite(output, errors)
+    print("thread join, shared Async waiters, join cancellation and last-handle detach passed in four GC modes",
+          flush=True)
 
 
 def socket_tasks(work, compiler):
@@ -505,7 +523,7 @@ import std.core.sort.Sort
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(contents, encoding="utf8")
         for task in ("check", "native"):
-            expected = 1 if task == "native" else 0
+            expected = 1
             out, err, *_ = run(dest, [compiler, task, "--std", STD, relative], expected=expected)
             require(diagnostic in err and b"! errors 0" not in out and b"native: linked" not in out
                     and not list(dest.glob("*.o")), (name, task, out[-500:], err[:1000]))
@@ -540,7 +558,7 @@ def batch(work, compiler):
     bad = work / "Bad.frond"
     bad.write_text("fun main(: i32 {", encoding="utf8")
     cmd = [compiler, "checkmany", "--std", STD, good, bad, good]
-    out, err, *_ = run(work, cmd)
+    out, err, *_ = run(work, cmd, expected=1)
     parts = out.split(b"@@FRONDC_SPLIT_9Q7Z@@ ")
     require(len(parts) == 4 and parts[1] == parts[3] and b"! errors 0" in parts[1]
             and b"parsefail" in parts[2], (out[-1000:], err))
@@ -554,19 +572,19 @@ def batch(work, compiler):
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(SRC / relative, dest)
     cache_env = dict(ENV, FRONDC_NO_AST_CACHE="")
-    cold = run(work, cmd, cache_env)[:2]
+    cold = run(work, cmd, cache_env, expected=1)[:2]
     files = list((work / ".astcache").glob("*.astbin"))
     require(files, "empty AST disk cache")
     for file in files:
         os.utime(file, (1000000000, 1000000000))
-    warm = run(work, cmd, cache_env)[:2]
+    warm = run(work, cmd, cache_env, expected=1)[:2]
     require(cold == warm and cold[0].split(b"@@FRONDC_SPLIT_9Q7Z@@ ") == parts,
             "cold/warm/uncached reports differ")
     require(all(file.stat().st_mtime == 1000000000 for file in files), "cache was rewritten")
     hidden = work / "Private.frond"
     hidden.write_text("import builtin.io.Raw\nfun main(): i32 { 0 }\n", encoding="utf8")
     mixed = [compiler, "checkmany", "--std", STD, good, hidden, good]
-    out, err, *_ = run(work, mixed, cache_env)
+    out, err, *_ = run(work, mixed, cache_env, expected=1)
     chunks = out.split(b"@@FRONDC_SPLIT_9Q7Z@@ ")
     require(len(chunks) == 4 and chunks[1] == chunks[3] == parts[1] and b"! errors 1" in chunks[2]
             and b"builtin/io/Raw.frond" in err, (out[-500:], err[:1000]))

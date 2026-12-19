@@ -2,13 +2,6 @@ import std.os.Thread
 import std.time.Timer
 import std.io.Console.{println}
 
-async fun suspended(events: Channel<i32>): Async<void> {
-    defer match events.send(2) { Ok(_) => {}, Error(_) => {} }
-    match events.send(1) { Ok(_) => {}, Error(_) => {} }
-    Timer(5000000000i64).await()
-    match events.send(3) { Ok(_) => {}, Error(_) => {} }
-}
-
 async fun identity(): Async<u64> {
     val before = Thread.current_id()
     Timer(1000000i64).await()
@@ -16,12 +9,6 @@ async fun identity(): Async<u64> {
 }
 
 fun worker(): u64 {
-    val events = channel<i32>(2)
-    val task = suspended(events)
-    if events.recv() != 1 { return 0u64 }
-    task.cancel()
-    task.cancel()
-    if events.recv() != 2 { return 0u64 }
     val affinity = identity()
     val id = affinity.await()
     if id != affinity.await() { return 0u64 }

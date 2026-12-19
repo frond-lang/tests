@@ -14,6 +14,8 @@ bash run.sh
 - `missing_return_*` — Bug #89：非 void 返回类型必须有尾表达式或 return/throw
 - `lambda_*` — lambda 强制 `: T` 返回类型标注；lambda 内 return 按 lambda 自身类型检查（Bug #91）
 - `propagate_*` — `?` 传播运算符仅用于 Nullable/Throw
+- `throw_*` — `throw` 需要 `Throw<T, E>` 返回类型，且载荷类型须兼容 `E`（Bug #106）
+- `fixed_array_*` — 固定数组长度必须静态可知且匹配（Bug #109）
 - `match_*` — match 穷尽性
 - `user_ffi_*` — FFI 权限分层（`@extern`/`#{ }#` 仅 stdlib）
 - `overflow_*` — 字面量超出类型范围（Bug #21）

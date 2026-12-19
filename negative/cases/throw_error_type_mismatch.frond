@@ -1,0 +1,6 @@
+// EXPECT: 'throw' error type does not match the enclosing Throw return type
+fun leak(): Throw<i32, str> {
+    throw 42
+}
+
+fun main(): void {}

@@ -1,0 +1,75 @@
+import std.io.Console.{println}
+import std.os.Thread
+import std.time.Timer
+
+var failures: i32 = 0
+type Tasks = Tasks(supervisor: Async<void>, joiner: Async<void>)
+var cleanups: i32 = 0
+var resumed: bool = false
+
+fun check(ok: bool, name: str): void {
+    if ok { println("PASS: {name}") }
+    else {
+        failures = failures + 1
+        println("FAIL: {name}")
+    }
+}
+
+async fun await_worker(worker: JoinHandle<i32>, tasks: Tasks): Async<void> {
+    defer { cleanups = cleanups + 1 }
+    tasks.supervisor.cancel()
+    val _ = worker.join().await()
+    resumed = true
+}
+
+async fun supervise(tasks: Tasks): Async<void> {
+    defer {
+        // Let the wrapper poll the worker. The gate keeps it from completing.
+        Timer(1000000i64).await()
+        tasks.joiner.cancel()
+    }
+    tasks.joiner.await()
+}
+
+async fun unused(): Async<void> { void }
+
+fun cancel_join(worker: JoinHandle<i32>): void {
+    val tasks = Tasks(unused(), unused())
+    tasks.joiner = await_worker(worker, tasks)
+    tasks.supervisor = supervise(tasks)
+    tasks.supervisor.await()
+}
+
+fun main(): void {
+    val release = channel<i32>(1)
+    match Thread.spawn(fun(): i32 { release.recv() }) {
+        Err(e) => check(false, "spawn succeeds: {e.message}")
+        Ok(worker) => {
+            val alias = worker
+            defer {
+                var ticks: i32 = 0
+                while cleanups == 0 && ticks < 10000 {
+                    Timer(1000000i64).await()
+                    ticks = ticks + 1
+                }
+                check(cleanups == 1 && !resumed, "the cancelled join waiter only runs its cleanup")
+                match alias.is_finished() {
+                    Ok(done) => check(!done, "cancelling the join leaves the worker running")
+                    Err(e) => check(false, "completion query succeeds: {e.message}")
+                }
+                val _ = release.send(42)
+                match alias.join().await() {
+                    Ok(n) => check(n == 42, "another handle can still join after cancellation")
+                    Err(e) => check(false, "surviving handle keeps its join right: {e.message}")
+                }
+                match worker.join() {
+                    Err(e) => check(e.message == "thread already joined", "the surviving join consumes the right once")
+                    Ok(_) => check(false, "the worker was joined twice")
+                }
+                if failures == 0 { println("RESULT: ALL PASSED") }
+                else { println("RESULT: {failures} FAILED") }
+            }
+            cancel_join(worker)
+        }
+    }
+}

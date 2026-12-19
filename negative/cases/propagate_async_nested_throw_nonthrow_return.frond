@@ -1,0 +1,11 @@
+// EXPECT: '?' requires a Throw or void return type
+fun fail(): Throw<i32, str> { throw "original" }
+
+async fun wrapped(): Async<Throw<i32, str>> { Ok(1) }
+
+async fun bad(): Async<Async<Throw<i32, str>>> {
+    val value = fail()?
+    wrapped()
+}
+
+fun main(): void {}

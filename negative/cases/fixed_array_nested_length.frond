@@ -1,0 +1,4 @@
+// EXPECT: fixed array length mismatch: expected 2, found 3
+fun main(): void {
+    val matrix: i32[2][2] = [[1i32, 2i32, 3i32], [4i32, 5i32]]
+}

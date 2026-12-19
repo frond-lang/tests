@@ -1,0 +1,9 @@
+// EXPECT: nullable '?' requires a nullable or void return type
+fun maybe(): i32? { 1 }
+
+fun leak(): i32 {
+    val value = maybe()?
+    value
+}
+
+fun main(): void {}

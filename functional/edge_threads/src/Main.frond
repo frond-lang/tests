@@ -1,0 +1,111 @@
+import std.io.Console.{println}
+import std.io.File
+import std.io.Path
+import std.os.Thread
+import std.time.Timer
+
+var failures: i32 = 0
+
+fun check(condition: bool, name: str): void {
+    if condition { println("PASS: {name}") }
+    else {
+        failures = failures + 1
+        println("FAIL: {name}")
+    }
+}
+
+async fun pending_value(): Async<i32> { 42 }
+
+async fun report_progress(events: Channel<i32>): Async<void> {
+    Timer(1000000i64).await()
+    match events.send(1) { Ok(_) => {}, Error(_) => {} }
+}
+
+fun main(): i32 {
+    match Thread.spawn(fun(): i32 { 42 }) {
+        Err(error) => check(false, "could not start source worker: {error.message}"),
+        Ok(source) => {
+            match Thread.spawn(fun(): Throw<i32, ThreadError> { source.join() }) {
+                Err(error) => check(false, "could not start relay worker: {error.message}"),
+                Ok(relay) => {
+                    match relay.join() {
+                        Err(error) => check(false, "relay worker failed: {error.message}"),
+                        Ok(result) => match result {
+                            Ok(value) => check(value == 42, "join handle crosses a worker capture"),
+                            Err(error) => check(false, "transferred join failed: {error.message}"),
+                        },
+                    }
+                    match source.join() {
+                        Err(error) => check(error.message == "thread already joined",
+                            "transferred copies share one join right"),
+                        Ok(_) => check(false, "transferred copies share one join right"),
+                    }
+                },
+            }
+        },
+    }
+    val pending = pending_value()
+    match Thread.spawn(fun(): i32 {
+        pending.cancel()
+        7
+    }) {
+        Err(error) => check(error.message == "Async<T> cannot cross a thread boundary",
+            "async tasks stay on their creating thread"),
+        Ok(worker) => {
+            val _ = worker.join()
+            check(false, "async tasks stay on their creating thread")
+        },
+    }
+    pending.cancel()
+    val progress = channel<i32>(1)
+    val progress_task = report_progress(progress)
+    match Thread.spawn(fun(): i32 {
+        Timer(20000000i64).await()
+        42
+    }) {
+        Err(error) => check(false, "could not start async-join worker: {error.message}"),
+        Ok(worker) => {
+            match worker.is_finished() {
+                Ok(false) => check(true, "is_finished reports a running worker"),
+                Ok(true) => check(false, "is_finished reports a running worker"),
+                Error(error) => check(false, "completion query failed: {error.message}"),
+            }
+            match worker.join().await() {
+                Err(error) => check(false, "async join failed: {error.message}"),
+                Ok(value) => check(value == 42, "join suspends without blocking its OS thread"),
+            }
+            match worker.join().await() {
+                Error(error) => check(error.message == "thread already joined",
+                    "async join alias reports an already consumed join right"),
+                Ok(_) => check(false, "async join alias reports an already consumed join right"),
+            }
+            match worker.is_finished() {
+                Ok(true) => check(true, "is_finished reports a completed worker"),
+                Ok(false) => check(false, "is_finished reports a completed worker"),
+                Error(error) => check(false, "completion query failed: {error.message}"),
+            }
+            progress_task.await()
+            check(progress.recv() == 1, "cold progress task runs when explicitly awaited")
+        },
+    }
+    match File.open(Path.from("Root.toml"), File.read_only()).await() {
+        Err(error) => check(false, "could not open resource fixture: {error.message}"),
+        Ok(file) => {
+            match Thread.spawn(fun(): i64 { file.fd() }) {
+                Err(error) => check(error.message != "",
+                    "native file handles stay on their creating thread"),
+                Ok(worker) => {
+                    val _ = worker.join()
+                    check(false, "native file handles stay on their creating thread")
+                },
+            }
+            val _ = file.close().await()
+        },
+    }
+    if failures == 0 {
+        println("RESULT: ALL PASSED")
+        return 0
+    }
+    println("RESULT: {failures} FAILED")
+    1
+}

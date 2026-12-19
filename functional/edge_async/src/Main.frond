@@ -3,6 +3,7 @@
 // （原 Bug #24 已于 2026-08-07 修复，分支子图内 await 现正常工作）
 import std.io.Console.{println}
 var failures: i32 = 0
+var shared_async_runs: i32 = 0
 
 fun check(cond: bool, name: str): void {
     if cond {
@@ -34,6 +35,12 @@ async fun asyncStr(s: str): Async<str> {
     s
 }
 
+async fun sharedAsyncValue(): Async<i32> {
+    shared_async_runs = shared_async_runs + 1
+    Timer(1).await()
+    73
+}
+
 // async 链式调用（await 在函数顶层）
 async fun chained(n: i32): Async<i32> {
     val a = asyncVal(n).await()
@@ -63,6 +70,13 @@ fun main(): void {
     // 基本 async await
     val r1 = asyncVal(42).await()
     check(r1 == 42, "async return i32")
+
+    val shared = sharedAsyncValue()
+    check(shared_async_runs == 0, "async call creates a cold task")
+    val first_shared = shared.await()
+    val second_shared = shared.await()
+    check(first_shared == 73 && second_shared == 73 && shared_async_runs == 1,
+        "repeated awaits share one task result")
 
     // async 返回 str
     val r2 = asyncStr("hello").await()

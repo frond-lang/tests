@@ -1,0 +1,71 @@
+import std.io.Console.{println}
+import std.time.Timer
+
+var failures: i32 = 0
+var runs: i32 = 0
+var cleanup_waiting: i32 = 0
+var first_waiting: i32 = 0
+var first_result: i32 = 0
+var cleanup_result: i32 = 0
+var cancelled_resumed: bool = false
+var cancelled_cleaned: bool = false
+var shared: Async<i32> = compute(false)
+var survivor: Async<i32> = compute(true)
+var first: Async<void> = first_waiter()
+var cleanup_survived: bool = false
+var parent: Async<void> = supervise()
+
+fun check(ok: bool, name: str): void {
+    if ok { println("PASS: {name}") }
+    else {
+        failures = failures + 1
+        println("FAIL: {name}")
+    }
+}
+
+// Cancelling the parent starts its defer while the first waiter keeps running.
+// Neither computation can complete before the defer reaches its await.
+async fun compute(cancel_one: bool): Async<i32> {
+    runs = runs + 1
+    val phase: i32 = if cancel_one { 2 } else { 1 }
+    while cleanup_waiting < phase || first_waiting < phase { Timer(1000000i64).await() }
+    if cancel_one {
+        first.cancel()
+        while !cancelled_cleaned { Timer(1000000i64).await() }
+    }
+    42
+}
+
+async fun first_waiter(): Async<void> {
+    defer { cancelled_cleaned = true }
+    parent.cancel()
+    first_waiting = 1
+    first_result = shared.await()
+    first_waiting = 2
+    val _ = survivor.await()
+    cancelled_resumed = true
+}
+
+async fun supervise(): Async<void> {
+    defer {
+        cleanup_waiting = 1
+        cleanup_result = shared.await()
+        cleanup_waiting = 2
+        cleanup_survived = survivor.await() == 42
+        check(first_result == 42 && cleanup_result == 42, "both waiting frames receive the same value")
+        check(runs == 2, "each shared computation runs once")
+        check(shared.await() == 42 && runs == 2, "a late waiter reuses the completed value")
+    }
+    first.await()
+}
+
+fun main(): void {
+    defer {
+        check(cleanup_result == 42, "the parent finished its asynchronous cleanup")
+        check(cleanup_survived && cancelled_cleaned && !cancelled_resumed,
+            "cancelling one waiter leaves the other waiting for the original result")
+        if failures == 0 { println("RESULT: ALL PASSED") }
+        else { println("RESULT: {failures} FAILED") }
+    }
+    parent.await()
+}

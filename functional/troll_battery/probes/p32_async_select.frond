@@ -20,13 +20,13 @@ fun summary(): void {
     }
 }
 
-async fun simple_async(): i32 { 42i32 }
-async fun inc_async(x: i32): i32 { x + 1 }
+async fun simple_async(): Async<i32> { 42i32 }
+async fun inc_async(x: i32): Async<i32> { x + 1 }
 
 val ch1 = channel<i32>(1)
 val ch2 = channel<i32>(1)
-async fun producer1(): void { match ch1.send(42) { Ok(_) => {}, Error(_) => {} } }
-async fun producer2(): void { match ch2.send(99) { Ok(_) => {}, Error(_) => {} } }
+async fun producer1(): Async<void> { match ch1.send(42) { Ok(_) => {}, Error(_) => {} } }
+async fun producer2(): Async<void> { match ch2.send(99) { Ok(_) => {}, Error(_) => {} } }
 
 pub fun main(): void {
     println("=== Async + Select ===")

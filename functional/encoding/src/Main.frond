@@ -24,7 +24,7 @@ fun check(cond: bool, name: str): void {
 }
 
 fun check_void(t: Throw<void, IOError>, name: str): bool {
-    match t.await() {
+    match t {
         Ok(_) => { check(true, name); true }
         Err(e) => { check(false, "{name} ({e.message})"); false }
     }
@@ -32,7 +32,7 @@ fun check_void(t: Throw<void, IOError>, name: str): bool {
 
 // Round-trip one non-ASCII env pair: set -> get -> enumerate -> remove.
 fun env_roundtrip(key: str, value: str, label: str): void {
-    match Env.set(key, value).await() {
+    match Env.set(key, value) {
         Ok(_) => check(true, "{label}: set")
         Err(e) => { check(false, "{label}: set ({e.message})"); return }
     }
@@ -50,7 +50,7 @@ fun env_roundtrip(key: str, value: str, label: str): void {
     }
     check(found, "{label}: vars() enumerates the exact pair")
 
-    match Env.remove(key).await() {
+    match Env.remove(key) {
         Ok(_) => check(true, "{label}: remove")
         Err(e) => check(false, "{label}: remove ({e.message})")
     }

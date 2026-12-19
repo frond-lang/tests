@@ -1,0 +1,49 @@
+import std.io.Console.{println}
+import std.time.Timer
+
+var failures: i32 = 0
+var child_finished: bool = false
+var waiter_body_continued: bool = false
+var waiter_sync_cleanup: bool = false
+var waiter_async_cleanup: bool = false
+var child_task: Async<void> = long_child()
+var waiter_task: Async<void> = waiting_parent()
+
+fun check(condition: bool, name: str): void {
+    if condition { println("PASS: {name}") }
+    else {
+        failures = failures + 1
+        println("FAIL: {name}")
+    }
+}
+
+async fun long_child(): Async<void> {
+    Timer(5_000_000i64).await()
+    waiter_task.cancel()
+    Timer(5_000_000i64).await()
+    child_finished = true
+}
+
+async fun waiting_parent(): Async<void> {
+    defer {
+        child_task.await()
+        waiter_async_cleanup = true
+    }
+    defer { waiter_sync_cleanup = true }
+    child_task.await()
+    waiter_body_continued = true
+}
+
+fun main(): void {
+    defer {
+        check(!waiter_body_continued, "cancelled waiter does not continue its body")
+        check(waiter_sync_cleanup, "cancelled waiter runs its synchronous defer")
+        check(waiter_async_cleanup, "cancelled waiter can await the child in defer")
+        check(child_finished, "cancelling a waiter leaves the child task running")
+        child_task.await()
+        check(child_finished, "completed child result remains awaitable")
+        if failures == 0 { println("RESULT: ALL PASSED") }
+        else { println("RESULT: {failures} FAILED") }
+    }
+    waiter_task.await()
+}

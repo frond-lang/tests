@@ -1,0 +1,45 @@
+import std.io.Console.{println}
+import std.time.Timer
+
+var failures: i32 = 0
+var cancel_log: str = ""
+var cancel_body_continued: bool = false
+var cancelled_task: Async<void> = cancelled_target()
+
+fun check(condition: bool, name: str): void {
+    if condition { println("PASS: {name}") }
+    else {
+        failures = failures + 1
+        println("FAIL: {name}")
+    }
+}
+
+async fun cancel_cleanup(): Async<void> {
+    cancel_log = cancel_log + "A"
+    Timer(5_000_000i64).await()
+    cancel_log = cancel_log + "B"
+}
+
+async fun cancel_after_delay(): Async<void> {
+    Timer(5_000_000i64).await()
+    cancelled_task.cancel()
+}
+
+async fun cancelled_target(): Async<void> {
+    defer { cancel_log = cancel_log + "S" }
+    defer { cancel_cleanup().await() }
+    cancel_after_delay().await()
+    cancel_body_continued = true
+}
+
+fun main(): void {
+    // Creating a cold task must not run its body before the first await.
+    check(cancel_log == "", "cold cancellation target has not started")
+    defer {
+        check(cancel_log == "ABS", "cancellation runs async and sync defers in LIFO order")
+        check(!cancel_body_continued, "cancelled task does not continue its body")
+        if failures == 0 { println("RESULT: ALL PASSED") }
+        else { println("RESULT: {failures} FAILED") }
+    }
+    cancelled_task.await()
+}

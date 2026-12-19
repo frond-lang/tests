@@ -12,14 +12,14 @@
 import std.io.Console.{println}
 type Node = Node(next: Node?)
 
-async fun make_cycle(): Node {
+async fun make_cycle(): Async<Node> {
     val x = Node(null)
     val y = Node(x)
     x.next = y
     y
 }
 
-async fun run_n(n: i32): void {
+async fun run_n(n: i32): Async<void> {
     var i = 0
     while i < n {
         val r = make_cycle().await()

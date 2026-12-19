@@ -1,7 +1,20 @@
 # Frond 引擎 Bug 修复追踪
 
-> 本文档由 `test-suite/` 测试套件发现，记录所有引擎 bug 的修复优先级与临时绕过方案。
-> 最后更新：2026-08-08（#1-#17 已修复；执行器审查 H1-H5、M1-M9、L1-L12 已修复；边缘测试 #18-#55 中 #18/#19/#20/#21/#22/#23/#24/#25/#26/#27/#28/#29/#30/#31/#33/#34/#35/#36/#37/#38/#39/#40/#41/#42/#43/#44/#45/#46/#47/#48/#49/#50/#51/#52/#53/#54/#55 已修复；P0/P1 审查修复 R1-R11 已完成；#56 match arm effect 泄漏已修复；#57 non_tail_rec_to_loop 破坏 defer LIFO 已修复）；2026-08-14 主动探测发现 #86-#93 并已全部修复（f128 转换/除法、移位优先级、语句边界、缺尾表达式、lambda return 作用域、range 运算符复活、for-in 裸 str 挂起），新增套件 cast_f128/precedence/stmt_boundary/missing_return/ranges 与 tests/negative 负向 harness（15 用例）；dogfood 真实程序（JSON 解析器）发现并修复 #97 尾传播丢 Ok 包装 / #98 错误臂构造器失配 / #99 LICM 外提别名读+字段写无序 / #100 嵌套循环调度活锁（新增 loop_nesting 套件 + dogfood_json 套件,残留边角已于同日第三批全部修复,另发现并修复 #101 带转义字符串 UTF-8 双重编码）；同日混合扫描发现并修复 #95 复合赋值绕过严格检查（i32+=f64 静默丢写）/#96 peer 字面量适配不写回 ExprInfo（大字面量 IR 溢出）/泛型 null-join（新增 mixed_types 套件 20 断言，负向增至 22）；同日补全类型后缀链（T?[] 全组合支持；T?? 字面写出改为报错拒绝——见"类型后缀链实现"节——并顺带修复 #94 同名函数重复定义静默通过）
+> 本文保留历史 bug 的调查记录。当前限制以本页“已知语法与类型限制”和 [语言参考](../Frond/LANGUAGE.md) 为准。
+> 最近核对：2026-12-19。
+
+## 当前状态与文档索引
+
+| 项目 | 状态 | 依据 |
+|------|------|------|
+| #105 多字段 ADT 模式绑定崩溃 | 当前自举路径已验证，旧填充 workaround 已移除；历史最小复现尚未稳定重现。 | 下方 #105 历史记录 |
+| #106 `throw` 载荷类型检查 | 已实现，抛出载荷须兼容 `Throw<T, E>` 的 `E`。 | [负向测试说明](negative/README.md) |
+| #107 异步 join 等待者取消 | 已实现，已有保留句柄和释放最后一个句柄的原生回归。 | `async_shared_waiters`、`async_join_cancellation`、`async_join_last_handle` |
+| #108 同步/异步配对签名 | 已实现，诊断在声明处报告一次并定位用户源码。 | `Frond/core/src/sema/Inference/ModuleEnv.rs`、`Frond/core/src/sema/Modenv.frond` |
+| #109 固定数组长度检查 | 已实现，静态长度不符和无法证明长度的动态数组均在类型检查时报错。 | `fixed_array_length.frond`、`fixed_array_dynamic_source.frond` |
+| 已知语法与类型限制 | 已收敛为当前仍适用的边界，包含 nullable 迭代器限制。 | [当前限制](#已知语法与类型限制) |
+
+下方早期条目用于追溯历史行为，其中的临时绕过方案和实现状态不代表当前版本。
 
 ---
 
@@ -1527,15 +1540,14 @@
 
 ## 已知语法与类型限制
 
-本节区分解析限制和类型系统限制。完整的表面语法见 [Frond 语言参考](../Frond/LANGUAGE.md)。以下内容按 2026-12-10 的 Rust 解析器和当前测试记录整理。
+本节记录当前仍适用的解析和类型限制。完整表面语法及 Async、Throw 规则见 [Frond 语言参考](../Frond/LANGUAGE.md)。核对日期为 2026-12-19。
 
 | 限制 | 当前行为 |
 |------|---------|
 | Lambda 返回类型 | 必须显式标注，例如 `fun(n: i32): i32 { n + 1 }`。没有返回类型的 lambda 会被拒绝。旧版“闭包不支持显式返回类型”的记录已过时。 |
 | `T??` | 解析器接受双问号 token 作为两个 nullable 后缀，语义检查拒绝显式嵌套 nullable。泛型实例化后出现的内部嵌套与显式 `T??` 是不同情况。 |
 | `for` 迭代 | `for` 要求 `Iterator`。裸数组须写 `xs.iter()`，字符串使用 `str_iter(s)`。元素类型为 nullable 的迭代器也会被拒绝，因为 `null` 是迭代结束哨兵。 |
-| 固定数组长度 | `T[N]` 类型注解可解析，但当前类型检查器不校验值的实际长度。 |
-| 泛型聚合字段 | 既有记录指出，实例化后的泛型 record/ADT 字段类型替换存在限制。使用前应以 `edge_generics` 等用例确认具体类型形态。 |
+| 固定数组长度 | `T[N]` 要求静态可知且完全匹配的长度。动态 `T[]` 不能满足固定长度注解或参数。 |
 | 命名 record 扩展 | `(...base, field: value)` 目前用于匿名 record。命名 record 应通过构造器显式重建。 |
 | 数组数值 widening | 数组元素类型按严格类型统一，不沿用标量的数值 widening。需要转换时显式转换数组元素。 |
 
@@ -2235,6 +2247,12 @@
 
 ## 修复检查清单
 
+### Throw/Nullable 传播返回类型检查
+
+`?` 按操作数类型区分传播规则。`Nullable<T>` 只能用于返回 Nullable 或 `void` 的函数体。`Throw<T, E>` 只能用于返回 Throw 或 `void` 的函数体，返回 Throw 时还要检查错误类型兼容性。内建 `Error` 接口接受具体错误类型，错误子类型可以向兼容的基类传播。`throw` 语句只允许出现在返回 Throw 的函数体内。异步函数检查函数体结果时只移除一层可调用对象的 `Async<T>` 包装。
+
+`defer` 中的 `?` 失败只结束当前清理体，不改变原函数已计算的返回值。嵌套函数和 lambda 重新启用各自的返回类型检查。Rust 宿主和 Frond 自举编译器都在约束求解后验证暂定的返回类型要求。回归用例位于 `functional/propagation_rules` 及 `negative/cases/propagate_*`、`throw_*` 和 `defer_*_propagate_*`。
+
 每修复一个 bug，请：
 
 1. 在对应测试文件中移除临时绕过方案，恢复标准语法
@@ -2511,6 +2529,8 @@
 
 ## BUG #105(2026-08-28 立案):多参 ADT 模式绑定字段错位(inline 布局敏感)
 
+**状态（2026-12-19）**：已移除 `populate_decl` 中阻止内联的不可达填充代码。当前 Rust 种子在 O0、O2 均可编译完整 `frondc` 源码，生成的编译器也能自检源码为零错误。`edge_adt` 新增 7 字段构造器和末字段 9 字段记录数组的解构回归。旧报告中的 workaround 不再适用。原始触发依赖内联和布局，调查期间没有得到更小的稳定复现，因此将修复状态限定为当前路径已验证，不声称已证明旧故障的单一根因。
+
 **现象**:frondc 1E 的 populate_decl 里 `match decl { TypeDeclD(_, name,
 tps, bases, _, def, methods) => ... }` —— 所有命名绑定的类型/值都拿到
 **field 5(def: TypeD)**(methods.len() 报 receiver=TypeD 的 IR error,
@@ -2537,13 +2557,37 @@ tps, bases, _, def, methods) => ... }` —— 所有命名绑定的类型/值都
 4. **单个字段二分:name/tps/bases/def/全弃绑都不炸,只有 methods(Md[],
    9 字段 record 数组)炸**
 
-**下一杆位**:(a) 对 ast_type_decl_to_type_def 同样膨胀验证"逐层防
+**当时计划的定位步骤（历史记录）**:(a) 对 ast_type_decl_to_type_def 同样膨胀验证"逐层防
 inline"假设;(b) 引擎侧给 pattern_ctor_match/field_get 加 scrutinee 值
 溯源打印(值从哪个 field_get 流出);(c) 检查 bind_var 的 scope 在 match
 臂 + inline 重编译(compile_inline_expansion 是 AST 重编译非节点拷贝)
 组合下的 name→node 映射;(d) CF_AND_BOOL 链的 inputs[2](调度依赖)在
 分支 sg 的 pending 计数。
 
-**临时绕法**:被 inline 的函数体内避免"大 ctor(≥7 字段)+末字段 record
-数组"的模式绑定使用;或函数体膨胀阻止 inline(当前 frondc populate_decl
-带膨胀块,check 命令仍因深层链 panic——1E M1 的 sema-dump 差分被此阻塞)。
+**历史临时绕法（已不适用）**：曾在 `populate_decl` 中加入不可达填充代码阻止内联，以绕过该故障。该代码现已移除，当前验证结果见本节开头。
+
+## BUG #106(2026-12-19 立案):`throw` 载荷未与 `Throw<T, E>` 的错误类型核对
+
+**现象**:`fun f(): Throw<i32, str> { throw 42 }` 可以通过语义检查。检查器只确认外层返回值是 `Throw`，没有使用 `throw` 表达式的类型。
+
+**修复**:把抛出值类型放入即时或延迟的返回约束，按 `?` 的规则核对它与 `E`，接受精确类型、内建 `Error` 通道及兼容错误子类型。Rust 宿主与 Frond 自举推断器同步实现。
+
+**验证**:新增负向回归用例，并在功能测试中覆盖局部函数返回类型推断下的 `throw`。
+
+## BUG #107 (2026-12-19): 取消最后一个异步 join 等待者后仍保留 worker 包装任务
+
+**现象**：JoinHandle.join().await() 的包装任务没有标记最后一个等待者离开时的取消策略。取消等待者后，包装任务仍会继续轮询 worker，并可能抢先消费一次性 join 权限，使仍保留句柄的副本收到 thread already joined。
+
+**修复**：原生 lowering 按完整方法身份匹配 std.os.Thread.JoinHandle.join 的异步方法，设置 cancel_on_no_waiters。Rust 引擎测试同时覆盖保留副本和最后一个副本的释放，最后一个副本释放后 worker 继续执行并脱离管理。
+
+**验证**：async_shared_waiters 5 项、async_join_cancellation 4 项在 Rust 宿主和自举编译器的默认、stress、compact、sync 模式通过。Rust 句柄生命周期测试 2 项通过。
+
+## BUG #108 (2026-12-19): 同步/异步配对签名诊断重复且定位到内建文件
+
+**现象**：类型、trait 或顶层函数同时声明同步和异步同名成员但参数签名不一致时，populate 和 check 阶段会重复报告。早期诊断可能指向 builtin/io/Raw.frond:0:1，无法定位用户声明。
+
+**修复**：方法 AST 保存方法名 span，在正式声明检查阶段统一比较配对签名。预声明阶段只建立环境，不再报告同一错误。继承方法比较在泛型实参替换后只在直接形成配对的类型中报告。
+
+**验证**：Rust pipeline 回归测试覆盖函数、类型、trait、泛型继承和继承链。命令行复测每个错误只报告一条，并指向用户源文件的方法名。
+
+Additional native cancellation coverage: `async_join_last_handle` contains two checks for cancellation cleanup and a worker completing after its final async join handle is released. All three async waiter projects pass in the four GC modes in `native_memory.py task_join`.

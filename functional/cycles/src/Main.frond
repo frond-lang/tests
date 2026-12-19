@@ -15,7 +15,7 @@ fun spin(n: i32): void {
     }
 }
 
-async fun make_cycle(): Node {
+async fun make_cycle(): Async<Node> {
     val x = Node(null)
     val y = Node(x)
     x.next = y

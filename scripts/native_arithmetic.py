@@ -1,4 +1,4 @@
-"""Check native integer boundary operations at low and optimized LLVM levels."""
+"""Check native and Rust-host integer arithmetic behavior across optimization levels."""
 
 import argparse
 import os
@@ -8,6 +8,12 @@ import subprocess
 import tempfile
 
 from native_memory import ENV, EXE, STD
+
+
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_HOST = ROOT / "Frond" / "core" / "target" / "debug" / (
+    "frond.exe" if os.name == "nt" else "frond"
+)
 
 
 def expect_trap(returncode):
@@ -36,11 +42,66 @@ def compile_program(compiler, work, source, opt):
     return program
 
 
+def prepare_host_project(work, source):
+    work.mkdir(parents=True)
+    (work / "Root.toml").write_text(
+        '[package]\nname = "arithmetic_parity"\nentry = "src/Main.frond"\n\n'
+        '[build]\noutput_dir = "out"\nopt_level = 0\n',
+        encoding="utf8",
+    )
+    source_dir = work / "src"
+    source_dir.mkdir()
+    (source_dir / "Main.frond").write_text(source, encoding="utf8")
+
+
+def run_host_program(host, work, source, opt, artifact, should_trap, name):
+    prepare_host_project(work, source)
+    if artifact:
+        built = subprocess.run(
+            [os.fspath(host), "build", f"-O{opt}"], cwd=work, env=ENV,
+            capture_output=True, timeout=300,
+        )
+        output = work / "out" / "arithmetic_parity.fndo"
+        if built.returncode or not output.is_file() or output.stat().st_size == 0:
+            raise RuntimeError(
+                f"Rust host build failed for {name} at O{opt}: "
+                f"{built.stderr.decode('utf8', 'replace')}"
+                f"\n{built.stdout.decode('utf8', 'replace')}"
+            )
+        command = [os.fspath(host), "run", os.fspath(output)]
+    else:
+        command = [os.fspath(host), "run", f"-O{opt}"]
+
+    result = subprocess.run(
+        command, cwd=work, env=ENV, capture_output=True, timeout=60,
+    )
+    if should_trap and (result.returncode == 0 or result.stderr):
+        raise RuntimeError(
+            f"Rust host {name} at O{opt} did not trap cleanly, "
+            f"exit={result.returncode}, stderr={result.stderr.decode('utf8', 'replace')!r}"
+        )
+    if not should_trap and result.returncode != 0:
+        raise RuntimeError(
+            f"Rust host {name} at O{opt} exited {result.returncode}: "
+            f"{result.stderr.decode('utf8', 'replace')}"
+        )
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
+    parser.add_argument(
+        "--host-frond", type=Path,
+        help="Rust host executable used for source and .fndo parity checks",
+    )
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
+    host = args.host_frond.resolve() if args.host_frond is not None else DEFAULT_HOST
+    if args.host_frond is not None and not host.is_file():
+        parser.error(f"Rust host executable not found: {host}")
+    if not host.is_file():
+        host = None
     cases = {
         "division by zero": ("fun main(): i32 { val zero: i32 = 0; 1 / zero }", True),
         "unsigned division by zero": (
@@ -52,6 +113,29 @@ def main():
         "right shift at width": ("fun main(): i32 { val amount: i32 = 32; 1 >> amount }", True),
         "wide shift amount": (
             "fun main(): i64 { val amount: i64 = 256; 1 << amount }",
+            True,
+        ),
+        "unused division by zero": (
+            "fun main(): i32 { 1 / 0; 0 }",
+            True,
+        ),
+        "unselected division by zero": (
+            "fun main(): i32 { if false { 1 / 0 } else { 0 } }",
+            False,
+        ),
+        "incompatible Throw error": (
+            """import std.time.TimeError
+
+fun bad(): Throw<i32, TimeError> {
+    Ok(10 / 0)
+}
+
+fun main(): i32 {
+    match bad() {
+        Err(_) => 0,
+        Ok(_) => 1,
+    }
+}""",
             True,
         ),
         "wrapping boundaries": (
@@ -97,6 +181,18 @@ def main():
                     )
                 print(f"O{opt} {name}: passed", flush=True)
 
+        if host is None:
+            print("Rust-host arithmetic parity: skipped (host executable not found)", flush=True)
+        else:
+            for opt in (0, 2):
+                for index, (name, (source, should_trap)) in enumerate(cases.items()):
+                    for mode, artifact in (("source", False), ("fndo", True)):
+                        work = root / "rust-host" / f"O{opt}" / f"case{index}-{mode}"
+                        run_host_program(
+                            host, work, source, opt, artifact, should_trap, name,
+                        )
+                print(f"Rust host O{opt} source and .fndo arithmetic boundaries: passed", flush=True)
+
         throwing = """import std.io.Console.{println}
 import std.core.error.Error
 
@@ -128,9 +224,27 @@ fun shift(): Throw<i32, Error> {
     Ok(1 << 32)
 }
 
+async fun async_divide(): Async<Throw<i32, Error>> {
+    defer { println("defer-async-divide") }
+    Ok(10 / 0)
+}
+
+fun closure_divide(): Throw<i32, Error> {
+    val operation = fun(): Throw<i32, Error> {
+        defer { println("defer-closure-divide") }
+        Ok(10 / 0)
+    }
+    operation()
+}
+
+fun explicit_arithmetic_error(): Throw<i32, Error> {
+    defer { println("defer-explicit-arithmetic-error") }
+    throw ArithmeticError("manual arithmetic error")
+}
+
 fun main(): void {
     match divide() {
-        ArithmeticError(message) => println(message),
+        Err(ArithmeticError(message)) => println(message),
         Err(Error(message)) => println("wrong error: {message}"),
         Ok(_) => println("unexpected divide result"),
     }
@@ -154,6 +268,21 @@ fun main(): void {
         Err(Error(message)) => println("wrong error: {message}"),
         Ok(_) => println("unexpected shift result"),
     }
+    match async_divide().await() {
+        Err(ArithmeticError(message)) => println(message),
+        Err(Error(message)) => println("wrong error: {message}"),
+        Ok(_) => println("unexpected async divide result"),
+    }
+    match closure_divide() {
+        Err(ArithmeticError(message)) => println(message),
+        Err(Error(message)) => println("wrong error: {message}"),
+        Ok(_) => println("unexpected closure divide result"),
+    }
+    match explicit_arithmetic_error() {
+        Err(ArithmeticError(message)) => println(message),
+        Err(Error(message)) => println("wrong error: {message}"),
+        Ok(_) => println("unexpected explicit arithmetic error"),
+    }
 }
 """
         expected = [
@@ -168,6 +297,12 @@ fun main(): void {
             "DivideByZero: integer modulo by zero",
             "defer-shift",
             "ShiftOutOfRange: shift amount out of range",
+            "defer-async-divide",
+            "DivideByZero: integer divide by zero",
+            "defer-closure-divide",
+            "DivideByZero: integer divide by zero",
+            "defer-explicit-arithmetic-error",
+            "manual arithmetic error",
         ]
         for opt in (0, 2):
             work = root / f"O{opt}" / "throwing"
@@ -183,6 +318,23 @@ fun main(): void {
                     f"stdout={actual!r}, stderr={result.stderr.decode('utf8', 'replace')!r}"
                 )
             print(f"O{opt} Throw arithmetic propagation: passed", flush=True)
+
+        if host is not None:
+            for opt in (0, 2):
+                for mode, artifact in (("source", False), ("fndo", True)):
+                    work = root / "rust-host" / f"O{opt}" / f"throwing-{mode}"
+                    result = run_host_program(
+                        host, work, throwing, opt, artifact, False,
+                        "Throw arithmetic propagation",
+                    )
+                    actual = result.stdout.decode("utf8", "replace").splitlines()
+                    if actual != expected or result.stderr:
+                        raise RuntimeError(
+                            f"Rust host O{opt} {mode} Throw arithmetic mismatch, "
+                            f"exit={result.returncode}, stdout={actual!r}, "
+                            f"stderr={result.stderr.decode('utf8', 'replace')!r}"
+                        )
+                print(f"Rust host O{opt} source and .fndo Throw arithmetic: passed", flush=True)
 
 
 if __name__ == "__main__":

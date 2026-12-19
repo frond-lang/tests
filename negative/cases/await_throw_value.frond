@@ -1,0 +1,8 @@
+// EXPECT: await() requires an Async<T>
+fun fail(): Throw<i32, str> { throw "error" }
+
+fun bad(): i32 {
+    fail().await()
+}
+
+fun main(): void {}

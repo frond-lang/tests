@@ -1,0 +1,70 @@
+import std.io.Console.{println}
+import std.os.Thread
+import std.time.Timer
+
+var failures: i32 = 0
+var cleaned: i32 = 0
+
+type Tasks = Tasks(supervisor: Async<void>, joiner: Async<void>)
+
+fun check(ok: bool, name: str): void {
+    if ok { println("PASS: {name}") }
+    else {
+        failures = failures + 1
+        println("FAIL: {name}")
+    }
+}
+
+async fun unused(): Async<void> { void }
+
+async fun wait_for_worker(worker: JoinHandle<i32>, tasks: Tasks): Async<void> {
+    defer { cleaned = cleaned + 1 }
+    tasks.supervisor.cancel()
+    val _ = worker.join().await()
+    println("FAIL: cancelled join waiter resumed")
+}
+
+async fun supervise(tasks: Tasks): Async<void> {
+    defer {
+        Timer(1000000i64).await()
+        tasks.joiner.cancel()
+    }
+    tasks.joiner.await()
+}
+
+fun cancel_last_waiter(worker: JoinHandle<i32>): void {
+    val tasks = Tasks(unused(), unused())
+    tasks.joiner = wait_for_worker(worker, tasks)
+    tasks.supervisor = supervise(tasks)
+    tasks.supervisor.await()
+}
+
+fun spawn_and_cancel(release: Channel<i32>, done: Channel<i32>): void {
+    match Thread.spawn(fun(): i32 {
+        val value = release.recv()
+        val _ = done.send(value)
+        value
+    }) {
+        Err(error) => check(false, "worker starts: {error.message}")
+        Ok(worker) => cancel_last_waiter(worker)
+    }
+}
+
+fun main(): void {
+    val release = channel<i32>(1)
+    val done = channel<i32>(1)
+    defer {
+        var ticks: i32 = 0
+        while cleaned == 0 && ticks < 5000 {
+            Timer(1000000i64).await()
+            ticks = ticks + 1
+        }
+        check(cleaned == 1, "the cancelled join wrapper runs cleanup")
+        val _ = release.send(42)
+        check(done.recv() == 42,
+            "the worker continues after its last async join handle is released")
+        if failures == 0 { println("RESULT: ALL PASSED") }
+        else { println("RESULT: {failures} FAILED") }
+    }
+    spawn_and_cancel(release, done)
+}

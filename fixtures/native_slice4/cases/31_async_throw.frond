@@ -4,7 +4,7 @@
 // 4+7+8=19。
 async fun fetch(n: i64): Async<Throw<str, i64>> {
     if n == 7 {
-        throw 7
+        throw 7i64
     }
     Ok("good")
 }

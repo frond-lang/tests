@@ -1,0 +1,13 @@
+// EXPECT: '?' requires a Throw or void return type
+fun fail(): Throw<i32, str> { throw "original" }
+
+fun outer(): void {
+    defer {
+        fun nested(): i32 {
+            val value = fail()?
+            value
+        }
+    }
+}
+
+fun main(): void {}

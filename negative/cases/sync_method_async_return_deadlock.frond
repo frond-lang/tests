@@ -1,7 +1,6 @@
-// EXPECT: declares return type 'Async' but its tail evaluates to
+// EXPECT: cannot return Async<T>
 import std.io.Console.{println}
-type Box = Box(v: i32)
-impl Box {
+type Box = Box(v: i32) {
     fun go(): Async<i32> {
         42
     }

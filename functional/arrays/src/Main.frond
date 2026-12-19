@@ -20,8 +20,24 @@ fun summary(): void {
     }
 }
 
+fun sum_fixed_pair(values: i32[2]): i32 {
+    values[0] + values[1]
+}
+
+fun make_fixed_pair(): i32[2] {
+    [7i32, 9i32]
+}
+
 fun main(): void {
     println("=== Arrays ===")
+
+    val fixed_pair: i32[2] = [3i32, 5i32]
+    val returned_pair: i32[2] = make_fixed_pair()
+    val dynamic_pair: i32[] = fixed_pair
+    check(sum_fixed_pair(fixed_pair) == 8, "fixed array local and parameter")
+    check(sum_fixed_pair([4i32, 6i32]) == 10, "fixed array literal argument")
+    check(returned_pair[0] == 7 && returned_pair[1] == 9, "fixed array return")
+    check(dynamic_pair.len() == 2, "fixed array widens to dynamic array")
 
     // 构造与索引（字面量索引）
     val arr = [1, 2, 3, 4, 5]

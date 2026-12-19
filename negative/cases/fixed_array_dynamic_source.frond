@@ -1,0 +1,10 @@
+// EXPECT: cannot verify fixed array length 2 from a dynamically sized array
+fun make_values(): i32[] {
+    [1i32, 2i32]
+}
+
+fun take_pair(values: i32[2]): void {}
+
+fun main(): void {
+    take_pair(make_values())
+}
