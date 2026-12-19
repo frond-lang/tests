@@ -1,8 +1,15 @@
 # Build output
 out/
+__pycache__/
 
 # Compiled artifacts
 *.fndo
+/functional/*/Main
+/functional/*/Main.exe
+/functional/*/Main.o
+/functional/llvm_probe/probe
+/functional/llvm_probe/probe.exe
+/functional/llvm_probe/probe.o
 
 # macOS
 .DS_Store
@@ -11,5 +18,6 @@ out/
 .idea/
 .vscode/
 *.iml
-# 平台原生工具链资产由各平台预置/CI 预取填充(git 不跟踪大二进制)
-functional/llvm_probe/assets/
+
+# CI downloads the toolchain for the current platform.
+/functional/llvm_probe/assets/
