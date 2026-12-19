@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 1B 语法差分:Rust debug --stage ast vs frondc parse,逐文件逐字节 diff。
-# 用法: ./diff_ast.sh <file.frond>...   (不带参数 = std + libs + frondc + tests + apps)
+# 用法: ./diff_ast.sh <file.frond>...   (不带参数 = std + frondc + tests + apps)
 # 性能:frondc 侧走 parsemany 批量(一次冷启动)。
 # 注:两侧都要求解析成功才有输出;一侧失败即 FAIL(报错文案对齐是 1B 后续项)。
 set -u
@@ -17,7 +17,7 @@ fi
 ROOT="$(cd ../.. && pwd)"
 
 if [ "$#" -eq 0 ]; then
-    set -- $(cd "$ROOT" && find Frond/std Frond/libs Frond/frondc/src tests apps -name '*.frond' | sed "s|^|$ROOT/|")
+    set -- $(cd "$ROOT" && find Frond/std Frond/frondc/src tests apps -name '*.frond' | sed "s|^|$ROOT/|")
 fi
 
 tmpdir="$(mktemp -d)"

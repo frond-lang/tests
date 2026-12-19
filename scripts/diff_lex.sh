@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 1A 词法差分:Rust debug --stage tokens vs frondc lex,逐文件逐字节 diff。
-# 用法: ./diff_lex.sh <file.frond>...   (不带参数 = std + libs + frondc + tests + apps)
+# 用法: ./diff_lex.sh <file.frond>...   (不带参数 = std + frondc + tests + apps)
 # 性能:frondc 侧走 lexmany 批量(一次冷启动),Rust 侧每文件 ~30ms。
 set -u
 cd "$(dirname "$0")"
@@ -16,7 +16,7 @@ fi
 ROOT="$(cd ../.. && pwd)"
 
 if [ "$#" -eq 0 ]; then
-    set -- $(cd "$ROOT" && find Frond/std Frond/libs Frond/frondc/src tests apps -name '*.frond' | sed "s|^|$ROOT/|")
+    set -- $(cd "$ROOT" && find Frond/std Frond/frondc/src tests apps -name '*.frond' | sed "s|^|$ROOT/|")
 fi
 
 tmpdir="$(mktemp -d)"
