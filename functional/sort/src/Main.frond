@@ -131,6 +131,12 @@ fun main(): void {
     rev.sort()
     check(rev.is_sorted(), "sort reversed")
 
+    val reverse_dups: i32[] = [5, 4, 4, 3, 2, 2, 1]
+    reverse_dups.sort()
+    check(reverse_dups.is_sorted() && reverse_dups[0] == 1
+        && reverse_dups[3] == 3 && reverse_dups[6] == 5,
+        "sort descending input with duplicate values")
+
     // 共享引用看到原地排序（写回经 Arc 身份）
     val shared: i64[] = [3, 1, 2]
     val alias = shared
