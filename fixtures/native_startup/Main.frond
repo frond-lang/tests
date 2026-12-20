@@ -1,0 +1,26 @@
+import std.os.Proc
+import std.os.Thread
+
+// Exercise multiple TLS slots and the managed heap in both threads.
+var count: i32 = 0
+var label: str = ""
+
+fun main(): i32 {
+    val args = Proc.args()
+    if args.len() != 3 || args[0] != "two words" || args[1] != "" || args[2] != "汉字 🌱" {
+        return 1
+    }
+    count = 41
+    label = args[2]
+    val worker = Thread.spawn(fun(): i32 {
+        if label != "汉字 🌱" || Proc.args() != args { return -1 }
+        count = count + 1
+        label = label + "!"
+        if label != "汉字 🌱!" { return -2 }
+        count
+    }) ?? { return 2 }
+    val result = worker.join() ?? { return 3 }
+    if result != 42 { return 4 }
+    if count != 41 || label != args[2] { return 5 }
+    0
+}

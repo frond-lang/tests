@@ -43,6 +43,21 @@ def check_managed_program(command, work, env, root, exe):
     print("seed compiled and ran patterns with LXR", flush=True)
 
 
+def check_native_startup(compiler, work, env, root, exe):
+    source = root / "tests/fixtures/native_startup/Main.frond"
+    for opt in (0, 2):
+        dest = work / f"O{opt}"
+        dest.mkdir(parents=True)
+        subprocess.run([compiler, "native", f"-O{opt}", "--std", root / "Frond/std", source],
+                       cwd=dest, env=env, check=True, timeout=300)
+        result = subprocess.run([dest / exe, "two words", "", "汉字 🌱"],
+                                cwd=dest, env=env, capture_output=True, timeout=60)
+        if result.returncode or result.stderr:
+            raise SystemExit(f"O{opt} native startup failed, exit={result.returncode}, "
+                             f"stderr={result.stderr[-600:]!r}")
+        print(f"O{opt} Unicode arguments and thread-local globals passed", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -101,6 +116,7 @@ def main():
         if b"! errors 0" not in report or not report[-1].startswith(b"expr_types="):
             raise SystemExit("the compiler did not finish its own semantic report")
         print("generation 3 checked the compiler source: 0 errors")
+        check_native_startup(compiler, Path(tmp) / "startup", env, root, exe)
         arithmetic = Path(__file__).with_name("native_arithmetic.py")
         arithmetic_cmd = [sys.executable, arithmetic, compiler]
         if host is not None:
