@@ -4,9 +4,27 @@ import argparse
 import hashlib
 import os
 from pathlib import Path
+import platform
 import subprocess
 import sys
 import tempfile
+
+
+def check_windows_target(compiler, obj):
+    # Windows on ARM can also run x64 programs. A successful launch alone
+    # does not establish which architecture the compiler actually emitted.
+    arch = os.environ.get("RUNNER_ARCH", platform.machine()).lower()
+    arm64 = arch in {"arm64", "aarch64"}
+    expected = 0xAA64 if arm64 else 0x8664
+    image = compiler.read_bytes()
+    offset = int.from_bytes(image[0x3C:0x40], "little")
+    if image[offset:offset + 4] != b"PE\0\0":
+        raise SystemExit(f"invalid PE signature in {compiler}")
+    for path, field in ((compiler, image[offset + 4:offset + 6]), (obj, obj.read_bytes()[:2])):
+        machine = int.from_bytes(field, "little")
+        if machine != expected:
+            raise SystemExit(f"{path} has machine {machine:#06x}, expected {expected:#06x} for {arch}")
+    print(f"Windows {arch} compiler and object verified ({expected:#06x})", flush=True)
 
 
 def check_managed_program(command, work, env, root, exe):
@@ -67,6 +85,8 @@ def main():
             for artifact in (compiler, obj):
                 if not artifact.is_file() or artifact.stat().st_size == 0:
                     raise SystemExit(f"generation {generation} did not produce {artifact.name}")
+            if os.name == "nt":
+                check_windows_target(compiler, obj)
             command = [compiler]
             digest = hashlib.sha256(obj.read_bytes()).hexdigest()
             print(f"generation {generation}  {digest}", flush=True)

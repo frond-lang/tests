@@ -49,13 +49,11 @@ fun link_args(tc: str, os: str, arch: str, obj: str, exe: str): str[] {
                 "-o", exe]
     }
     if os == "windows" {
-        return ["-flavor", "link", obj,
+        return ["-flavor", "link", "/lldmingw", obj,
                 tc + "/linkview/crt2.o",
                 tc + "/linkview/libmingw32.a",
                 tc + "/linkview/libmingwex.a",
                 tc + "/linkview/libgcc.a",
-                tc + "/linkview/libgcc_eh.a",
-                tc + "/linkview/libwinpthread.a",
                 tc + "/linkview/libmsvcrt.a",
                 tc + "/linkview/libkernel32.a",
                 "/entry:mainCRTStartup", "/subsystem:console",

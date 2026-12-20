@@ -81,7 +81,7 @@ fun build_add(): Throw<void, FfiError> {
         Ok(text) => {
             check(Str.contains(text, "add:"), ".s asm contains 'add:' label (all archs)")
             if Info.arch() == "aarch64" {
-                check(Str.contains(text, "add"), ".s asm contains add (aarch64 lowering)")
+                check(Str.contains(Str.replace(text, "\t", " "), "add w0,"), ".s asm adds into w0")
             } else {
                 check(Str.contains(text, "leal"), ".s asm contains leal (x86 lowering)")
             }

@@ -14,6 +14,7 @@ import std.io.Fs
 import std.io.Path
 import std.core.types.Str
 import std.io.Console.{println}
+import std.os.Info
 
 var failures: i32 = 0
 
@@ -266,22 +267,31 @@ fun hkdf_cases(): void {
         "hkdf rfc5869 case3")
 }
 
-// 真实闭环:本地 llvm-static tar.gz 的 sha256 对照 release 的 .sha256 文件。
+// Hash the same archive used by the LLVM probes on this Windows host.
 fun llvm_asset_check(): void {
-    val asset = Path.from("../../../.llvm-dist/llvm-static-x86_64-pc-windows-msvc.tar.gz")
-    val expect_file = Path.from("expected.sha256")
-    // .sha256 由 runner 预置(从 release 下载);缺失则跳过(保持套件可移植)。
+    val arm64 = Info.arch() == "aarch64"
+    val triple = if arm64 { "aarch64-w64-windows-gnu" } else { "x86_64-pc-windows-msvc" }
+    val name = "llvm-static-{triple}.tar.gz"
+    val asset = Path.from("../../../.llvm-dist/" + name)
+    var expect_file = Path.from("../../../.llvm-dist/" + name + ".sha256")
     match Fs.exists(expect_file).await() {
         Ok(true) => {},
         _ => {
-            println("  SKIP: expected.sha256 not present (download from release to enable)")
+            // Only the x64 fixture has a checked-in digest.
+            if !arm64 { expect_file = Path.from("expected.sha256") }
+        },
+    }
+    match Fs.exists(expect_file).await() {
+        Ok(true) => {},
+        _ => {
+            println("  SKIP: no checksum for {name}")
             return
         },
     }
     val expect_raw = match Fs.read_file(expect_file).await() {
         Ok(s) => s,
         Error(e) => {
-            check(false, "read expected.sha256 ({e.message})")
+            check(false, "read checksum for {name} ({e.message})")
             return
         },
     }

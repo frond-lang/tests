@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import json
+import platform
 from pathlib import Path
 import shutil
 import subprocess
@@ -49,12 +50,17 @@ def execute(compiler, project, work, opt=2):
                     for fixture in ("tlsserv.py", "cert.pem", "key.pem"):
                         shutil.copyfile(project / fixture, dest / fixture)
                 if name == "crypto_primitives":
-                    archive = ROOT / ".llvm-dist/llvm-static-x86_64-pc-windows-msvc.tar.gz"
-                    digest = project / "expected.sha256"
+                    arch = ENV.get("RUNNER_ARCH", platform.machine()).lower()
+                    arm64 = arch in {"arm64", "aarch64"}
+                    triple = "aarch64-w64-windows-gnu" if arm64 else "x86_64-pc-windows-msvc"
+                    archive = ROOT / ".llvm-dist" / f"llvm-static-{triple}.tar.gz"
+                    digest = archive.with_name(archive.name + ".sha256")
+                    if not digest.is_file() and not arm64:
+                        digest = project / "expected.sha256"
                     if archive.is_file() and digest.is_file():
                         (work / ".llvm-dist").mkdir(exist_ok=True)
                         shutil.copyfile(archive, work / ".llvm-dist" / archive.name)
-                        shutil.copyfile(digest, dest / digest.name)
+                        shutil.copyfile(digest, work / ".llvm-dist" / f"{archive.name}.sha256")
         else:
             ok = out.rstrip().endswith(b"RESULT: ALL PASSED") and b"FAIL: " not in out and not err
         if proc.returncode or not ok:

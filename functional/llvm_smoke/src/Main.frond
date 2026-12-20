@@ -1,11 +1,5 @@
-// llvm_smoke — 把 llvm-static CI 产的 LLVM-C.dll 经 Lib.embed 内嵌进程序,
-// 运行时释放加载,纯 Frond 驱动 LLVM C API 完成:
-//   句柄链往返 → 构建 add(a: i32, b: i32) -> i32 的 IR → verify →
-//   X86 target machine → emit .ll(文本断言)+ .o(产物断言)。
-// 这是"llvm 嵌到 frond 里"的完整闭环:本机零 LLVM 安装、零链接,全部
-// 能力来自构建期捕获的 52MB dll。
-// 资产:x86_64-pc-windows-msvc;非 windows 打印 SKIP(五平台共享库资产
-// 齐后放开,届时 triple 按 Info.os_name()/arch() 选)。
+// Load the embedded LLVM C API, build an i32 addition and verify the
+// assembly and COFF object emitted for the Windows host architecture.
 import std.os.Info
 import std.io.Fs
 import std.io.Path
@@ -120,14 +114,15 @@ fun build_and_emit(): Throw<void, FfiError> {
     free_msg.call(ir_ptr)?
     crt.close()
 
-    // ── X86 target machine(硬编码资产平台 triple;五平台化时按 Info 选)──
-    val init_info: ForeignFn<void> = lib.lookup("LLVMInitializeX86TargetInfo", "")?
+    val arm64 = Info.arch() == "aarch64"
+    val init_prefix = if arm64 { "LLVMInitializeAArch64" } else { "LLVMInitializeX86" }
+    val init_info: ForeignFn<void> = lib.lookup(init_prefix + "TargetInfo", "")?
     init_info.call()?
-    val init_target: ForeignFn<void> = lib.lookup("LLVMInitializeX86Target", "")?
+    val init_target: ForeignFn<void> = lib.lookup(init_prefix + "Target", "")?
     init_target.call()?
-    val init_mc: ForeignFn<void> = lib.lookup("LLVMInitializeX86TargetMC", "")?
+    val init_mc: ForeignFn<void> = lib.lookup(init_prefix + "TargetMC", "")?
     init_mc.call()?
-    val init_asm: ForeignFn<void> = lib.lookup("LLVMInitializeX86AsmPrinter", "")?
+    val init_asm: ForeignFn<void> = lib.lookup(init_prefix + "AsmPrinter", "")?
     init_asm.call()?
 
     // GetTargetFromTriple(Triple, LLVMTargetRef* out, char** err):
@@ -135,14 +130,16 @@ fun build_and_emit(): Throw<void, FfiError> {
     val target_of: ForeignFn<i32> = lib.lookup("LLVMGetTargetFromTriple", "cstr, cbuf, cbuf")?
     val target_buf: u64[] = [0u64]
     val err_buf: u64[] = [0u64]
-    val tstat = target_of.call("x86_64-pc-windows-msvc", target_buf, err_buf)?
+    val triple = if arm64 { "aarch64-w64-windows-gnu" }
+        else { "x86_64-pc-windows-msvc" }
+    val tstat = target_of.call(triple, target_buf, err_buf)?
     check(tstat == 0 && target_buf[0] != 0u64, "GetTargetFromTriple -> 0, target ref written back")
     check(err_buf[0] == 0u64, "GetTargetFromTriple err message stays NULL")
 
     val tm_fn: ForeignFn<u64> = lib.lookup(
         "LLVMCreateTargetMachine", "u64, cstr, cstr, cstr, u32, u32, u32")?
     val tm = tm_fn.call(
-        target_buf[0], "x86_64-pc-windows-msvc", "generic", "", 2u32, 0u32, 0u32)?
+        target_buf[0], triple, "generic", "", 2u32, 0u32, 0u32)?
     check(tm != 0u64, "CreateTargetMachine -> non-null (opt=Default, reloc=Default)")
 
     // ── emit:.s 汇编(FileType=0)+ .o 目标文件(FileType=1)──
@@ -158,16 +155,25 @@ fun build_and_emit(): Throw<void, FfiError> {
     val estat_o = emit.call(tm, module_ref, "out/add.o", 1u32, err_o)?
     check(estat_o == 0, "EmitToFile(.o) -> 0")
 
-    // ── 产物断言:.s 含 add 标签与 leal(Win64 前两参 rcx/rdx 相加);.o 非空 ──
+    // The function label also contains "add". Check the instruction separately.
     match Fs.read_file(Path.from("out/add.s")).await() {
         Ok(text) => {
             check(Str.contains(text, "add:"), ".s asm contains 'add:' label")
-            check(Str.contains(text, "leal"), ".s asm contains leal (a+b lowered)")
+            if arm64 {
+                check(Str.contains(Str.replace(text, "\t", " "), "add w0,"), ".s asm adds into w0")
+            } else {
+                check(Str.contains(text, "leal"), ".s asm contains leal (a+b lowered)")
+            }
         },
         Error(e) => check(false, "read back .s ({e})"),
     }
     match Fs.read_file_bytes(Path.from("out/add.o")).await() {
-        Ok(obj_bytes) => check(obj_bytes.len() > 64, ".o non-trivial object emitted"),
+        Ok(obj_bytes) => {
+            val machine = if arm64 { 0xaa64u32 } else { 0x8664u32 }
+            check(obj_bytes.len() > 64 &&
+                ((obj_bytes[0] as u32) | ((obj_bytes[1] as u32) << 8)) == machine,
+                "COFF machine matches {triple}")
+        },
         Error(e) => check(false, "read back .o ({e})"),
     }
 
@@ -197,7 +203,7 @@ fun build_and_emit(): Throw<void, FfiError> {
 
 fun main(): void {
     if Info.os_name() != "windows" {
-        println("SKIP: llvm_smoke asset is windows-msvc only (until unix dylib assets land)")
+        println("SKIP: llvm_smoke checks Windows COFF output")
         println("RESULT: ALL PASSED")
         return
     }
