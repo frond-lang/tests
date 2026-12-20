@@ -40,6 +40,20 @@ pub fun check_bindings(): i32 {
     if __os_arch_into(out) != bytes.len() as i64 { return 3 }
     if out[bytes.len()] != 91u8 { return 4 }
     if (out[0..bytes.len()] as str) != arch { return 5 }
+    // The caller reserves one extra byte. Reads must leave it unchanged.
+    if __os_arg_count() != 2 { return 11 }
+    val empty: u8[] = []
+    val single = [91u8]
+    if __os_arg_get_into(0, empty) != -2 { return 12 }
+    if __os_arg_get_into(0, single) != 0 || single[0] != 91u8 { return 13 }
+    val expected = sample.bytes()
+    val short = [91u8, ..expected.len()]
+    if __os_arg_get_into(1, short) != -2 || short != [91u8, ..expected.len()] { return 14 }
+    val argument = [91u8, ..(expected.len() + 1)]
+    if __os_arg_get_into(1, argument) != expected.len() as i64 { return 15 }
+    if argument != expected ++ [91u8] { return 16 }
+    if __os_arg_get_into(2, single) != -1 || single[0] != 91u8 { return 17 }
+    if __os_arg_get_into(-1, single) != -1 || single[0] != 91u8 { return 18 }
     if __stdout_write_raw("raw\n") != 0 { return 20 }
     0
 }

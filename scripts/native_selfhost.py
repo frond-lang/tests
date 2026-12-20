@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 
+from native_memory import raw_contracts
+
 
 def check_windows_target(compiler, obj):
     # Windows on ARM can also run x64 programs. A successful launch alone
@@ -50,12 +52,13 @@ def check_native_startup(compiler, work, env, root, exe):
         dest.mkdir(parents=True)
         subprocess.run([compiler, "native", f"-O{opt}", "--std", root / "Frond/std", source],
                        cwd=dest, env=env, check=True, timeout=300)
-        result = subprocess.run([dest / exe, "two words", "", "汉字 🌱"],
+        result = subprocess.run([dest / exe, "two words", "", "汉字 🌱", "🌱" * 1024],
                                 cwd=dest, env=env, capture_output=True, timeout=60)
         if result.returncode or result.stderr:
             raise SystemExit(f"O{opt} native startup failed, exit={result.returncode}, "
                              f"stderr={result.stderr[-600:]!r}")
-        print(f"O{opt} Unicode arguments and thread-local globals passed", flush=True)
+        raw_contracts(dest / "raw", compiler, opt)
+        print(f"O{opt} Unicode arguments, argument buffers and thread-local globals passed", flush=True)
 
 
 def main():

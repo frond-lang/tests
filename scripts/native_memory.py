@@ -449,6 +449,21 @@ def diagnostics(work, compiler, baseline, baseline_std):
         print(f"{group}: {len(paths)} loadmany and checkmany reports verified", flush=True)
 
 
+def raw_contracts(dest, compiler, opt=2):
+    # Direct ABI assertions must live in a standard library module. Extend
+    # a detached copy so the compiler sees the same visibility rules as usual.
+    std = dest / "std"
+    shutil.copytree(STD, std)
+    with (std / "os/Info.frond").open("a", encoding="utf8") as info:
+        info.write("\n" + (FIXTURES / "native_memory/RawContracts.frond").read_text(encoding="utf8"))
+    entry = dest / "Main.frond"
+    entry.write_text("import std.os.Info\nfun main(): i32 { Info.check_bindings() }\n", encoding="utf8")
+    out, err, *_ = run(dest, [compiler, "native", f"-O{opt}", "--std", std, entry])
+    require(b"native: linked" in out, (out[-500:], err[:1000]))
+    result = run(dest, [dest / EXE, "", "Aé中🎯"])
+    require(result[:2] == (b"raw\n", b""), f"O{opt} raw contracts failed")
+
+
 def stdlib_boundary(work, compiler, host=None):
     if host:
         # Bare global names in two dependencies must resolve to separate
@@ -504,17 +519,7 @@ import std.core.sort.Sort
             out, err, *_ = run(dest, [host, "debug", entry.name])
             require(out == b"ok\n" and b"Result: 0" in err, (name, out, err[-500:]))
 
-    # Keep direct ABI assertions inside a real std module, in a detached copy.
-    dest = work / "raw"
-    std = dest / "std"
-    shutil.copytree(STD, std)
-    with (std / "os/Info.frond").open("a", encoding="utf8") as info:
-        info.write("\n" + (FIXTURES / "native_memory/RawContracts.frond").read_text(encoding="utf8"))
-    entry = dest / "Main.frond"
-    entry.write_text("import std.os.Info\nfun main(): i32 { Info.check_bindings() }\n", encoding="utf8")
-    out, err, *_ = run(dest, [compiler, "native", "--std", std, entry])
-    require(b"native: linked" in out, (out[-500:], err[:1000]))
-    require(run(dest, [dest / EXE])[:2] == (b"raw\n", b""), "raw contracts failed")
+    raw_contracts(work / "raw", compiler)
 
     def reject(name, text, diagnostic, relative="Main.frond", extra=None):
         dest = work / name

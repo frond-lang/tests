@@ -1,3 +1,4 @@
+import std.core.types.Str
 import std.os.Proc
 import std.os.Thread
 
@@ -7,9 +8,11 @@ var label: str = ""
 
 fun main(): i32 {
     val args = Proc.args()
-    if args.len() != 3 || args[0] != "two words" || args[1] != "" || args[2] != "汉字 🌱" {
+    if args.len() != 4 || args[0] != "two words" || args[1] != "" || args[2] != "汉字 🌱" {
         return 1
     }
+    // Exactly 4096 UTF-8 bytes force Proc.args() to retry with a larger buffer.
+    if args[3] != Str.repeat("🌱", 1024) { return 6 }
     count = 41
     label = args[2]
     val worker = Thread.spawn(fun(): i32 {
