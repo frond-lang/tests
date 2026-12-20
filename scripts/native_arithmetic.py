@@ -179,7 +179,11 @@ fun main(): i32 {
                         f"{name} exited {result.returncode}: "
                         f"{result.stderr.decode('utf8', 'replace')}"
                     )
-                print(f"O{opt} {name}: passed", flush=True)
+                # Show the Windows exception status in CI for each target architecture.
+                status = f" (NTSTATUS {result.returncode & 0xFFFFFFFF:#010x})" if (
+                    should_trap and os.name == "nt"
+                ) else ""
+                print(f"O{opt} {name}: passed{status}", flush=True)
 
         if host is None:
             print("Rust-host arithmetic parity: skipped (host executable not found)", flush=True)

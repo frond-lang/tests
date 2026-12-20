@@ -1,11 +1,6 @@
-// llvm_bind — Frond/libs/llvm 绑定层端到端验收器(五平台):
-// 经 Lib.embed 内嵌平台原生 LLVM 共享库,用绑定层 API(裸 u64 句柄形态)
-// 完成全链:build add(a: i32, b: i32) -> i32 → verify → IR 文本 →
-// emit .s/.o → 产物断言。
-// 资产:assets/llvm-native.bin —— 文件名各平台统一,内容由预置方放置
-// (Windows=LLVM-C.dll / Linux=libLLVM.so / macOS=libLLVM.dylib);
-// LoadLibrary/dlopen 按内容识别,后缀无关。
-// 绑定层 init_host_target/host_triple 运行时自适应,本套件源码零平台分支。
+// Embed the host LLVM library, build an i32 addition through the Frond
+// bindings and verify the IR, assembly and object file. CI installs the
+// platform library at the same asset path for every OS and architecture.
 import std.os.Info
 import std.io.Fs
 import std.io.Path
