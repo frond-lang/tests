@@ -6,7 +6,7 @@
 
 ## 复测程序运行时间
 
-在含 `Frond`、`tests` 和 `.toolchain` 的目录运行。需要 Python 3、Go、`java` 和 `javac`。脚本接受与当前标准库兼容的 fronc 路径，可通过 `FRONDC_TOOLCHAIN` 指定其他 LLVM 资产目录。
+在含 `Frond`、`tests` 和 `.toolchain` 的目录运行。需要 Python 3、Go、`java` 和 `javac`。脚本接受与当前标准库兼容的 fronc 路径，可通过 `FRONDC_TOOLCHAIN` 指定其他 LLVM 资产目录。新环境可以直接下载 [Frond v0.2.0-beta 原生发行包](https://github.com/frond-lang/Frond/releases/tag/v0.2.0-beta) 中的 `fronc`，无需安装 Rust。
 
 ```powershell
 # 本机 Go 安装在用户 SDK 目录
