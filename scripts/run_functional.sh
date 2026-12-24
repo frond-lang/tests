@@ -64,8 +64,8 @@ if ! command -v timeout >/dev/null 2>&1; then
 fi
 
 # ── 筛选目标套件（保持目录序）──
-# FROND_SKIP:空格分隔的跳过名单(环境性缺资产,如 musl 无 LLVM 发行物:
-# crypto_primitives llvm_bind llvm_probe)。
+# FROND_SKIP:空格分隔的跳过名单(环境能力限制,如 musl 无动态库加载/LLVM 发行物:
+# ffi_lib crypto_primitives llvm_bind llvm_probe)。
 env_skipped=()
 is_env_skipped() {
     for s in ${FROND_SKIP:-}; do
