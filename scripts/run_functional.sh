@@ -28,9 +28,7 @@ fi
 # 门禁口径：新增失败 = 失败。豁免清单外的任何 FAIL 都算。
 KNOWN_BASELINE_FAIL=""
 
-# ── 平台特化套件：套件目录可放 PLATFORMS 文件（空白分隔：windows/linux/macos，
-#    uname 映射 MINGW*/MSYS*/CYGWIN*→windows、Darwin→macos、Linux→linux），
-#    当前 OS 不在列 → SKIP（结构性不可过，如 ffi_lib 硬编码 kernel32.dll）。──
+# ── 平台特化套件：仅当项目声明 PLATFORMS 且当前宿主不在其中时跳过。──
 host_os=unknown
 case "$(uname -s)" in
     Linux*) host_os=linux ;;
@@ -110,6 +108,14 @@ if [ "${#selected[@]}" -eq 0 ]; then
     echo "no suites selected (bad dir name?)" >&2
     exit 1
 fi
+
+for name in "${selected[@]}"; do
+    if [ "$name" = ffi_lib ]; then
+        "${PYTHON:-python}" build_ffi_fixture.py || exit 1
+        break
+    fi
+done
+
 tmpdir="$(mktemp -d)"
 trap 'rm -rf "$tmpdir"' EXIT
 

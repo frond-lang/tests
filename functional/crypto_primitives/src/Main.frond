@@ -267,24 +267,50 @@ fun hkdf_cases(): void {
         "hkdf rfc5869 case3")
 }
 
-// Hash the same archive used by the LLVM probes on this Windows host.
+// Hash the LLVM archive selected for this native host.
+fun llvm_triple(): str {
+    val os = Info.os_name()
+    val arch = Info.arch()
+    if os == "windows" {
+        if arch == "aarch64" { return "aarch64-w64-windows-gnu" }
+        if arch == "x86_64" { return "x86_64-pc-windows-msvc" }
+        return ""
+    }
+    if os == "linux" {
+        if arch == "aarch64" { return "aarch64-unknown-linux-gnu" }
+        if arch == "x86_64" { return "x86_64-unknown-linux-gnu" }
+        return ""
+    }
+    if os == "macos" {
+        if arch == "aarch64" { return "aarch64-apple-darwin" }
+        if arch == "x86_64" { return "x86_64-apple-darwin" }
+        return ""
+    }
+    ""
+}
+
 fun llvm_asset_check(): void {
-    val arm64 = Info.arch() == "aarch64"
-    val triple = if arm64 { "aarch64-w64-windows-gnu" } else { "x86_64-pc-windows-msvc" }
+    val triple = llvm_triple()
+    if triple == "" {
+        check(false, "LLVM archive target for {Info.os_name()}/{Info.arch()}")
+        return
+    }
     val name = "llvm-static-{triple}.tar.gz"
     val asset = Path.from("../../../.llvm-dist/" + name)
     var expect_file = Path.from("../../../.llvm-dist/" + name + ".sha256")
     match Fs.exists(expect_file).await() {
         Ok(true) => {},
         _ => {
-            // Only the x64 fixture has a checked-in digest.
-            if !arm64 { expect_file = Path.from("expected.sha256") }
+            // Keep the legacy checked-in x64 Windows digest usable offline.
+            if triple == "x86_64-pc-windows-msvc" {
+                expect_file = Path.from("expected.sha256")
+            }
         },
     }
     match Fs.exists(expect_file).await() {
         Ok(true) => {},
         _ => {
-            println("  SKIP: no checksum for {name}")
+            check(false, "checksum for {name} is available")
             return
         },
     }

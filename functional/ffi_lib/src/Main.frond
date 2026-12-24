@@ -9,12 +9,13 @@
 // types, so R must be pinned by the annotation at the `?` unwrap):
 //   val f: ForeignFn<u64> = lib.lookup("GetStdHandle", "i32")?
 //
-// Platform: happy paths use kernel32.dll (Windows). Failure paths are
-// platform-neutral. A MISSING embed asset is a compile-time error, not a
-// runtime Throw.
+// The happy path uses kernel32.dll on Windows and libc on Unix. Both paths
+// exercise Lib and ForeignFn through the host C ABI. A MISSING embed asset is
+// a compile-time error, not a runtime Throw.
 
 import std.io.Console.{println}
 import std.ffi.FfiError
+import std.os.Info
 var failures: i32 = 0
 
 fun check(cond: bool, name: str): void {
@@ -92,10 +93,50 @@ fun happy_path(): Throw<void, FfiError> {
     Ok(void)
 }
 
+fun portable_path(): Throw<void, FfiError> {
+    val name = if Info.os_name() == "macos" { "libSystem.B.dylib" } else { "libc.so.6" }
+    val lib = Lib.open(name)?
+    check(lib.has_symbol("strlen"), "open({name}) + has_symbol(strlen)")
+    check(lib.address_of("strlen") != 0u64, "address_of(strlen) != 0")
+    check(lib.address_of("ZzNotARealSymbol9") == 0u64, "address_of(bogus) = 0")
+
+    val strlen_fn: ForeignFn<u64> = lib.lookup("strlen", "cstr")?
+    val length = strlen_fn.call("frond ffi")?
+    check(length == 9u64, "strlen(cstr) returns byte length")
+    match lib.lookup("ZzNoSuchFn9", "i32") {
+        Ok(_) => check(false, "lookup(bogus symbol) should fail")
+        Error(_) => check(true, "lookup(bogus symbol) throws")
+    }
+    match lib.lookup("strlen", "wat") {
+        Ok(_) => check(false, "lookup(bad sig atom) should fail")
+        Error(_) => check(true, "lookup(bad sig atom) throws")
+    }
+    lib.close()
+    check(!lib.has_symbol("strlen"), "has_symbol after close = false")
+    match strlen_fn.call("closed") {
+        Ok(_) => check(false, "call after close should fail")
+        Error(_) => check(true, "call after close throws")
+    }
+    Ok(void)
+}
+
 fun embed_path(): Throw<void, FfiError> {
-    val lib = Lib.embed("assets/msimg32.dll")?
-    check(true, "embed(msimg32.dll) extracts + loads")
-    check(lib.has_symbol("AlphaBlend"), "embedded lib has AlphaBlend")
+    val lib = Lib.embed("assets/ffi_fixture.bin")?
+    check(true, "embed(ffi fixture) extracts + loads")
+    val symbol = if Info.os_name() == "windows" { "AlphaBlend" } else { "FrondFixtureValue" }
+    check(lib.has_symbol(symbol), "embedded lib has fixture symbol")
+    check(lib.address_of(symbol) != 0u64, "embedded fixture symbol address != 0")
+    if Info.os_name() != "windows" {
+        val fixture: ForeignFn<i32> = lib.lookup(symbol, "")?
+        check(fixture.call() == 42i32, "embedded fixture call returns 42")
+        val write: ForeignFn<void> = lib.lookup("FrondFixtureWrite", "u8[]")?
+        val buffer: u8[] = [0u8, ..8]
+        write.call(buffer)?
+        check(buffer[0] == 42u8, "embedded fixture writes u8[] output")
+        val noop: ForeignFn<void> = lib.lookup("FrondFixtureNoop", "")?
+        noop.call()?
+        check(true, "embedded fixture void call succeeds")
+    }
     lib.close()
     Ok(void)
 }
@@ -107,10 +148,18 @@ fun main(): void {
         Error(_) => check(true, "open(missing) throws FfiError")
     }
 
-    println("--- 2. kernel32 happy path ---")
-    match happy_path() {
-        Ok(_) => {}
-        Error(e) => check(false, "happy path should not fail: {e}")
+    if Info.os_name() == "windows" {
+        println("--- 2. kernel32 happy path ---")
+        match happy_path() {
+            Ok(_) => {}
+            Error(e) => check(false, "happy path should not fail: {e}")
+        }
+    } else {
+        println("--- 2. system C library happy path ---")
+        match portable_path() {
+            Ok(_) => {}
+            Error(e) => check(false, "portable path should not fail: {e}")
+        }
     }
 
     println("--- 3. Lib.embed ---")

@@ -52,15 +52,27 @@ def execute(compiler, project, work, opt=2):
                 if name == "crypto_primitives":
                     arch = ENV.get("RUNNER_ARCH", platform.machine()).lower()
                     arm64 = arch in {"arm64", "aarch64"}
-                    triple = "aarch64-w64-windows-gnu" if arm64 else "x86_64-pc-windows-msvc"
+                    os_name = {"win32": "windows", "darwin": "macos"}.get(sys.platform, sys.platform)
+                    if os_name == "windows":
+                        triple = "aarch64-w64-windows-gnu" if arm64 else "x86_64-pc-windows-msvc"
+                    elif os_name == "linux":
+                        triple = "aarch64-unknown-linux-gnu" if arm64 else "x86_64-unknown-linux-gnu"
+                    elif os_name == "macos":
+                        triple = "aarch64-apple-darwin" if arm64 else "x86_64-apple-darwin"
+                    else:
+                        return dict(name=name, stage="assets", error=f"unsupported host OS {os_name}")
                     archive = ROOT / ".llvm-dist" / f"llvm-static-{triple}.tar.gz"
                     digest = archive.with_name(archive.name + ".sha256")
                     if not digest.is_file() and not arm64:
-                        digest = project / "expected.sha256"
+                        if triple == "x86_64-pc-windows-msvc":
+                            digest = project / "expected.sha256"
                     if archive.is_file() and digest.is_file():
                         (work / ".llvm-dist").mkdir(exist_ok=True)
                         shutil.copyfile(archive, work / ".llvm-dist" / archive.name)
                         shutil.copyfile(digest, work / ".llvm-dist" / f"{archive.name}.sha256")
+                    else:
+                        return dict(name=name, stage="assets",
+                                    error=f"missing LLVM archive or digest for {triple}")
         else:
             ok = out.rstrip().endswith(b"RESULT: ALL PASSED") and b"FAIL: " not in out and not err
         if proc.returncode or not ok:
@@ -97,7 +109,8 @@ def main():
         parser.error(f"unknown projects {sorted(unknown)}")
     platform = {"win32": "windows", "darwin": "macos"}.get(sys.platform, sys.platform)
     sources, results = [], []
-    for name in sorted(set(args.names) or projects):
+    selected = sorted(set(args.names) or projects)
+    for name in selected:
         source = projects[name]
         platforms = source / "PLATFORMS"
         if platforms.exists() and platform not in platforms.read_text(encoding="utf8").split():
@@ -106,6 +119,9 @@ def main():
             sources.append(source)
     if not sources:
         parser.error("no runnable projects selected")
+    if "ffi_lib" in selected:
+        fixture_builder = Path(__file__).with_name("build_ffi_fixture.py")
+        subprocess.run([sys.executable, fixture_builder], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory(prefix="frond-functional-") as tmp:
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             for result in pool.map(lambda source: execute(compiler, source, Path(tmp), args.opt), sources):
