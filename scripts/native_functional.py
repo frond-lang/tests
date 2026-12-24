@@ -15,7 +15,7 @@ import tomllib
 from native_memory import ENV, EXE, ROOT, STD
 
 
-def execute(compiler, project, work, opt=2):
+def execute(compiler, project, work, std, opt=2):
     name = project.name
     manifest = project / "Root.toml"
     package = tomllib.loads(manifest.read_text(encoding="utf8")).get("package", {})
@@ -24,7 +24,7 @@ def execute(compiler, project, work, opt=2):
     program = dest / source.with_suffix(Path(EXE).suffix).name
     (dest / "out").mkdir(parents=True)
     for stage, command in (
-        ("compile", [compiler, "native", f"-O{opt}", "--std", STD, source]),
+        ("compile", [compiler, "native", f"-O{opt}", "--std", std, source]),
         ("run", [program]),
     ):
         try:
@@ -96,11 +96,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
     parser.add_argument("names", nargs="*", help="project names, defaults to all functional projects")
+    parser.add_argument(
+        "--std", type=Path, default=STD,
+        help="standard-library root used by the compiler (defaults to the checkout)",
+    )
     parser.add_argument("--opt", type=int, choices=range(4), default=2, help="native optimization level")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--json", type=Path, help="write per-project results and diagnostics")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
+    std = args.std.resolve(strict=True)
     if args.jobs < 1:
         parser.error("--jobs must be positive")
     projects = {p.parent.name: p.parent for p in (ROOT / "tests/functional").glob("*/Root.toml")}
@@ -124,7 +129,7 @@ def main():
         subprocess.run([sys.executable, fixture_builder], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory(prefix="frond-functional-") as tmp:
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            for result in pool.map(lambda source: execute(compiler, source, Path(tmp), args.opt), sources):
+            for result in pool.map(lambda source: execute(compiler, source, Path(tmp), std, args.opt), sources):
                 results.append(result)
                 if "error" in result:
                     print(f"{result['name']} [{result['stage']}] {result['error']}", flush=True)

@@ -29,13 +29,13 @@ def check_windows_target(compiler, obj):
     print(f"Windows {arch} compiler and object verified ({expected:#06x})", flush=True)
 
 
-def check_managed_program(command, work, env, root, exe):
+def check_managed_program(command, work, env, root, std, exe):
     # The compiler itself uses regions, so the fixed point cannot detect
     # failures in the seed's GC root and dispatch code generation.
     work.mkdir()
     source = root / "tests/functional/patterns/src/Main.frond"
     managed_env = {**env, "FRONDC_GC": "lxr"}
-    subprocess.run([*command, "native", "--std", root / "Frond/std", source],
+    subprocess.run([*command, "native", "--std", std, source],
                    cwd=work, env=managed_env, check=True)
     result = subprocess.run([work / exe], cwd=work, env=managed_env, check=True,
                             capture_output=True, timeout=60)
@@ -45,19 +45,19 @@ def check_managed_program(command, work, env, root, exe):
     print("seed compiled and ran patterns with LXR", flush=True)
 
 
-def check_native_startup(compiler, work, env, root, exe):
+def check_native_startup(compiler, work, env, root, std, exe):
     source = root / "tests/fixtures/native_startup/Main.frond"
     for opt in (0, 2):
         dest = work / f"O{opt}"
         dest.mkdir(parents=True)
-        subprocess.run([compiler, "native", f"-O{opt}", "--std", root / "Frond/std", source],
+        subprocess.run([compiler, "native", f"-O{opt}", "--std", std, source],
                        cwd=dest, env=env, check=True, timeout=300)
         result = subprocess.run([dest / exe, "two words", "", "汉字 🌱", "🌱" * 1024],
                                 cwd=dest, env=env, capture_output=True, timeout=60)
         if result.returncode or result.stderr:
             raise SystemExit(f"O{opt} native startup failed, exit={result.returncode}, "
                              f"stderr={result.stderr[-600:]!r}")
-        raw_contracts(dest / "raw", compiler, opt)
+        raw_contracts(dest / "raw", compiler, opt, std)
         print(f"O{opt} Unicode arguments, argument buffers and thread-local globals passed", flush=True)
 
 
@@ -75,6 +75,10 @@ def main():
         "--functional", action="store_true",
         help="run the native functional projects with the final self-hosted compiler",
     )
+    parser.add_argument(
+        "--std", type=Path,
+        help="standard-library root used for every generation (defaults to the checkout)",
+    )
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     host = args.host_frond.resolve(strict=True) if args.host_frond is not None else None
@@ -85,13 +89,13 @@ def main():
         command = [host, "run", compiler, "--"]
     root = Path(__file__).resolve().parents[2]
     source = root / "Frond/frondc/src/Main.frond"
-    std = root / "Frond/std"
+    std = (args.std or root / "Frond/std").resolve(strict=True)
     toolchain = Path(os.environ.get("FRONDC_TOOLCHAIN", root / ".toolchain")).resolve()
     env = {**os.environ, "FRONDC_TOOLCHAIN": str(toolchain)}
     exe = "Main.exe" if os.name == "nt" else "Main"
 
     with tempfile.TemporaryDirectory(prefix="frond-selfhost-") as tmp:
-        check_managed_program(command, Path(tmp) / "managed", env, root, exe)
+        check_managed_program(command, Path(tmp) / "managed", env, root, std, exe)
         hashes = []
         for generation in range(1, 4):
             work = Path(tmp) / f"gen{generation}"
@@ -119,11 +123,12 @@ def main():
         if b"! errors 0" not in report or not report[-1].startswith(b"expr_types="):
             raise SystemExit("the compiler did not finish its own semantic report")
         print("generation 3 checked the compiler source: 0 errors")
-        check_native_startup(compiler, Path(tmp) / "startup", env, root, exe)
+        check_native_startup(compiler, Path(tmp) / "startup", env, root, std, exe)
         arithmetic = Path(__file__).with_name("native_arithmetic.py")
         arithmetic_cmd = [sys.executable, arithmetic, compiler]
         if host is not None:
             arithmetic_cmd.extend(["--host-frond", host])
+        arithmetic_cmd.extend(["--std", os.fspath(std)])
         subprocess.run(arithmetic_cmd, cwd=root, env=env, check=True)
         if args.functional:
             runner = Path(__file__).with_name("native_functional.py")
@@ -133,13 +138,14 @@ def main():
             print("O0 process, network and f128 regressions", flush=True)
             subprocess.run(
                 [sys.executable, runner, compiler, "edge_os_proc", "net_basic",
-                 "cast_f128", "std_types_ieee", "--opt", "0"],
+                 "cast_f128", "std_types_ieee", "--opt", "0", "--std", os.fspath(std)],
                 cwd=root, env=env, check=True,
             )
             print("O2 native functional suite", flush=True)
             subprocess.run(
                 [sys.executable, os.fspath(runner),
-                 os.fspath(compiler), "--json", os.fspath(results)],
+                 os.fspath(compiler), "--json", os.fspath(results),
+                 "--std", os.fspath(std)],
                 cwd=root, env=env, check=True,
             )
 

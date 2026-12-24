@@ -22,12 +22,12 @@ def expect_trap(returncode):
     return returncode in {-signal.SIGILL, -signal.SIGTRAP}
 
 
-def compile_program(compiler, work, source, opt):
+def compile_program(compiler, work, source, std, opt):
     work.mkdir(parents=True)
     entry = work / "Main.frond"
     entry.write_text(source, encoding="utf8")
     proc = subprocess.run(
-        [os.fspath(compiler), "native", f"-O{opt}", "--std", os.fspath(STD),
+        [os.fspath(compiler), "native", f"-O{opt}", "--std", os.fspath(std),
          os.fspath(entry)],
         cwd=work, env=ENV, capture_output=True, timeout=300,
     )
@@ -95,8 +95,13 @@ def main():
         "--host-frond", type=Path,
         help="Rust host executable used for source and .fndo parity checks",
     )
+    parser.add_argument(
+        "--std", type=Path, default=STD,
+        help="standard-library root used by native compilation (defaults to the checkout)",
+    )
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
+    std = args.std.resolve(strict=True)
     host = args.host_frond.resolve() if args.host_frond is not None else DEFAULT_HOST
     if args.host_frond is not None and not host.is_file():
         parser.error(f"Rust host executable not found: {host}")
@@ -165,7 +170,7 @@ fun main(): i32 {
         for opt in (0, 2):
             for index, (name, (source, should_trap)) in enumerate(cases.items()):
                 work = root / f"O{opt}" / f"case{index}"
-                program = compile_program(compiler, work, source, opt)
+                program = compile_program(compiler, work, source, std, opt)
                 result = subprocess.run(
                     [program], cwd=work, env=ENV,
                     capture_output=True, timeout=30,
@@ -310,7 +315,7 @@ fun main(): void {
         ]
         for opt in (0, 2):
             work = root / f"O{opt}" / "throwing"
-            program = compile_program(compiler, work, throwing, opt)
+            program = compile_program(compiler, work, throwing, std, opt)
             result = subprocess.run(
                 [program], cwd=work, env=ENV,
                 capture_output=True, timeout=30,

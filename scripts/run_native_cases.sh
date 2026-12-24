@@ -6,12 +6,17 @@ suite="${1:?expected a native fixture directory name}"
 cd "$(dirname "$0")"
 root="$(cd ../.. && pwd)"
 cases="$root/tests/fixtures/$suite/cases"
-std="$root/Frond/std"
 tc="${FRONDC_TOOLCHAIN:-$root/tests/functional/llvm_probe/assets/toolchain}"
+fronc="${FRONC:-}"
 frond="${FROND:-$root/Frond/core/target/release/frond}"
-if [[ ! -f "$frond" && -f "$frond.exe" ]]; then frond="$frond.exe"; fi
-if [[ ! -f "$frond" || ! -d "$tc/lib" || ! -d "$cases" ]]; then
-    echo "Missing native test inputs. Check FROND ($frond), FRONDC_TOOLCHAIN ($tc) and $cases." >&2
+std="${FRONDC_STD_ROOT:-$root/Frond/std}"
+if [[ -n "$fronc" ]]; then
+    [[ -f "$fronc" ]] || { echo "Native compiler not found at $fronc" >&2; exit 2; }
+elif [[ ! -f "$frond" && -f "$frond.exe" ]]; then
+    frond="$frond.exe"
+fi
+if [[ ( -z "$fronc" && ! -f "$frond" ) || ! -d "$tc/lib" || ! -d "$std" || ! -d "$cases" ]]; then
+    echo "Missing native test inputs. Check FRONC ($fronc), FROND ($frond), FRONDC_TOOLCHAIN ($tc), FRONDC_STD_ROOT ($std) and $cases." >&2
     exit 2
 fi
 
@@ -43,7 +48,11 @@ for entry in "$cases"/*.frond "$cases"/*/src/Main.frond; do
     # A successful compilation can run a program with a nonzero exit code.
     # Require the run marker so a compiler error cannot satisfy EXPECT-EXIT.
     status=0
-    out="$(cd "$work" && FRONDC_TOOLCHAIN="$tc" timeout 900 "$frond" run -- native --run --std "$std" "$entry" 2>&1)" || status=$?
+    if [[ -n "$fronc" ]]; then
+        out="$(cd "$work" && FRONDC_TOOLCHAIN="$tc" timeout 900 "$fronc" native --run --std "$std" "$entry" 2>&1)" || status=$?
+    else
+        out="$(cd "$work" && FRONDC_TOOLCHAIN="$tc" timeout 900 "$frond" run -- native --run --std "$std" "$entry" 2>&1)" || status=$?
+    fi
     actual="$(printf '%s\n' "$out" | sed -n 's|^native: run .* -> exit ||p' | tail -1)"
     actual="${actual%$'\r'}"
     if [[ "$actual" == "$expected" ]] && (( status == (expected & 255) )); then

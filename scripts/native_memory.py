@@ -449,11 +449,11 @@ def diagnostics(work, compiler, baseline, baseline_std):
         print(f"{group}: {len(paths)} loadmany and checkmany reports verified", flush=True)
 
 
-def raw_contracts(dest, compiler, opt=2):
+def raw_contracts(dest, compiler, opt=2, std_root=None):
     # Direct ABI assertions must live in a standard library module. Extend
     # a detached copy so the compiler sees the same visibility rules as usual.
     std = dest / "std"
-    shutil.copytree(STD, std)
+    shutil.copytree(STD if std_root is None else std_root, std)
     with (std / "os/Info.frond").open("a", encoding="utf8") as info:
         info.write("\n" + (FIXTURES / "native_memory/RawContracts.frond").read_text(encoding="utf8"))
     entry = dest / "Main.frond"
@@ -852,24 +852,31 @@ def benchmarks(work, compiler, baseline, rounds, baseline_std, baseline_runtime=
 
 
 def main():
+    global STD
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path, help="native frondc executable")
+    parser.add_argument(
+        "--std", type=Path,
+        help="standard-library root used by the candidate compiler (defaults to the checkout)",
+    )
     parser.add_argument("--host-frond", type=Path, help="also check std visibility and loop stores with the Rust seed")
     parser.add_argument("--runtime", action="store_true", help="run Frond collector contracts and pause benchmarks")
     parser.add_argument("--full", action="store_true", help="include all native programs and, with --baseline, diagnostics")
     parser.add_argument("--benchmark", action="store_true", help="also measure peak memory and time")
     parser.add_argument("--baseline", type=Path, help="alternate with an earlier compiler in benchmarks")
-    parser.add_argument("--baseline-std", type=Path, default=STD, help="standard library required by an older baseline")
+    parser.add_argument("--baseline-std", type=Path, help="standard library required by an older baseline")
     parser.add_argument("--baseline-runtime", type=Path, help="FRONDC_RUNTIME source root for the baseline")
     parser.add_argument("--rounds", type=int, default=3)
     args = parser.parse_args()
+    if args.std is not None:
+        STD = args.std.resolve(strict=True)
     if args.rounds < 1:
         parser.error("--rounds must be positive")
     compiler = args.compiler.resolve(strict=True)
     baseline = args.baseline.resolve(strict=True) if args.baseline else None
-    baseline_std = args.baseline_std.resolve(strict=True)
+    baseline_std = args.baseline_std.resolve(strict=True) if args.baseline_std else STD
     baseline_runtime = args.baseline_runtime.resolve(strict=True) if args.baseline_runtime else None
-    if not baseline and (baseline_runtime or baseline_std != STD):
+    if not baseline and (baseline_runtime or args.baseline_std):
         parser.error("--baseline-runtime and --baseline-std require --baseline")
     with tempfile.TemporaryDirectory(prefix="frond-memory-") as tmp:
         work = Path(tmp)
