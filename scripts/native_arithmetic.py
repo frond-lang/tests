@@ -96,16 +96,22 @@ def main():
         help="Rust host executable used for source and .fndo parity checks",
     )
     parser.add_argument(
+        "--native-only", action="store_true",
+        help="skip Rust-host parity even when a local host executable exists",
+    )
+    parser.add_argument(
         "--std", type=Path, default=STD,
         help="standard-library root used by native compilation (defaults to the checkout)",
     )
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     std = args.std.resolve(strict=True)
-    host = args.host_frond.resolve() if args.host_frond is not None else DEFAULT_HOST
-    if args.host_frond is not None and not host.is_file():
+    host = None if args.native_only else (
+        args.host_frond.resolve() if args.host_frond is not None else DEFAULT_HOST
+    )
+    if args.host_frond is not None and host is not None and not host.is_file():
         parser.error(f"Rust host executable not found: {host}")
-    if not host.is_file():
+    if host is not None and not host.is_file():
         host = None
     cases = {
         "division by zero": ("fun main(): i32 { val zero: i32 = 0; 1 / zero }", True),

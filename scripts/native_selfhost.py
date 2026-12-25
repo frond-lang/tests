@@ -72,6 +72,14 @@ def main():
         help="Rust host for running a .fndo seed and checking arithmetic parity",
     )
     parser.add_argument(
+        "--native-only", action="store_true",
+        help="skip optional Rust-host arithmetic parity checks",
+    )
+    parser.add_argument(
+        "--negative", action="store_true",
+        help="run native negative cases against the final self-hosted compiler",
+    )
+    parser.add_argument(
         "--functional", action="store_true",
         help="run the native functional projects with the final self-hosted compiler",
     )
@@ -81,7 +89,9 @@ def main():
     )
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
-    host = args.host_frond.resolve(strict=True) if args.host_frond is not None else None
+    host = None if args.native_only else (
+        args.host_frond.resolve(strict=True) if args.host_frond is not None else None
+    )
     command = [compiler]
     if compiler.suffix == ".fndo":
         if host is None:
@@ -123,9 +133,17 @@ def main():
         if b"! errors 0" not in report or not report[-1].startswith(b"expr_types="):
             raise SystemExit("the compiler did not finish its own semantic report")
         print("generation 3 checked the compiler source: 0 errors")
+        if args.negative:
+            negative = root / "Frond/.github/scripts/native-negative.py"
+            subprocess.run(
+                [sys.executable, negative, compiler, "--std", os.fspath(std)],
+                cwd=root, env=env, check=True,
+            )
         check_native_startup(compiler, Path(tmp) / "startup", env, root, std, exe)
         arithmetic = Path(__file__).with_name("native_arithmetic.py")
         arithmetic_cmd = [sys.executable, arithmetic, compiler]
+        if args.native_only:
+            arithmetic_cmd.append("--native-only")
         if host is not None:
             arithmetic_cmd.extend(["--host-frond", host])
         arithmetic_cmd.extend(["--std", os.fspath(std)])
