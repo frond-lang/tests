@@ -23,10 +23,10 @@ ADDRESS = Path("frondc/src/runtime/abi/target/Core/Raw.frond")
 SRC = ROOT / "Frond/frondc/src"
 STD = ROOT / "Frond/std"
 EXE = "Main.exe" if os.name == "nt" else "Main"
-# Intel macOS runners are substantially slower than the Linux and Windows
-# runners for the allocation-heavy map-slot stress fixture. Keep a hang guard
-# while allowing the deterministic workload to finish.
-PROCESS_TIMEOUT = 1800 if sys.platform == "darwin" else 300
+# Hosted macOS and Windows runners can be substantially slower than the local
+# build for the allocation-heavy map-slot stress fixture, especially beside
+# parallel full-suite cases. Keep a hang guard while allowing it to finish.
+PROCESS_TIMEOUT = 1800 if sys.platform == "darwin" else 900 if os.name == "nt" else 300
 ENV = dict(os.environ, FRONDC_NO_AST_CACHE="1", FRONDC_NATIVE_OPT="2", FRONDC_RUNTIME="",
            FROND_NATIVE_DUMP_IR="0", FRONDC_GC="",
            FRONDC_TOOLCHAIN=str(Path(os.getenv("FRONDC_TOOLCHAIN", ROOT / ".toolchain")).resolve()))
