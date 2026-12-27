@@ -405,7 +405,7 @@ def fixture_timeout(source, mode, opt):
     # reuses a cleared 4,096-entry table for 20,000 insert/get/remove cycles.
     # Give only its execution extra time. Compilation retains the usual guard.
     if mode == "stress" and opt == 2 and source.parent.parent.name == "74_map_slots":
-        return 3600 if sys.platform == "darwin" else 900
+        return {"darwin": 3600, "win32": 900}.get(sys.platform, PROCESS_TIMEOUT)
     return PROCESS_TIMEOUT
 
 
