@@ -23,10 +23,7 @@ ADDRESS = Path("frondc/src/runtime/abi/target/Core/Raw.frond")
 SRC = ROOT / "Frond/frondc/src"
 STD = ROOT / "Frond/std"
 EXE = "Main.exe" if os.name == "nt" else "Main"
-# Hosted macOS and Windows runners can be substantially slower than the local
-# build for the allocation-heavy map-slot stress fixture, especially beside
-# parallel full-suite cases. Keep a hang guard while allowing it to finish.
-PROCESS_TIMEOUT = 1800 if sys.platform == "darwin" else 900 if os.name == "nt" else 300
+PROCESS_TIMEOUT = 300
 ENV = dict(os.environ, FRONDC_NO_AST_CACHE="1", FRONDC_NATIVE_OPT="2", FRONDC_RUNTIME="",
            FROND_NATIVE_DUMP_IR="0", FRONDC_GC="",
            FRONDC_TOOLCHAIN=str(Path(os.getenv("FRONDC_TOOLCHAIN", ROOT / ".toolchain")).resolve()))
@@ -58,7 +55,7 @@ def peak_bytes(proc):
     return 0
 
 
-def run(work, cmd, env=ENV, measure=False, expected=0):
+def run(work, cmd, env=ENV, measure=False, expected=0, timeout=PROCESS_TIMEOUT):
     work.mkdir(parents=True, exist_ok=True)
     peak = 0
     with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
@@ -68,10 +65,10 @@ def run(work, cmd, env=ENV, measure=False, expected=0):
                 if measure:
                     while proc.poll() is None:
                         peak = max(peak, peak_bytes(proc))
-                        if time.perf_counter() - start > PROCESS_TIMEOUT:
-                            raise subprocess.TimeoutExpired(cmd, PROCESS_TIMEOUT)
+                        if time.perf_counter() - start > timeout:
+                            raise subprocess.TimeoutExpired(cmd, timeout)
                         time.sleep(.002)
-                proc.wait(timeout=PROCESS_TIMEOUT)
+                proc.wait(timeout=timeout)
             except BaseException:
                 proc.kill()
                 raise
@@ -84,7 +81,8 @@ def run(work, cmd, env=ENV, measure=False, expected=0):
     return out, err, peak / 2**20, elapsed
 
 
-def compile_entry(work, compiler, source, expected=0, check_output=None, **options):
+def compile_entry(work, compiler, source, expected=0, check_output=None,
+                  program_timeout=PROCESS_TIMEOUT, **options):
     work.mkdir(parents=True)
     cmd = [compiler, "native", "--std", STD, source]
     out, ir, *_ = run(work, cmd, {**ENV, **options})
@@ -92,7 +90,7 @@ def compile_entry(work, compiler, source, expected=0, check_output=None, **optio
     program = work / source.with_suffix(Path(EXE).suffix).name
     for artifact in (program, work / source.with_suffix(".o").name):
         require(artifact.stat().st_size > 0, artifact)
-    output, errors, *_ = run(work, [program], expected=expected)
+    output, errors, *_ = run(work, [program], expected=expected, timeout=program_timeout)
     if check_output:
         check_output(output, errors)
     return ir
@@ -402,6 +400,15 @@ def host_loop_receivers(work, host):
     print("host loop array and record stores passed at O0 through O3", flush=True)
 
 
+def fixture_timeout(source, mode, opt):
+    # Each safepoint traces the entire live map in stress mode. This fixture
+    # reuses a cleared 4,096-entry table for 20,000 insert/get/remove cycles.
+    # Give only its execution extra time. Compilation retains the usual guard.
+    if mode == "stress" and opt == 2 and source.parent.parent.name == "74_map_slots":
+        return 3600 if sys.platform == "darwin" else 900
+    return PROCESS_TIMEOUT
+
+
 def full_suite(work, compiler):
     super_diagnostics(work / "super_diagnostics", compiler)
     generic_argument_diagnostics(work / "generic_argument_diagnostics", compiler)
@@ -422,7 +429,13 @@ def full_suite(work, compiler):
         def execute(entry):
             source, expected = entry
             dest = work / f"{mode}-O{opt}" / source.relative_to(FIXTURES).with_suffix("")
-            compile_entry(dest, compiler, source, expected, FRONDC_NATIVE_OPT=str(opt), FRONDC_GC=mode)
+            timeout = fixture_timeout(source, mode, opt)
+            started = time.perf_counter()
+            compile_entry(dest, compiler, source, expected, program_timeout=timeout,
+                          FRONDC_NATIVE_OPT=str(opt), FRONDC_GC=mode)
+            if timeout != PROCESS_TIMEOUT:
+                print(f"{source.parent.parent.name} O{opt} {mode} passed in "
+                      f"{time.perf_counter() - started:.1f} s", flush=True)
 
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(execute, sources))

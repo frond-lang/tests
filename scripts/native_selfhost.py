@@ -260,7 +260,7 @@ def main():
             )
             memory = Path(__file__).with_name("native_memory.py")
             subprocess.run(
-                [sys.executable, memory, compiler, "--full", "--std", os.fspath(std)],
+                [sys.executable, memory, compiler, "--full", "--runtime", "--std", os.fspath(std)],
                 cwd=root, env=full_env, check=True,
             )
             print("O2 native functional suite", flush=True)

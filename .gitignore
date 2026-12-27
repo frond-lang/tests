@@ -1,6 +1,7 @@
 # Build output
 out/
 __pycache__/
+builder_debug.log
 
 # Compiled artifacts
 *.fndo
