@@ -406,6 +406,11 @@ def fixture_timeout(source, mode, opt):
     # Give only its execution extra time. Compilation retains the usual guard.
     if mode == "stress" and opt == 2 and source.parent.parent.name == "74_map_slots":
         return {"darwin": 3600, "win32": 900}.get(sys.platform, PROCESS_TIMEOUT)
+    # macOS Intel has exceeded the default execution guard on this 12,291-row
+    # record-page stress case. Keep the full fixture and grant its execution
+    # the same longer macOS allowance as the adjacent map stress case.
+    if mode == "stress" and opt == 2 and source.parent.parent.name == "69_record_pages":
+        return {"darwin": 3600}.get(sys.platform, PROCESS_TIMEOUT)
     return PROCESS_TIMEOUT
 
 
