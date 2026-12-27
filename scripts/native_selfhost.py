@@ -82,6 +82,26 @@ def check_native_startup(compiler, work, env, root, std, exe):
         print(f"O{opt} Unicode arguments, argument buffers and thread-local globals passed", flush=True)
 
 
+def check_runtime_abi_generation(command, work, env, root):
+    source_root = work / "runtime-abi-generation"
+    abi_source = source_root / "frondc" / "src" / "runtime" / "abi"
+    (source_root / "frondc" / "src" / "module").mkdir(parents=True)
+    shutil.copytree(root / "Frond/frondc/src/runtime/abi", abi_source)
+    subprocess.run([*command, "abi-gen", os.fspath(source_root)], cwd=work, env=env, check=True)
+
+    generated = (
+        (source_root / "frondc/src/module/RuntimeSources.frond",
+         root / "Frond/frondc/src/module/RuntimeSources.frond"),
+        (source_root / "frondc/src/runtime/abi/manifest.txt",
+         root / "Frond/frondc/src/runtime/abi/manifest.txt"),
+    )
+    for produced, checked_in in generated:
+        if (not produced.is_file()
+                or produced.read_text(encoding="utf-8") != checked_in.read_text(encoding="utf-8")):
+            raise SystemExit(f"runtime ABI generated input is stale: {checked_in}")
+    print("runtime ABI manifest outputs match the checked-in Rust bootstrap inputs", flush=True)
+
+
 def bash_executable():
     """Return the POSIX shell used by the test scripts on every host.
 
@@ -197,6 +217,8 @@ def main():
             digest = hashlib.sha256(obj.read_bytes()).hexdigest()
             print(f"generation {generation}  {digest}", flush=True)
             hashes.append(digest)
+            if generation == 1:
+                check_runtime_abi_generation(command, Path(tmp), env, root)
         if hashes[1] != hashes[2]:
             raise SystemExit("the second and third object files differ")
 
