@@ -83,23 +83,31 @@ def check_native_startup(compiler, work, env, root, std, exe):
 
 
 def check_runtime_abi_generation(command, work, env, root):
-    source_root = work / "runtime-abi-generation"
-    abi_source = source_root / "frondc" / "src" / "runtime" / "abi"
-    (source_root / "frondc" / "src" / "module").mkdir(parents=True)
-    shutil.copytree(root / "Frond/frondc/src/runtime/abi", abi_source)
-    subprocess.run([*command, "abi-gen", os.fspath(source_root)], cwd=work, env=env, check=True)
+    # Exercise both Git checkout styles on every host. Embedded string literals
+    # must be identical even when the original source files use different EOLs.
+    for name, newline in (("lf", b"\n"), ("crlf", b"\r\n")):
+        source_root = work / f"runtime-abi-generation-{name}"
+        abi_source = source_root / "frondc" / "src" / "runtime" / "abi"
+        (source_root / "frondc" / "src" / "module").mkdir(parents=True)
+        shutil.copytree(root / "Frond/frondc/src/runtime/abi", abi_source)
+        for source in abi_source.rglob("*"):
+            if source.is_file():
+                source.write_bytes(source.read_bytes().replace(b"\r\n", b"\n")
+                                   .replace(b"\n", newline))
+        subprocess.run([*command, "abi-gen", os.fspath(source_root)],
+                       cwd=work, env=env, check=True)
 
-    generated = (
-        (source_root / "frondc/src/module/RuntimeSources.frond",
-         root / "Frond/frondc/src/module/RuntimeSources.frond"),
-        (source_root / "frondc/src/runtime/abi/manifest.txt",
-         root / "Frond/frondc/src/runtime/abi/manifest.txt"),
-    )
-    for produced, checked_in in generated:
-        if (not produced.is_file()
-                or produced.read_text(encoding="utf-8") != checked_in.read_text(encoding="utf-8")):
-            raise SystemExit(f"runtime ABI generated input is stale: {checked_in}")
-    print("runtime ABI manifest outputs match the checked-in Rust bootstrap inputs", flush=True)
+        generated = (
+            (source_root / "frondc/src/module/RuntimeSources.frond",
+             root / "Frond/frondc/src/module/RuntimeSources.frond"),
+            (source_root / "frondc/src/runtime/abi/manifest.txt",
+             root / "Frond/frondc/src/runtime/abi/manifest.txt"),
+        )
+        for produced, checked_in in generated:
+            if (not produced.is_file()
+                    or produced.read_text(encoding="utf-8") != checked_in.read_text(encoding="utf-8")):
+                raise SystemExit(f"{name} runtime ABI generated input is stale: {checked_in}")
+    print("LF and CRLF ABI manifest outputs match the checked-in Rust bootstrap inputs", flush=True)
 
 
 def bash_executable():
