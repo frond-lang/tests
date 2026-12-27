@@ -1,4 +1,4 @@
-// EXPECT: reserved for builtin modules
+// EXPECT: reserved for compiler-owned ABI modules
 import std.io.Console.{println}
 @internal
 fun helper(): i32 { 1 }

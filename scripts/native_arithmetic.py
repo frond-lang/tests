@@ -197,7 +197,7 @@ fun main(): i32 {
                 print(f"O{opt} {name}: passed{status}", flush=True)
 
         if host is None:
-            print("Rust-host arithmetic parity: skipped (host executable not found)", flush=True)
+            print("Rust-host arithmetic parity: skipped (native-only or host not found)", flush=True)
         else:
             for opt in (0, 2):
                 for index, (name, (source, should_trap)) in enumerate(cases.items()):
@@ -209,7 +209,6 @@ fun main(): i32 {
                 print(f"Rust host O{opt} source and .fndo arithmetic boundaries: passed", flush=True)
 
         throwing = """import std.io.Console.{println}
-import std.core.error.Error
 
 fun divide(): Throw<i32, Error> {
     defer { println("defer-divide") }

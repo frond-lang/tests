@@ -1,4 +1,6 @@
 # Editor end-to-end verification (Windows console key injection).
+# python tests/scripts/editor_e2e.py path/to/Main.exe [left|delete|esc]
+# A .fndo artifact is also accepted and runs with the Rust host.
 # Methodology: hidden console owned by this process; the editor child shares it
 # via inheritable CONIN$/CONOUT$ stdio handles; real VK events (keydown+keyup
 # pairs with scan codes) are injected with WriteConsoleInput, so the console's
@@ -47,13 +49,19 @@ OPEN_EXISTING = 3
 LEFT_CTRL_PRESSED = 0x0008
 KEY_EVENT = 1
 STARTF_USESTDHANDLES = 0x100
+STARTF_USESHOWWINDOW = 0x1
 SW_HIDE = 0
+
+k32.CreateFileW.restype = wintypes.HANDLE
+k32.CreateFileW.argtypes = (wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                            ctypes.POINTER(SECURITY_ATTRIBUTES), wintypes.DWORD,
+                            wintypes.DWORD, wintypes.HANDLE)
 
 def create_file(name, inherit, disposition=OPEN_EXISTING):
     sa = SECURITY_ATTRIBUTES(ctypes.sizeof(SECURITY_ATTRIBUTES), None, inherit)
     h = k32.CreateFileW(name, GENERIC_READ | GENERIC_WRITE, 7,
                         ctypes.byref(sa), disposition, 0, None)
-    if not h or h == wintypes.HANDLE(-1):
+    if not h or h == wintypes.HANDLE(-1).value:
         raise OSError(f"CreateFileW({name}) failed: {k32.GetLastError()}")
     return h
 
@@ -88,7 +96,8 @@ def main():
                + (f' "{sys.argv[2]}"' if len(sys.argv) > 2 else ''))
     si = STARTUPINFO()
     si.cb = ctypes.sizeof(STARTUPINFO)
-    si.dwFlags = STARTF_USESTDHANDLES
+    si.dwFlags = STARTF_USESTDHANDLES | STARTF_USESHOWWINDOW
+    si.wShowWindow = SW_HIDE
     si.hStdInput = wintypes.HANDLE(k32.GetStdHandle(-10))  # keep stdin whatever it is
     si.hStdOutput = w1
     si.hStdError = w1
@@ -126,10 +135,6 @@ def run_in_console(editor):
     conin_child = create_file("CONIN$", True)
     conin_mine = create_file("CONIN$", False)
     conout = create_file("CONOUT$", True)
-    k32.CreateFileW.restype = wintypes.HANDLE
-    k32.CreateFileW.argtypes = (wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
-                                ctypes.POINTER(SECURITY_ATTRIBUTES), wintypes.DWORD,
-                                wintypes.DWORD, wintypes.HANDLE)
     errfile = create_file(errpath, True, 2)  # CREATE_ALWAYS
 
     si = STARTUPINFO()
@@ -139,9 +144,11 @@ def run_in_console(editor):
     si.hStdOutput = conout
     si.hStdError = wintypes.HANDLE(errfile)
     pi = PROCESS_INFORMATION()
-    frond = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                         "..", "..", "Frond", "target", "release", "frond.exe")
-    cmdline = f'"{os.path.abspath(frond)}" run "{os.path.abspath(editor)}"'
+    cmdline = f'"{os.path.abspath(editor)}"'
+    if not editor.lower().endswith(".exe"):
+        frond = os.environ.get("FROND") or os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "..", "..", "Frond", "core", "target", "release", "frond.exe")
+        cmdline = f'"{os.path.abspath(frond)}" run {cmdline}'
     ok = k32.CreateProcessW(None, cmdline, None, None, True, 0, None, workdir,
                             ctypes.byref(si), ctypes.byref(pi))
     if not ok:
@@ -189,6 +196,9 @@ def run_in_console(editor):
             raise OSError(f"WriteConsoleInputW(2) failed: {k32.GetLastError()}")
 
     exited = k32.WaitForSingleObject(pi.hProcess, 15000)
+    if exited == 0x102:  # WAIT_TIMEOUT: release inherited handles before cleanup
+        k32.TerminateProcess(pi.hProcess, 1)
+        k32.WaitForSingleObject(pi.hProcess, 5000)
     code = wintypes.DWORD(0)
     k32.GetExitCodeProcess(pi.hProcess, ctypes.byref(code))
     k32.CloseHandle(pi.hProcess)

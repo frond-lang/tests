@@ -3,6 +3,7 @@ import std.net.TcpStream
 import std.net.TcpListener
 import std.net.UdpSocket
 import std.net.Dns
+import std.io.IOError.{IOError, TimedOut}
 import std.time.Timer
 import std.io.Console.{println}
 

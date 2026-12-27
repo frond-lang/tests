@@ -1,5 +1,5 @@
 // EXPECT-EXIT 0
-import std.core.mem
+import std.core.mem.Mem
 
 type Link = Link(pub id: i32, pub next: Link?)
 type Pair = Pair(pub a: Link, pub b: Link)

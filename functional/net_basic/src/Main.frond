@@ -8,6 +8,7 @@ import std.net.TcpListener
 import std.net.Dns
 import std.net.UdpSocket
 import std.time.Timer
+import std.io.IOError.{IOError, InvalidInput, TimedOut}
 import std.io.Console.{println}
 
 var failures: i32 = 0

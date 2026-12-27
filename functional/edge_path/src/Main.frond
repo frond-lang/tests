@@ -1,6 +1,7 @@
 // 功能验证:std.io.Path 语义(根前缀模型:盘符/UNC/POSIX)+ current_dir_path 联动
 // + __str_array_join 复活回归(to_str / DateTime.format / read_file_path)。
 // 盘符相关断言按宿主平台分支(os_name),同一套件在 Windows/POSIX 都可跑。
+import std
 import std.io.Path
 import std.io.Fs
 import std.io.File

@@ -4,8 +4,9 @@
 // 注意:Frond 字面量里反斜杠双写;str 无 contains 方法(用 Str.contains);
 // format 现为朴素循环形态(match 臂内自递归)——同时是引擎 bug #102
 // (递归帧值表重叠)修复的回归锚,见 BUG_REPORT。
-import std.json
-import std.core.types
+import std.json.{Json, Parse, Format}
+import std.json.Json.{JNull, JBool, JNum, JStr, JArr, JObj, JEntry}
+import std.core.types.Str
 import std.io.Console.{println}
 
 var failures: i32 = 0

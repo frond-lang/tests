@@ -3,6 +3,7 @@
 //   Frond 侧完成完整握手(含服务器 Finished HMAC 验证)+ SPKI 钉扎负/正向 +
 //   应用数据回显。
 //   固定证书 cert.pem 的 SPKI sha256 钉扎(pin 与证书同仓提交,换了证书须同步)。
+import std
 import std.os.Proc
 import std.time.Instant
 import std.core.types.Str

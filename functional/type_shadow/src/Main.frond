@@ -4,7 +4,7 @@
 // 值的身份按模块限定名区分（相等 / match / 反射），显示名剥掉模块前缀。
 // 这是"平表时代必须报错"（原负向用例 type_name_collides_std）的转正证明。
 
-import std.collections.List
+import std.collections.List as StdList
 import std.io.Console.{println}
 import std.core.reflect.Reflect
 
@@ -50,7 +50,7 @@ fun main(): void {
     check(acc == 9, "match on own List binds ctor fields")
 
     // ── 2. std List 与遮蔽类型同时可用 ──
-    val xs = List.empty()
+    val xs = StdList.empty()
     xs.push(10i64)
     xs.push(20i64)
     xs.push(30i64)

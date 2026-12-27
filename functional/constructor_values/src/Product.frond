@@ -1,0 +1,1 @@
+pub type Product = Product(pub code: i32)

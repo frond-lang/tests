@@ -9,8 +9,8 @@
 // 共享于 SemaResult(std.math / std.core.hash 用例)。
 import CrossA
 import CrossB
-import std.math
-import std.core.hash
+import std.math.Math
+import std.core.hash.Hash
 import std.io.Console.{println}
 
 var failures: i32 = 0

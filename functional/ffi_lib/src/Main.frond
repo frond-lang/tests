@@ -120,6 +120,51 @@ fun portable_path(): Throw<void, FfiError> {
     Ok(void)
 }
 
+// The same call site can receive either a raw pointer or a pointer/length
+// signature at runtime. Exercise it with ordinary C functions on every host.
+fun lookup_copy(lib: Lib, source: str): Throw<ForeignFn<u64>, FfiError> {
+    val signature = " cbuf , " + source + " "
+    val copy: ForeignFn<u64> = lib.lookup("memcpy", signature)?
+    Ok(copy)
+}
+
+fun buffer_path(): Throw<void, FfiError> {
+    val name = if Info.os_name() == "windows" { "msvcrt.dll" }
+        else if Info.os_name() == "macos" { "libSystem.B.dylib" } else { "libc.so.6" }
+    val lib = Lib.open(name)?
+    val dest: u8[] = [0u8, ..16]
+
+    val copy_str = lookup_copy(lib, "str")?
+    copy_str.call(dest, "a\u{0}雪")?
+    check(dest[0] == 97u8 && dest[1] == 0u8 && dest[2] == 233u8 &&
+        dest[3] == 155u8 && dest[4] == 170u8 && dest[5] == 0u8,
+        "str passes UTF-8 byte length including embedded NUL")
+
+    val copy_raw = lookup_copy(lib, "cstr, usize")?
+    copy_raw.call(dest, "XY", 1 as usize)?
+    check(dest[0] == 88u8 && dest[1] == 0u8, "cstr and cbuf preserve the explicit copy count")
+
+    val copy_words = lookup_copy(lib, "i32[]")?
+    val words: i32[] = [-1i32, -1i32, -1i32]
+    copy_words.call(dest, words)?
+    check(dest[0] == 255u8 && dest[1] == 255u8 && dest[2] == 255u8 && dest[3] == 155u8,
+        "scalar array contributes element count, not byte capacity")
+
+    val fill: ForeignFn<u64> = lib.lookup("memset", "u8[], usize")?
+    fill.call(dest, 2 as usize)?
+    check(dest[0] == 16u8 && dest[1] == 16u8 && dest[2] == 255u8,
+        "u8[] inserts length before the trailing argument")
+    val empty: i32[] = []
+    copy_words.call(dest, empty)?
+    check(dest[0] == 16u8, "empty scalar array contributes zero length")
+    match copy_words.call(dest) {
+        Error(e) => check(match e.kind { CallFailed => true, _ => false }, "missing argument gives CallFailed")
+        Ok(_) => check(false, "missing argument was accepted")
+    }
+    lib.close()
+    Ok(void)
+}
+
 fun embed_path(): Throw<void, FfiError> {
     val lib = Lib.embed("assets/ffi_fixture.bin")?
     check(true, "embed(ffi fixture) extracts + loads")
@@ -169,5 +214,10 @@ fun main(): void {
         Error(e) => check(false, "embed path should not fail: {e}")
     }
 
+    println("--- 4. Dynamic argument signatures ---")
+    match buffer_path() {
+        Ok(_) => {}
+        Error(e) => check(false, "buffer path should not fail: {e}")
+    }
     summary()
 }

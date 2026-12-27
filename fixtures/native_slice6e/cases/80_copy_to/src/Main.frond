@@ -1,6 +1,7 @@
 // EXPECT-EXIT 0
 import std.io.File
 import std.io.Fs
+import std.io.IOError.{IOError, InvalidInput}
 import std.io.Path
 
 async fun verify(src: Path, dst: Path): Async<Throw<i32, IOError>> {

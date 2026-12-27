@@ -3,7 +3,8 @@
 // 不得泄漏进 str。覆盖 os 域（Env set/get/vars 枚举/remove）与 io 域
 // （File 读写/Dir 创建/枚举/exists/copy/rename/chmod/remove）在非 ASCII
 // 键值与路径下的往返。POSIX 字节直通天然成立，同一套件双平台可跑。
-import std.core
+import std.core.types.Str
+import std.io.IOError
 import std.os.Env
 import std.os.Proc
 import std.io.File

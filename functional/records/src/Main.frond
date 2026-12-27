@@ -24,6 +24,27 @@ type Point = Point(x: i32, y: i32)
 type Person = Person(name: str, age: i32)
 type Box = Box(inner: Point)
 
+// A method receiver already points at the record. Reading or writing an
+// explicit this.field must not decode that record as a separate &T value.
+type LineCache = LineCache(bytes: u8[], count: usize, dirty: bool) {
+    fun &refresh(): void {
+        if !this.dirty { return }
+        this.count = this.bytes.len()
+        this.dirty = false
+    }
+
+    fun &size(): usize {
+        this.refresh()
+        this.count
+    }
+
+    fun &append(byte: u8): void {
+        this.bytes = this.bytes ++ [byte]
+        this.dirty = true
+    }
+}
+type Document = Document(cache: LineCache)
+
 fun quadrant(pt: Point): i32 {
     match pt {
         Point(x, y) if x > 0 && y > 0 => 1
@@ -41,6 +62,12 @@ fun main(): void {
     val p = Point(3, 4)
     check(p.x == 3, "field access x")
     check(p.y == 4, "field access y")
+
+    val doc = Document(LineCache([65u8], 0, true))
+    check(doc.cache.size() == 1 && !doc.cache.dirty, "nested method refreshes explicit this fields")
+    doc.cache.append(66u8)
+    check(doc.cache.dirty && doc.cache.bytes[1] == 66u8, "method writes array and scalar fields")
+    check(doc.cache.size() == 2 && doc.cache.count == 2, "nested receiver keeps mutations")
 
     // 相等性（值语义）
     val p2 = Point(3, 4)

@@ -1,5 +1,5 @@
 // EXPECT-EXIT 0
-import std.encoding
+import std.encoding.{Hex, Base64}
 import std.rand.Rand
 import std.time.SystemTime.{now, UNIX_EPOCH}
 import std.io.Console.{println}

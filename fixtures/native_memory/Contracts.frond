@@ -1,6 +1,7 @@
 // Test-only shutdown entry. The runner renames the production entry to
 // shutdown_heap in a temporary copy. No test symbols enter normal binaries.
-import builtin.address.Raw.{raw_load8, raw_store8, raw_fill, raw_os_putchar, raw_os_exit, raw_os___instant_now_ns}
+import runtime.abi.target.Core.Raw.{raw_load8, raw_store8, raw_fill, raw_os_putchar}
+import runtime.abi.target.Platform.Raw.{raw_os_exit, raw_os___instant_now_ns}
 import memory.target.heap.Immix.{copied_young, copied_mature, rt_frond_gc_alloc, rt_frond_gc_bytes}
 import memory.target.lxr.Parallel.{parallel_batches}
 import memory.target.lxr.Trace.{traces, cycle_bytes}

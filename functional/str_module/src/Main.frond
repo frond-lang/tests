@@ -1,7 +1,7 @@
 // 功能验证:std.core 的 Str 命名空间 —— 字符串算法(字节索引语义)
 // index_of/contains/starts_with/ends_with/split/trim 族/to_upper_ascii/
 // to_lower_ascii/replace/repeat/substring + UTF-8 透明性。
-import std.core.types
+import std.core.types.Str
 import std.io.Console.{println}
 
 var failures: i32 = 0

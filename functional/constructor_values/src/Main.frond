@@ -1,0 +1,50 @@
+import std.io.Console.{println}
+import std.collections.List
+import Product
+import Product.{Product as ImportedProduct}
+
+type Box = Box(pub value: i32)
+type Maybe<T> = | Present(T) | Missing
+type Shape = | Circle(i32) | Empty
+type Batch<T> = | Batch(T[])
+type Bag<T> = | Bag(List<T>)
+
+fun main(): void {
+    val make_box: (i32) -> Box = Box
+    val make_present: (i32) -> Maybe<i32> = Present
+    val make_qualified_present: (i32) -> Maybe<i32> = Maybe.Present
+    val make_batch: (i32[]) -> Batch<i32> = Batch
+    val make_bag: (List<i32>) -> Bag<i32> = Bag
+    val make_product: (i32) -> Product = ImportedProduct
+    val make_qualified_product: (i32) -> Product = Product.Product
+    val make_circle: (i32) -> Shape = Shape.Circle
+
+    val box = make_box(42)
+    val maybe = make_present(box.value)
+    val qualified_maybe = make_qualified_present(8)
+    val batch = make_batch([6, 7])
+    val bag = make_bag(List.from([9]))
+    val product = make_product(3)
+    val qualified_product = make_qualified_product(4)
+    val shape = make_circle(2)
+    val result = match maybe {
+        Present(value) => product.code + qualified_product.code + value + match shape {
+            Circle(radius) => radius
+            Empty => 0
+        } + match batch {
+            Batch(values) => values[0]
+        } + match bag {
+            Bag(values) => values.get(0)!
+        } + match qualified_maybe {
+            Present(qualified_value) => qualified_value
+            Missing => 0
+        }
+        Missing => 0
+    }
+    if result == 74 {
+        println("PASS: constructor values build records and ADT variants")
+        println("RESULT: ALL PASSED")
+    } else {
+        println("FAIL: constructor values produced {result}")
+    }
+}

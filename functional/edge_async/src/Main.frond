@@ -2,6 +2,7 @@
 // 覆盖 await/channel.recv 在 if 分支、else 分支、while 循环、嵌套 if-in-while 内的场景
 // （原 Bug #24 已于 2026-08-07 修复，分支子图内 await 现正常工作）
 import std.io.Console.{println}
+import std.time.Timer.{Timer}
 var failures: i32 = 0
 var shared_async_runs: i32 = 0
 

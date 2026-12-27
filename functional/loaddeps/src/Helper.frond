@@ -1,5 +1,8 @@
 // Helper.frond — 1C 差分夹具:普通文件模块(搜索路径直查)。
 
+pub type Helper = Helper(pub value: i64)
+pub type Choice = | Empty | Item(i64)
+
 pub fun helper_value(): i64 {
     41
 }

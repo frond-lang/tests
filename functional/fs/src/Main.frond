@@ -1,10 +1,12 @@
 // 功能验证：std.io.Fs 管理面（exists / copy_file / chmod / stat_of / Dir.list）
 // 全部走 async io 域风格 + Throw 一等值断言。
-import std.core
+import std.core.types.Str
+import std.io.Path
+import std.io.IOError
 import std.io.Fs
 import std.io.File
 import std.io.Dir
-import std.io.File.{remove as delete_file}
+import std.io.File.{FileKind, remove as delete_file}
 import std.io.Console.{println}
 
 var failures: i32 = 0

@@ -5,11 +5,13 @@ import hashlib
 import os
 from pathlib import Path
 import platform
+import shutil
 import subprocess
 import sys
 import tempfile
 
 from native_memory import raw_contracts
+from native_imports import check_imports
 
 
 def check_windows_target(compiler, obj):
@@ -29,11 +31,30 @@ def check_windows_target(compiler, obj):
     print(f"Windows {arch} compiler and object verified ({expected:#06x})", flush=True)
 
 
-def check_managed_program(command, work, env, root, std, exe):
+def check_managed_program(command, work, env, std, exe):
     # The compiler itself uses regions, so the fixed point cannot detect
-    # failures in the seed's GC root and dispatch code generation.
+    # failures in the seed's GC root and dispatch code generation. Keep this
+    # seed smoke independent of language features added after the bootstrap
+    # release. The final self-hosted generation runs the full pattern suite.
     work.mkdir()
-    source = root / "tests/functional/patterns/src/Main.frond"
+    source = work / "Main.frond"
+    source.write_text(
+        """import std.io.Console.{println}
+type Tree = | Leaf | Node(i32, Tree, Tree)
+fun treeSum(t: Tree): i32 {
+    match t {
+        Leaf => 0
+        Node(v, left, right) => v + treeSum(left) + treeSum(right)
+    }
+}
+fun main(): void {
+    val result = treeSum(Node(20, Node(22, Leaf, Leaf), Leaf))
+    if result == 42 { println("RESULT: ALL PASSED") }
+    else { println("RESULT: FAIL {result}") }
+}
+""",
+        encoding="utf-8",
+    )
     managed_env = {**env, "FRONDC_GC": "lxr"}
     subprocess.run([*command, "native", "--std", std, source],
                    cwd=work, env=managed_env, check=True)
@@ -42,7 +63,7 @@ def check_managed_program(command, work, env, root, std, exe):
     if (not result.stdout.rstrip().endswith(b"RESULT: ALL PASSED")
             or b"FAIL: " in result.stdout or result.stderr):
         raise SystemExit(f"managed program failed: {result.stdout[-600:]!r} {result.stderr[-600:]!r}")
-    print("seed compiled and ran patterns with LXR", flush=True)
+    print("seed compiled and ran a managed LXR smoke", flush=True)
 
 
 def check_native_startup(compiler, work, env, root, std, exe):
@@ -84,14 +105,22 @@ def main():
         help="run the native functional projects with the final self-hosted compiler",
     )
     parser.add_argument(
+        "--full", action="store_true",
+        help="run all native release checks against the final self-hosted compiler",
+    )
+    parser.add_argument(
+        "--native-seed-output", type=Path,
+        help="copy generation 3 to this path after the fixed point passes",
+    )
+    parser.add_argument(
         "--std", type=Path,
         help="standard-library root used for every generation (defaults to the checkout)",
     )
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
-    host = None if args.native_only else (
-        args.host_frond.resolve(strict=True) if args.host_frond is not None else None
-    )
+    # A Rust host may execute a temporary .fndo bootstrap artifact during the
+    # ABI migration. --native-only skips parity checks, not this bootstrap.
+    host = args.host_frond.resolve(strict=True) if args.host_frond is not None else None
     command = [compiler]
     if compiler.suffix == ".fndo":
         if host is None:
@@ -105,7 +134,31 @@ def main():
     exe = "Main.exe" if os.name == "nt" else "Main"
 
     with tempfile.TemporaryDirectory(prefix="frond-selfhost-") as tmp:
-        check_managed_program(command, Path(tmp) / "managed", env, root, std, exe)
+        # Keep both current and legacy seeds usable during the runtime ABI
+        # migration. Current compilers read runtime/abi from their embedded
+        # table or the compiler-relative source tree. Older seeds still look
+        # under std/builtin. This compatibility tree is test-only.
+        compat_root = Path(tmp) / "stdlib-root"
+        compat_std = compat_root / "std"
+        shutil.copytree(std, compat_std)
+        runtime_abi = root / "Frond/frondc/src/runtime/abi"
+        legacy_builtin = std / "builtin"
+        compiler_src = compat_root / "frondc" / "src"
+        compiler_src.mkdir(parents=True, exist_ok=True)
+        # A .fndo seed has not packaged its target runtime yet. Its first
+        # managed program therefore reads these compiler-owned sources from
+        # the temporary standard-library tree before generation 1 embeds them.
+        shutil.copytree(root / "Frond/frondc/src/memory/target",
+                        compiler_src / "memory" / "target")
+        if runtime_abi.is_dir():
+            shutil.copytree(runtime_abi, compiler_src / "runtime" / "abi")
+            shutil.copytree(runtime_abi, compat_std / "builtin", dirs_exist_ok=True)
+        elif legacy_builtin.is_dir():
+            shutil.copytree(legacy_builtin, compiler_src / "builtin")
+        else:
+            raise SystemExit(f"missing runtime ABI or legacy builtin sources beside {std}")
+        std = compat_std
+        check_managed_program(command, Path(tmp) / "managed", env, std, exe)
         hashes = []
         for generation in range(1, 4):
             work = Path(tmp) / f"gen{generation}"
@@ -133,7 +186,13 @@ def main():
         if b"! errors 0" not in report or not report[-1].startswith(b"expr_types="):
             raise SystemExit("the compiler did not finish its own semantic report")
         print("generation 3 checked the compiler source: 0 errors")
-        if args.negative:
+        check_imports([compiler], std)
+        if args.native_seed_output is not None:
+            output = args.native_seed_output.resolve()
+            output.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(compiler, output)
+            print(f"native seed written to {output}", flush=True)
+        if args.negative or args.full:
             negative = root / "Frond/.github/scripts/native-negative.py"
             subprocess.run(
                 [sys.executable, negative, compiler, "--std", os.fspath(std)],
@@ -142,13 +201,13 @@ def main():
         check_native_startup(compiler, Path(tmp) / "startup", env, root, std, exe)
         arithmetic = Path(__file__).with_name("native_arithmetic.py")
         arithmetic_cmd = [sys.executable, arithmetic, compiler]
-        if args.native_only:
+        if args.native_only or args.full:
             arithmetic_cmd.append("--native-only")
         if host is not None:
             arithmetic_cmd.extend(["--host-frond", host])
         arithmetic_cmd.extend(["--std", os.fspath(std)])
         subprocess.run(arithmetic_cmd, cwd=root, env=env, check=True)
-        if args.functional:
+        if args.functional or args.full:
             runner = Path(__file__).with_name("native_functional.py")
             results = Path(tmp) / "native-functional.json"
             # At O0, dead branches can retain imports for the wrong OS.
@@ -158,6 +217,30 @@ def main():
                 [sys.executable, runner, compiler, "edge_os_proc", "net_basic",
                  "cast_f128", "std_types_ieee", "--opt", "0", "--std", os.fspath(std)],
                 cwd=root, env=env, check=True,
+            )
+            if args.functional and not args.full:
+                print("O2 native functional suite", flush=True)
+                subprocess.run(
+                    [sys.executable, os.fspath(runner),
+                     os.fspath(compiler), "--json", os.fspath(results),
+                     "--std", os.fspath(std)],
+                    cwd=root, env=env, check=True,
+                )
+
+        if args.full:
+            full_env = {
+                **env,
+                "FRONC": os.fspath(compiler),
+                "FRONDC_STD_ROOT": os.fspath(std),
+            }
+            subprocess.run(
+                ["bash", root / "Frond/.github/scripts/native-backend-suite.sh"],
+                cwd=root, env=full_env, check=True,
+            )
+            memory = Path(__file__).with_name("native_memory.py")
+            subprocess.run(
+                [sys.executable, memory, compiler, "--full", "--std", os.fspath(std)],
+                cwd=root, env=full_env, check=True,
             )
             print("O2 native functional suite", flush=True)
             subprocess.run(

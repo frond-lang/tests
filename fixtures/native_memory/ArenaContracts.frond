@@ -1,5 +1,5 @@
 // Installed in the temporary Regions module by native_memory.py.
-import builtin.address.Raw.{raw_load, raw_store, raw_os_free}
+import runtime.abi.target.Core.Raw.{raw_load, raw_store, raw_os_free}
 
 fun arena_contract(): void {
     val r = zeroed(arena_size())

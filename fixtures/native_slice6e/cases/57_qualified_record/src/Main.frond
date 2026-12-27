@@ -1,6 +1,6 @@
 // EXPECT-EXIT 0
 import Shapes
-import std.core.types.Str
+import std.core.types.Str.{starts_with}
 
 fun main(): i32 {
     val pair = Shapes.Pair(12, 30)

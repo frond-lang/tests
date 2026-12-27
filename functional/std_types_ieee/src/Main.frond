@@ -5,8 +5,9 @@
 // Integers: overflow/malformed errors (never a silent wrap), optional '+',
 // unsigned rejects '-'. F128 parse is differential against the compiler's
 // own f128 decimal literals (same algorithm, must match bit-for-bit).
-import std.core.types
-import std.math
+import std.core.types.{F16, F32, F64, F128, I8, I16, I32, I64, I128, Isize, U8, U64, U128, Usize}
+import std.core.error.ParseError
+import std.math.Math
 import std.io.Console.{println}
 
 var failures: i32 = 0
