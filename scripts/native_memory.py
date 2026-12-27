@@ -23,6 +23,10 @@ ADDRESS = Path("frondc/src/runtime/abi/target/Core/Raw.frond")
 SRC = ROOT / "Frond/frondc/src"
 STD = ROOT / "Frond/std"
 EXE = "Main.exe" if os.name == "nt" else "Main"
+# Intel macOS runners are substantially slower than the Linux and Windows
+# runners for the allocation-heavy map-slot stress fixture. Keep a hang guard
+# while allowing the deterministic workload to finish.
+PROCESS_TIMEOUT = 900 if sys.platform == "darwin" else 300
 ENV = dict(os.environ, FRONDC_NO_AST_CACHE="1", FRONDC_NATIVE_OPT="2", FRONDC_RUNTIME="",
            FROND_NATIVE_DUMP_IR="0", FRONDC_GC="",
            FRONDC_TOOLCHAIN=str(Path(os.getenv("FRONDC_TOOLCHAIN", ROOT / ".toolchain")).resolve()))
@@ -64,10 +68,10 @@ def run(work, cmd, env=ENV, measure=False, expected=0):
                 if measure:
                     while proc.poll() is None:
                         peak = max(peak, peak_bytes(proc))
-                        if time.perf_counter() - start > 300:
-                            raise subprocess.TimeoutExpired(cmd, 300)
+                        if time.perf_counter() - start > PROCESS_TIMEOUT:
+                            raise subprocess.TimeoutExpired(cmd, PROCESS_TIMEOUT)
                         time.sleep(.002)
-                proc.wait(timeout=300)
+                proc.wait(timeout=PROCESS_TIMEOUT)
             except BaseException:
                 proc.kill()
                 raise
