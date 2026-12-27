@@ -82,6 +82,27 @@ def check_native_startup(compiler, work, env, root, std, exe):
         print(f"O{opt} Unicode arguments, argument buffers and thread-local globals passed", flush=True)
 
 
+def bash_executable():
+    """Return the POSIX shell used by the test scripts on every host.
+
+    Windows runners also expose a ``bash`` command through the WSL launcher.
+    Calling that name from Python can therefore select WSL instead of Git for
+    Windows, even though the workflow's ``shell: bash`` steps use Git Bash.
+    Resolve Git Bash explicitly for native suites launched by Python.
+    """
+    if os.name != "nt":
+        return "bash"
+    candidates = []
+    for variable in ("ProgramFiles", "ProgramW6432", "ProgramFiles(x86)"):
+        root = os.environ.get(variable)
+        if root:
+            candidates.append(Path(root) / "Git" / "bin" / "bash.exe")
+    for candidate in candidates:
+        if candidate.is_file():
+            return os.fspath(candidate)
+    raise SystemExit("Git for Windows bash.exe is required for the native backend suite")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -234,7 +255,7 @@ def main():
                 "FRONDC_STD_ROOT": os.fspath(std),
             }
             subprocess.run(
-                ["bash", root / "Frond/.github/scripts/native-backend-suite.sh"],
+                [bash_executable(), os.fspath(root / "Frond/.github/scripts/native-backend-suite.sh")],
                 cwd=root, env=full_env, check=True,
             )
             memory = Path(__file__).with_name("native_memory.py")
