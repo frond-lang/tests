@@ -59,6 +59,21 @@ SOURCES = {
         pub fun read(): i32 { 1 }
         async fun read(): Async<i32> { 91 } // error: must have matching visibility
     """,
+    # Keep this module small. Replaying a failed receiver once per outer
+    # method used to multiply diagnostics with every inference round.
+    "Retry.frond": """
+        import std.io.File
+        import std.io.Path
+        fun remove(a: Path): void {
+            match std.io.File.remove(a).await() { Ok(_) => {}, Error(e) => {} } // error: module 'std' exists
+            match File.remove(a).await() { Ok(_) => {}, Error(e) => {} }
+        }
+        fun pending(x): void {
+            x.first(missingArg).next() // error: undefined variable 'missingArg'
+            x.await() // error: await() requires an Async
+        }
+        fun main(): void {}
+    """,
     "Good.frond": """
         import std.io
         import Public.src.Leaf as leaf
@@ -155,18 +170,20 @@ def check_imports(command, std):
                     expected[name, line] = marker.groups()
 
         result = subprocess.run(
-            [*command, "checkmany", "--std", Path(std).resolve(strict=True), "Bad.frond", "Good.frond"],
+            [*command, "checkmany", "--std", Path(std).resolve(strict=True),
+             "Bad.frond", "Retry.frond", "Good.frond"],
             cwd=work, env={**os.environ, "FRONDC_NO_AST_CACHE": "1"},
             capture_output=True, text=True, encoding="utf8", timeout=300,
         )
 
     reports = result.stdout.split(SEPARATOR)[1:]
-    if (result.returncode != 1 or len(reports) != 2
+    if (result.returncode != 1 or len(reports) != 3
             or not reports[0].startswith("Bad.frond\n") or "! errors 0" in reports[0]
-            or not reports[1].startswith("Good.frond\n") or "! errors 0\n" not in reports[1]
-            or "! warnings 2\n" not in reports[1] or "! fatal" in result.stdout):
+            or not reports[1].startswith("Retry.frond\n") or "! errors 0" in reports[1]
+            or not reports[2].startswith("Good.frond\n") or "! errors 0\n" not in reports[2]
+            or "! warnings 2\n" not in reports[2] or "! fatal" in result.stdout):
         raise RuntimeError(f"unexpected checkmany result ({result.returncode})\n"
-                           f"{result.stderr}\n{result.stdout[-800:]}")
+                           f"{result.stderr[:1600]}\n{result.stdout[-800:]}")
 
     for row in result.stderr.splitlines():
         diag = re.fullmatch(r"(.+\.frond):(\d+):\d+: (.+)", row)
