@@ -112,6 +112,26 @@ def check_runtime_abi_generation(command, work, env, root):
     print("LF and CRLF ABI manifest outputs match the checked-in Rust bootstrap inputs", flush=True)
 
 
+def check_compiler_line_endings(compiler, work, env, source, std, expected):
+    # Rebuild the same target with the other checkout convention. The ABI
+    # provider is only one part of the runtime text embedded in Main.o.
+    newline = b"\n" if b"\r\n" in source.read_bytes() else b"\r\n"
+    entry = work / "frondc" / "src" / "Main.frond"
+    shutil.copytree(source.parent, entry.parent)
+    shutil.copytree(std, work / "std")
+    for path in work.rglob("*.frond"):
+        text = path.read_bytes().replace(b"\r\n", b"\n")
+        path.write_bytes(text.replace(b"\n", newline))
+    subprocess.run(
+        [compiler, "native", "--emit-obj", "--std", work / "std", entry],
+        cwd=work, env={**env, "FRONDC_NO_AST_CACHE": "1", "FRONDC_RUNTIME": ""}, check=True,
+    )
+    digest = hashlib.sha256((work / "Main.o").read_bytes()).hexdigest()
+    if digest != expected:
+        raise SystemExit(f"compiler object changed with source line endings: {expected} != {digest}")
+    print(f"LF and CRLF compiler objects match: {digest}", flush=True)
+
+
 def bash_executable():
     """Return the POSIX shell used by the test scripts on every host.
 
@@ -185,36 +205,22 @@ def main():
     exe = "Main.exe" if os.name == "nt" else "Main"
 
     with tempfile.TemporaryDirectory(prefix="frond-selfhost-") as tmp:
-        # Keep both current and legacy seeds usable during the runtime ABI
-        # migration. Current compilers read runtime/abi from their embedded
-        # table or the compiler-relative source tree. Older seeds still look
-        # under std/builtin. This compatibility tree is test-only.
-        compat_root = Path(tmp) / "stdlib-root"
-        compat_std = compat_root / "std"
-        shutil.copytree(std, compat_std)
-        runtime_abi = root / "Frond/frondc/src/runtime/abi"
-        legacy_builtin = std / "builtin"
-        compiler_src = compat_root / "frondc" / "src"
-        compiler_src.mkdir(parents=True, exist_ok=True)
-        # A .fndo seed has not packaged its target runtime yet. Its first
-        # managed program therefore reads these compiler-owned sources from
-        # the temporary standard-library tree before generation 1 embeds them.
-        shutil.copytree(root / "Frond/frondc/src/memory/target",
-                        compiler_src / "memory" / "target")
-        if runtime_abi.is_dir():
-            shutil.copytree(runtime_abi, compiler_src / "runtime" / "abi")
-            shutil.copytree(runtime_abi, compat_std / "builtin", dirs_exist_ok=True)
-        elif legacy_builtin.is_dir():
-            shutil.copytree(legacy_builtin, compiler_src / "builtin")
-        else:
-            raise SystemExit(f"missing runtime ABI or legacy builtin sources beside {std}")
-        std = compat_std
-        check_managed_program(command, Path(tmp) / "managed", env, std, exe)
+        # Only the transitional .fndo lacks a bundled runtime. Never augment
+        # a native seed's standard library with files from the source tree.
+        seed_std = std
+        if compiler.suffix == ".fndo":
+            staged = Path(tmp) / "bootstrap"
+            seed_std = staged / "std"
+            shutil.copytree(std, seed_std)
+            for relative in ("memory/target", "runtime/abi"):
+                shutil.copytree(source.parent / relative, staged / "frondc/src" / relative)
+        check_managed_program(command, Path(tmp) / "managed", env, seed_std, exe)
         hashes = []
         for generation in range(1, 4):
             work = Path(tmp) / f"gen{generation}"
             work.mkdir()
-            subprocess.run([*command, "native", "--std", std, source],
+            generation_std = seed_std if generation == 1 else std
+            subprocess.run([*command, "native", "--std", generation_std, source],
                            cwd=work, env=env, check=True)
             compiler = work / exe
             obj = work / "Main.o"
@@ -231,6 +237,9 @@ def main():
                 check_runtime_abi_generation(command, Path(tmp), env, root)
         if hashes[1] != hashes[2]:
             raise SystemExit("the second and third object files differ")
+        if args.full:
+            check_compiler_line_endings(compiler, Path(tmp) / "alternate-eol",
+                                        env, source, std, hashes[2])
 
         report = subprocess.run(
             [compiler, "check", "--std", std, source], cwd=tmp, env=env,

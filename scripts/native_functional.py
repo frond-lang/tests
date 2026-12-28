@@ -133,6 +133,8 @@ def main():
                 results.append(result)
                 if "error" in result:
                     print(f"{result['name']} [{result['stage']}] {result['error']}", flush=True)
+                for note in result.get("skipped_checks", ()):
+                    print(f"{result['name']} {note}", flush=True)
     if args.json:
         args.json.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     counts = Counter(row["stage"] for row in results)
