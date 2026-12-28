@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import platform
@@ -116,6 +117,34 @@ def check_unicode_project(compiler, work, env, std):
     if result.returncode != 42 or result.stderr:
         raise SystemExit(f"Unicode project failed, exit={result.returncode}, stderr={result.stderr!r}")
     print("Unicode project manifest, sibling import and output filenames passed", flush=True)
+
+
+def check_o0_tail_recursion(compiler, work, env, root, std):
+    # The all-project O2 gate alone does not catch missed tail-call
+    # elimination. Keep the million-call recursion projects under O0.
+    runner = Path(__file__).with_name("native_functional.py")
+    work.mkdir(parents=True, exist_ok=True)
+    results = work / "o0-tail-recursion.json"
+    projects = ("edge_recursion", "mixed_types", "missing_return")
+    subprocess.run(
+        [sys.executable, os.fspath(runner), os.fspath(compiler), *projects,
+         "--opt", "0", "--std", os.fspath(std), "--json", os.fspath(results)],
+        cwd=root, env=env, check=True,
+    )
+    rows = json.loads(results.read_text(encoding="utf8"))
+    expected_passes = {"edge_recursion": 109, "mixed_types": 18, "missing_return": 12}
+    if len(rows) != len(expected_passes) or any(
+        row.get("stage") != "passed" or row.get("pass_lines") != expected_passes.get(row.get("name"))
+        for row in rows
+    ):
+        raise SystemExit(f"O0 tail-recursion regression suite was incomplete: {rows}")
+    source = root / "tests/functional/missing_return/src/Main.frond"
+    check = subprocess.run([compiler, "check", "--std", std, source], cwd=work,
+                           env=env, capture_output=True, timeout=120)
+    if (check.returncode != 0
+            or b"warning: unreachable code after throw/return/break/continue" not in check.stderr):
+        raise SystemExit(f"literal-branch reachability warning was not reported: {check.stderr!r}")
+    print("O0 deep tail recursion, cancellation and literal-branch reachability passed", flush=True)
 
 
 def check_runtime_abi_generation(command, work, env, root):
@@ -299,6 +328,8 @@ def main():
         print("generation 3 checked the compiler source: 0 errors")
         check_imports([compiler], std)
         check_unicode_project(compiler, Path(tmp) / "unicode", env, std)
+        check_o0_tail_recursion(compiler, Path(tmp) / "o0-tail-recursion",
+                                env, root, std)
         if args.object_sha256_output is not None:
             args.object_sha256_output.write_bytes((hashes[2] + "\n").encode("ascii"))
         if args.native_seed_output is not None:
