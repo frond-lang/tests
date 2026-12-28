@@ -82,6 +82,42 @@ def check_native_startup(compiler, work, env, root, std, exe):
         print(f"O{opt} Unicode arguments, argument buffers and thread-local globals passed", flush=True)
 
 
+def check_unicode_project(compiler, work, env, std):
+    # Use an absolute entry path and build outside the project. This exercises
+    # manifest discovery, sibling imports and output names independently of cwd.
+    project = work / "项目 🌱"
+    entry = project / "src" / "主程序.frond"
+    entry.parent.mkdir(parents=True)
+    (project / "Root.toml").write_text(
+        '[package]\nname = "example"\nentry = "src/主程序.frond"\n\n'
+        '[build]\noutput_dir = "out"\nopt_level = 2\n', encoding="utf8",
+    )
+    entry.with_name("Helper.frond").write_text("pub fun value(): i32 { 42 }\n", encoding="utf8")
+    entry.write_text(
+        "import Helper\n"
+        "type Point = Point(pub x: i32) { pub fun get(): i32 { this.x } }\n"
+        "fun main(): i32 { Point(Helper.value()).get() }\n", encoding="utf8",
+    )
+    for command, markers in (
+        ("loaddeps", ("root=yes name=example entry=src/主程序.frond ", "Helper.frond")),
+        ("check", ("type src.主程序.Point ", "主程序.frond::main ")),
+    ):
+        result = subprocess.run([compiler, command, "--std", std, entry], cwd=work,
+                                env=env, check=True, capture_output=True, timeout=120)
+        report = result.stdout.decode("utf8")
+        if "! errors 0" not in report.splitlines() or not all(m in report for m in markers):
+            raise SystemExit(f"Unicode project {command} failed: {report[:300]} ... {report[-500:]}")
+    subprocess.run([compiler, "native", "--std", std, entry], cwd=work, env=env,
+                   check=True, timeout=300)
+    output = work / (entry.stem + (".exe" if os.name == "nt" else ""))
+    if not output.is_file() or not (work / (entry.stem + ".o")).is_file():
+        raise SystemExit(f"Unicode project produced unexpected output filenames in {work}")
+    result = subprocess.run([output], cwd=work, env=env, capture_output=True, timeout=60)
+    if result.returncode != 42 or result.stderr:
+        raise SystemExit(f"Unicode project failed, exit={result.returncode}, stderr={result.stderr!r}")
+    print("Unicode project manifest, sibling import and output filenames passed", flush=True)
+
+
 def check_runtime_abi_generation(command, work, env, root):
     # Exercise both Git checkout styles on every host. Embedded string literals
     # must be identical even when the original source files use different EOLs.
@@ -184,6 +220,14 @@ def main():
         help="copy generation 3 to this path after the fixed point passes",
     )
     parser.add_argument(
+        "--object-sha256-output", type=Path,
+        help="write the fixed-point object digest for the package build",
+    )
+    parser.add_argument(
+        "--expected-object-sha256",
+        help="require the extracted seed to reproduce the source build's fixed point",
+    )
+    parser.add_argument(
         "--std", type=Path,
         help="standard-library root used for every generation (defaults to the checkout)",
     )
@@ -237,6 +281,11 @@ def main():
                 check_runtime_abi_generation(command, Path(tmp), env, root)
         if hashes[1] != hashes[2]:
             raise SystemExit("the second and third object files differ")
+        if args.expected_object_sha256 is not None:
+            if hashes[2] != args.expected_object_sha256:
+                raise SystemExit(f"native seed fixed point differs from the source build: "
+                                 f"{hashes[2]} != {args.expected_object_sha256}")
+            print(f"native seed matches the source fixed point: {hashes[2]}", flush=True)
         if args.full:
             check_compiler_line_endings(compiler, Path(tmp) / "alternate-eol",
                                         env, source, std, hashes[2])
@@ -249,6 +298,9 @@ def main():
             raise SystemExit("the compiler did not finish its own semantic report")
         print("generation 3 checked the compiler source: 0 errors")
         check_imports([compiler], std)
+        check_unicode_project(compiler, Path(tmp) / "unicode", env, std)
+        if args.object_sha256_output is not None:
+            args.object_sha256_output.write_bytes((hashes[2] + "\n").encode("ascii"))
         if args.native_seed_output is not None:
             output = args.native_seed_output.resolve()
             output.parent.mkdir(parents=True, exist_ok=True)
