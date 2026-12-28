@@ -89,11 +89,13 @@ def check_runtime_abi_generation(command, work, env, root):
         source_root = work / f"runtime-abi-generation-{name}"
         abi_source = source_root / "frondc" / "src" / "runtime" / "abi"
         (source_root / "frondc" / "src" / "module").mkdir(parents=True)
-        shutil.copytree(root / "Frond/frondc/src/runtime/abi", abi_source)
-        for source in abi_source.rglob("*"):
-            if source.is_file():
-                source.write_bytes(source.read_bytes().replace(b"\r\n", b"\n")
-                                   .replace(b"\n", newline))
+        # Start without either output so an incomplete generator cannot pass
+        # by leaving a copied bootstrap manifest in place.
+        shutil.copytree(root / "Frond/frondc/src/runtime/abi", abi_source,
+                        ignore=shutil.ignore_patterns("manifest.txt"))
+        for source in abi_source.rglob("*.frond"):
+            text = source.read_bytes().replace(b"\r\n", b"\n")
+            source.write_bytes(text.replace(b"\n", newline))
         subprocess.run([*command, "abi-gen", os.fspath(source_root)],
                        cwd=work, env=env, check=True)
 

@@ -90,22 +90,33 @@ def run_host_program(host, work, source, opt, artifact, should_trap, name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("compiler", type=Path)
+    parser.add_argument("compiler", type=Path, nargs="?", help="native fronc executable")
     parser.add_argument(
         "--host-frond", type=Path,
         help="Rust host executable used for source and .fndo parity checks",
     )
-    parser.add_argument(
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
         "--native-only", action="store_true",
         help="skip Rust-host parity even when a local host executable exists",
+    )
+    modes.add_argument(
+        "--host-only", action="store_true",
+        help="run the Rust source and .fndo checks with --host-frond, without a native toolchain",
     )
     parser.add_argument(
         "--std", type=Path, default=STD,
         help="standard-library root used by native compilation (defaults to the checkout)",
     )
     args = parser.parse_args()
-    compiler = args.compiler.resolve(strict=True)
-    std = args.std.resolve(strict=True)
+    if args.host_only:
+        if args.compiler is not None or args.host_frond is None:
+            parser.error("--host-only requires --host-frond and no native compiler")
+    elif args.compiler is None:
+        parser.error("a native compiler is required unless --host-only is set")
+    compiler = args.compiler.resolve(strict=True) if args.compiler else None
+    std = args.std.resolve(strict=True) if compiler else None
+    native_levels = (0, 2) if compiler else ()
     host = None if args.native_only else (
         args.host_frond.resolve() if args.host_frond is not None else DEFAULT_HOST
     )
@@ -173,7 +184,7 @@ fun main(): i32 {
     }
     with tempfile.TemporaryDirectory(prefix="frond-native-arithmetic-") as tmp:
         root = Path(tmp)
-        for opt in (0, 2):
+        for opt in native_levels:
             for index, (name, (source, should_trap)) in enumerate(cases.items()):
                 work = root / f"O{opt}" / f"case{index}"
                 program = compile_program(compiler, work, source, std, opt)
@@ -318,7 +329,7 @@ fun main(): void {
             "defer-explicit-arithmetic-error",
             "manual arithmetic error",
         ]
-        for opt in (0, 2):
+        for opt in native_levels:
             work = root / f"O{opt}" / "throwing"
             program = compile_program(compiler, work, throwing, std, opt)
             result = subprocess.run(
