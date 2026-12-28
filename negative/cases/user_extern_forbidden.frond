@@ -1,4 +1,4 @@
-// EXPECT: only allowed in builtin (stdlib) modules
+// EXPECT: only allowed in compiler-owned ABI modules
 import std.io.Console.{println}
 @extern("C")
 fun forbidden(a: i32, b: i32): i32 #{

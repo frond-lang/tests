@@ -1,4 +1,4 @@
-import builtin.address.Raw.{raw_trap}
+import runtime.abi.target.Core.Raw.{raw_trap}
 
 fun signal_new(): u64 { 1u64 }
 fun signal_free(handle: u64): void {}

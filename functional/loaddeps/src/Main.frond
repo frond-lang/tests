@@ -1,11 +1,14 @@
 // loaddeps — 1C 模块加载差分夹具(正路径全家桶):
-// 文件模块 + 目录模块(pack.frond)+ 兄弟符号回退(std.time.TimeComponents
+// 文件模块 + 目录模块(pack.frond)+ 选择性导入(TimeComponents
 // 是 SystemTime.frond 的导出,不是模块文件)。验收:RESULT: ALL PASSED。
 
 import Helper
+import Helper as Build
+import Helper.{Empty as None, Item as Some}
+import Store.Memory as mem
 import Store
-import Store.Memory
-import std.time.TimeComponents
+import std.io
+import std.time.SystemTime.{TimeComponents}
 import std.io.Console.{println}
 
 var failures: i64 = 0
@@ -20,11 +23,21 @@ fun check(ok: bool, name: str): void {
 }
 
 fun main(): void {
-    check(helper_value() == 41, "file module")
-    check(store_value() == 7, "pack directory module")
+    check(Helper.helper_value() == 41, "file module")
+    val helper: Build = Build(7)
+    val choice: Build.Choice = Some(helper.value)
+    val value = match choice { None => 0, Some(n) => n }
+    check(value == 7, "aliased module constructor and selective patterns")
+    check(Store.Memory.store_value() == 7, "pack directory module")
+    check(mem.store_value() == 7, "renamed child module")
+    val current: io.Path = io.Path.from(".")
+    match io.Fs.exists(current).await() {
+        Ok(found) => check(found, "io.Fs and io.Path")
+        Error(_) => check(false, "io.Fs and io.Path")
+    }
 
     val tc = TimeComponents(2026 as i32, 8 as u8, 28 as u8, 12 as u8, 0 as u8, 0 as u8, 0 as u32, 0 as u8, 0 as u16)
-    check(tc.year == 2026, "sibling symbol fallback")
+    check(tc.year == 2026, "explicitly imported constructor")
 
     if failures == 0 {
         println("RESULT: ALL PASSED")

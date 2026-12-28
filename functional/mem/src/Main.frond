@@ -4,8 +4,8 @@
 // clone 为 reflect 深拷贝（数组/Adt/Record 递归，不可变叶子与运行时身份共享）。
 // 性能锚点防"退化回解释执行"。2026-08-18 SoA 启用后重测收紧：
 // fill 0.28ms / copy 0.62ms / clone 0.20ms（SoA 单源化后；锚点留 ~10× 余量防 CI 抖动）。
-import std.core.mem
-import std.math
+import std.core.mem.Mem
+import std.math.Math
 import std.time.Instant
 import std.io.Console.{println}
 

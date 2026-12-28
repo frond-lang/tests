@@ -133,12 +133,15 @@ def main():
                 results.append(result)
                 if "error" in result:
                     print(f"{result['name']} [{result['stage']}] {result['error']}", flush=True)
+                for note in result.get("skipped_checks", ()):
+                    print(f"{result['name']} {note}", flush=True)
     if args.json:
         args.json.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     counts = Counter(row["stage"] for row in results)
     print(f"{counts['passed']} passed, {counts['compile']} compile failures, "
-          f"{counts['run']} runtime failures, {counts['skipped']} skipped")
-    return int(bool(counts["compile"] or counts["run"]))
+          f"{counts['run']} runtime failures, {counts['assets']} asset failures, "
+          f"{counts['skipped']} skipped")
+    return int(counts["passed"] + counts["skipped"] != len(selected))
 
 
 if __name__ == "__main__":

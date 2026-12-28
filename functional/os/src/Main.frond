@@ -9,7 +9,10 @@ import std.os.Tty
 import std.os.Proc
 import std.os.Info
 import std.os.Os
+import std.os.OsError
+import std.io.Path
 import std.io.File
+import std.io.File.{FileKind}
 import std.io.Fs
 import std.io.Dir
 import std.io.Console.{println}

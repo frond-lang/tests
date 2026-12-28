@@ -105,8 +105,50 @@ fun vowel(c: char): bool {
     }
 }
 
+fun bytePattern(b: u8): i32 {
+    match b {
+        68u8 => return 1,
+        0xFFu8 => return 2,
+        0b1010_0101u8 => return 3,
+        0o77u8 => return 4,
+        _ => {},
+    }
+    0
+}
+
+fun byteHexPattern(b: u8): i32 {
+    match b { 0x44u8 => 1, _ => 0 }
+}
+
+fun widePattern(n: u128): i32 {
+    match n {
+        0xFFFF_FFFF_FFFF_FFFF_FFFF_FFFF_FFFF_FFFFu128 => 1,
+        _ => 0,
+    }
+}
+
+fun floatPattern(n: f64): i32 {
+    match n {
+        1_234.5f64 => 1,
+        0x1.Ap+2f64 => 2,
+        _ => 0,
+    }
+}
+
 fun main(): void {
     println("=== Patterns ===")
+
+    check(bytePattern(68u8) == 1, "decimal u8 pattern with returning arm")
+    check(bytePattern(255u8) == 2, "hexadecimal pattern keeps A-F digits")
+    check(bytePattern(165u8) == 3, "binary pattern with separators")
+    check(bytePattern(63u8) == 4, "octal pattern with suffix")
+    check(bytePattern(0u8) == 0, "suffixed patterns preserve default arm")
+    check(byteHexPattern(68u8) == 1, "hexadecimal u8 pattern expression")
+    check(widePattern(340282366920938463463374607431768211455u128) == 1, "full-width unsigned pattern")
+    check(widePattern(0u128) == 0, "full-width unsigned pattern default")
+    check(floatPattern(1234.5f64) == 1, "float pattern suffix and separators")
+    check(floatPattern(6.5f64) == 2, "hexadecimal float pattern")
+    check(floatPattern(0.0f64) == 0, "float pattern default")
 
     // 嵌套构造器
     val t1 = Node(1, Node(2, Leaf, Leaf), Node(3, Leaf, Leaf))

@@ -2,11 +2,12 @@
 // bug 家族的永久形态固化)。验收:RESULT: ALL PASSED。
 
 import std.collections.List
-import std.json
+import std
 import std.io.Console.{println}
 
 import A
 import B
+import B.{Parser, ModLike}
 import Parse
 
 var failures: i64 = 0
@@ -56,7 +57,7 @@ fun main(): void {
     // 案 8b:「模块.枚举变体」值访问(Eof)正确构造,哨兵循环守卫有效
     // (限定/裸导入两形态的 Module.Ctor 尾段匹配)。
     val toks = Parse.tokenize("ab")
-    check(toks[2].kind == Eof, "module.enum-variant value access")
+    check(toks[2].kind == Parse.Eof, "module.enum-variant value access")
 
     if failures == 0 {
         println("RESULT: ALL PASSED")

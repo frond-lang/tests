@@ -147,9 +147,13 @@ fun main(): void {
     if nu.age != null {
         val inner: i32 = nu.age
         check(inner + 1 == 31, "field flow-narrow binds i32")
+        val asserted: i32 = nu.age!
+        check(asserted + 2 == 32, "field flow-narrow with explicit assertion")
     } else {
         check(false, "field flow-narrow (wrong branch)")
     }
+    val asserted_age: i32 = NU("bob", 41).age!
+    check(asserted_age + 1 == 42, "nullable field assertion without guard")
     // match 绑定臂窄化:null 臂之后的绑定变量收窄为 inner(std Path 惯用)。
     val ms: str? = "hello"
     val mlen = match ms {

@@ -1,10 +1,9 @@
-// EXPECT: is @internal (a stdlib implementation primitive)
-// Non-pub std helpers are marked @internal: even the qualified form
-// (Recv.__helper) is closed to user code. Public entry points only.
+// EXPECT: 'std.io.Dir.__dir_create' is private or not exported
+// Namespace access cannot expose a non-public std helper.
 import std.io.Dir
 import std.io.Console.{println}
 
 fun main(): void {
-    val _ = Dir.__dir_create("neg_leak_tmp", false).await()
+    val _ = Dir.__dir_create("neg_leak_tmp", false)
     println("should not get here")
 }

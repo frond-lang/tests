@@ -3,7 +3,7 @@
 
 import std.collections.List
 
-import A
+import A.{Holder, TK, TId, TEf}
 
 // 案 4 形态:用户类型与 std 类型撞名(std.json 有裸名 Parser)。
 // 方法分派按 type_id,不得被 std 裸名劫持。

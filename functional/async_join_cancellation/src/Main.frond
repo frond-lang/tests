@@ -1,5 +1,6 @@
 import std.io.Console.{println}
 import std.os.Thread
+import std.os.Thread.{JoinHandle}
 import std.time.Timer
 
 var failures: i32 = 0

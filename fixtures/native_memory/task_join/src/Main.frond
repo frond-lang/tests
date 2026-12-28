@@ -1,4 +1,5 @@
 import std.os.Thread
+import std.os.Thread.{ThreadError}
 import std.time.Timer
 import std.io.Console.{println}
 

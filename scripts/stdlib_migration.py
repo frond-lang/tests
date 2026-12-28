@@ -11,6 +11,9 @@ MOVED = {
     **{f"builtin.error.{name}Error": f"std.{pkg}.{name}Error" for name, pkg in (
         ("IO", "io"), ("Os", "os"), ("Ffi", "ffi"), ("Json", "json"), ("Fmt", "core.fmt"), ("Time", "time"))},
     **{f"builtin.io.{name}": f"std.io.{name}" for name in ("Console", "Reader", "Writer")},
+    **{f"builtin.{name}.Raw": f"runtime.abi.{name}.Raw" for name in (
+        "io", "net", "time", "str", "os", "rand", "crypto", "mem", "encoding",
+        "address", "atomics", "filesystem", "handles", "process", "socket", "thread")},
     **{f"builtin.{name}": f"std.core.{name}" for name in (
         "iter.Iterator", "iter.pack", "reflect.Reflect", "reflect.pack", "sort.Sort")},
 }
@@ -64,7 +67,11 @@ def loads(old, new):
     same([row for row in deps if not row.startswith("std/")],
          [row for row in actual if not row.startswith("std/")], "user dependencies")
     modules = [MOVED.get(name, name) for name in section(old, "modules")]
-    for name in ("builtin.reflect.Raw", "builtin.sort.Raw", "builtin.sort.pack"):
+    for name in (
+        "builtin.reflect.Raw", "builtin.sort.Raw", "builtin.sort.pack",
+        "builtin.encoding.pack", "builtin.io.pack", "builtin.mem.pack", "builtin.net.pack",
+        "builtin.os.pack", "builtin.rand.pack", "builtin.str.pack", "builtin.time.pack",
+    ):
         modules.remove(name)
     modules.extend(["std.collections.HashIterator", "std.core.mem.Layout", "std.core.sort.pack", "std.ffi.pack"])
     if "std/core.frond" in deps:

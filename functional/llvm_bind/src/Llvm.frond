@@ -16,6 +16,7 @@
 
 import std.os.Info
 import std.ffi.FfiError
+import std.ffi.FfiError.{Other, CallFailed}
 
 // ── 平台映射 ────────────────────────────────────────────────────────
 

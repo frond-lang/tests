@@ -18,10 +18,12 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tests/fixtures"
 RUNTIME = ROOT / "Frond"
 LXR = Path("frondc/src/memory/target/lxr/Lxr.frond")
-ADDRESS = Path("std/builtin/address/Raw.frond")
+RUNTIME_ABI = ROOT / "Frond/frondc/src/runtime/abi"
+ADDRESS = Path("frondc/src/runtime/abi/target/Core/Raw.frond")
 SRC = ROOT / "Frond/frondc/src"
 STD = ROOT / "Frond/std"
 EXE = "Main.exe" if os.name == "nt" else "Main"
+PROCESS_TIMEOUT = 300
 ENV = dict(os.environ, FRONDC_NO_AST_CACHE="1", FRONDC_NATIVE_OPT="2", FRONDC_RUNTIME="",
            FROND_NATIVE_DUMP_IR="0", FRONDC_GC="",
            FRONDC_TOOLCHAIN=str(Path(os.getenv("FRONDC_TOOLCHAIN", ROOT / ".toolchain")).resolve()))
@@ -53,7 +55,7 @@ def peak_bytes(proc):
     return 0
 
 
-def run(work, cmd, env=ENV, measure=False, expected=0):
+def run(work, cmd, env=ENV, measure=False, expected=0, timeout=PROCESS_TIMEOUT):
     work.mkdir(parents=True, exist_ok=True)
     peak = 0
     with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
@@ -63,10 +65,10 @@ def run(work, cmd, env=ENV, measure=False, expected=0):
                 if measure:
                     while proc.poll() is None:
                         peak = max(peak, peak_bytes(proc))
-                        if time.perf_counter() - start > 300:
-                            raise subprocess.TimeoutExpired(cmd, 300)
+                        if time.perf_counter() - start > timeout:
+                            raise subprocess.TimeoutExpired(cmd, timeout)
                         time.sleep(.002)
-                proc.wait(timeout=300)
+                proc.wait(timeout=timeout)
             except BaseException:
                 proc.kill()
                 raise
@@ -79,7 +81,8 @@ def run(work, cmd, env=ENV, measure=False, expected=0):
     return out, err, peak / 2**20, elapsed
 
 
-def compile_entry(work, compiler, source, expected=0, check_output=None, **options):
+def compile_entry(work, compiler, source, expected=0, check_output=None,
+                  program_timeout=PROCESS_TIMEOUT, **options):
     work.mkdir(parents=True)
     cmd = [compiler, "native", "--std", STD, source]
     out, ir, *_ = run(work, cmd, {**ENV, **options})
@@ -87,7 +90,7 @@ def compile_entry(work, compiler, source, expected=0, check_output=None, **optio
     program = work / source.with_suffix(Path(EXE).suffix).name
     for artifact in (program, work / source.with_suffix(".o").name):
         require(artifact.stat().st_size > 0, artifact)
-    output, errors, *_ = run(work, [program], expected=expected)
+    output, errors, *_ = run(work, [program], expected=expected, timeout=program_timeout)
     if check_output:
         check_output(output, errors)
     return ir
@@ -273,6 +276,7 @@ def embed_contract(work, compiler):
         require(message in err and not entry.with_suffix(".o").exists(), (name, out, err))
     entry = work / "Main.frond"
     (work / "sub").mkdir()
+    (work / "sub/pack.frond").write_text("pub pack Resource\n", encoding="utf8")
     (work / "sub/Resource.frond").write_text(
         'import std.ffi.FfiError\npub fun read(): Throw<Lib, FfiError> { Lib.embed("invalid.bin") }\n', encoding="utf8")
     entry.write_text('''import sub.Resource
@@ -342,7 +346,7 @@ def codec_vectors(work, compiler, host):
     (work / "Root.toml").write_text('[package]\nname = "codec_vectors"\n', encoding="utf8")
     source = work / "src/Main.frond"
     source.write_text("""import std.io.Console.{println}
-import std.encoding
+import std.encoding.{Base64, Hex}
 import std.time.SystemTime.{now, UNIX_EPOCH}
 fun main(): void {
     var data: u8[] = [0, ..256]
@@ -396,12 +400,26 @@ def host_loop_receivers(work, host):
     print("host loop array and record stores passed at O0 through O3", flush=True)
 
 
+def fixture_timeout(source, mode, opt):
+    # Each safepoint traces the entire live map in stress mode. This fixture
+    # reuses a cleared 4,096-entry table for 20,000 insert/get/remove cycles.
+    # Give only its execution extra time. Compilation retains the usual guard.
+    if mode == "stress" and opt == 2 and source.parent.parent.name == "74_map_slots":
+        return {"darwin": 3600, "win32": 900}.get(sys.platform, PROCESS_TIMEOUT)
+    # macOS Intel has exceeded the default execution guard on this 12,291-row
+    # record-page stress case. Keep the full fixture and grant its execution
+    # the same longer macOS allowance as the adjacent map stress case.
+    if mode == "stress" and opt == 2 and source.parent.parent.name == "69_record_pages":
+        return {"darwin": 3600}.get(sys.platform, PROCESS_TIMEOUT)
+    return PROCESS_TIMEOUT
+
+
 def full_suite(work, compiler):
     super_diagnostics(work / "super_diagnostics", compiler)
     generic_argument_diagnostics(work / "generic_argument_diagnostics", compiler)
     for name, count in (("list_family", 25), ("inheritance", 19), ("type_shadow", 15),
-                        ("records", 40), ("super_delegate", 16), ("traits", 25),
-                        ("trait_shadow", 6), ("type_alias", 4), ("patterns", 58),
+                        ("records", 43), ("super_delegate", 16), ("traits", 25),
+                        ("trait_shadow", 6), ("type_alias", 4), ("patterns", 69),
                         ("hash", 59), ("edge_generics", 39), ("mixed_types", 18), ("ref_write", 30),
                         ("encoding_codecs", 30), ("rand_module", 15), ("time", 33), ("edge_os_proc", 21)):
         functional_suite(work / name, compiler, name, count)
@@ -416,7 +434,13 @@ def full_suite(work, compiler):
         def execute(entry):
             source, expected = entry
             dest = work / f"{mode}-O{opt}" / source.relative_to(FIXTURES).with_suffix("")
-            compile_entry(dest, compiler, source, expected, FRONDC_NATIVE_OPT=str(opt), FRONDC_GC=mode)
+            timeout = fixture_timeout(source, mode, opt)
+            started = time.perf_counter()
+            compile_entry(dest, compiler, source, expected, program_timeout=timeout,
+                          FRONDC_NATIVE_OPT=str(opt), FRONDC_GC=mode)
+            if timeout != PROCESS_TIMEOUT:
+                print(f"{source.parent.parent.name} O{opt} {mode} passed in "
+                      f"{time.perf_counter() - started:.1f} s", flush=True)
 
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(execute, sources))
@@ -477,37 +501,40 @@ def stdlib_boundary(work, compiler, host=None):
         out, err, *_ = run(project, [host, "run", artifact])
         require(out == b"isolated\n" and not err, ("module globals", out, err))
 
-    # One program exercises prelude names, explicit imports and package
-    # expansion. A user definition must never bind to a same-named Raw hook.
-    program = """import std.core.mem.Layout
-fun __stdout_write_raw(s: str): i32 { 42 }
-fun message(e: Error): str { e.message }
-fun main(): i32 {
+    # Exercise prelude names, explicit members and namespace imports.
+    # A user definition must never bind to a same-named Raw hook.
+    def program(error="Error", layout="Layout", output="println"):
+        return f"""import std.core.sort.Sort.{{sort, is_sorted}}
+fun __stdout_write_raw(s: str): i32 {{ 42 }}
+fun message(e: {error}): str {{ e.message }}
+fun main(): i32 {{
     val a: i32[] = [4, 1, 3, 2, 1]
     a.sort()
-    if !a.is_sorted() || a[0] != 1 || a[1] != 1 || a[2] != 2 || a[3] != 3 || a[4] != 4 { return 1 }
-    if Layout.aligned_size(17u64, 16u64) != 32u64 { return 2 }
-    if __stdout_write_raw("wrong") != 42 { return 3 }
+    if !a.is_sorted() || a[0] != 1 || a[1] != 1 || a[2] != 2 || a[3] != 3 || a[4] != 4 {{ return 1 }}
+    if {layout}.aligned_size(17u64, 16u64) != 32u64 {{ return 2 }}
+    if __stdout_write_raw("wrong") != 42 {{ return 3 }}
     val it = [7].iter()
-    if it.next() != 7 { return 4 }
-    println(message(Error("ok")))
+    if it.next() != 7 {{ return 4 }}
+    {output}(message({error}("ok")))
     0
-}
+}}
 """
     imports = """import std.io.Console.{println}
-import std.core.error.Error
-import std.core.iter.Iterator
-import std.core.sort.Sort
+import std.core.mem.Layout
 """
-    prelude_imports = """import std.io.Console.{println}
-import std.core.sort.Sort
+    explicit = imports + """import std.core.error.Error.{Error as AppError}
+import std.core.iter.Iterator.{Iterator}
 """
-    for name, prefix in (("prelude", prelude_imports), ("explicit", imports),
-                         ("packages", "import std.core\nimport std.io\n" + imports)):
+    packages = "import std.core\nimport std.io\n"
+    for name, source in (
+        ("prelude", imports + program()),
+        ("explicit", explicit + program(error="AppError")),
+        ("packages", packages + program(layout="core.mem.Layout", output="io.Console.println")),
+    ):
         dest = work / name
         dest.mkdir(parents=True)
         entry = dest / "Main.frond"
-        entry.write_text(prefix + program, encoding="utf8")
+        entry.write_text(source, encoding="utf8")
         out, err, *_ = run(dest, [compiler, "check", "--std", STD, entry])
         require(b"! errors 0" in out and not err, (name, err))
         out, err, *_ = run(dest, [compiler, "native", "--std", STD, entry])
@@ -521,7 +548,7 @@ import std.core.sort.Sort
 
     raw_contracts(work / "raw", compiler)
 
-    def reject(name, text, diagnostic, relative="Main.frond", extra=None):
+    def reject(name, text, diagnostic, relative="Main.frond", extra=None, host_diagnostic=None):
         dest = work / name
         for file, contents in {relative: text, **(extra or {})}.items():
             path = dest / file
@@ -534,10 +561,10 @@ import std.core.sort.Sort
                     and not list(dest.glob("*.o")), (name, task, out[-500:], err[:1000]))
         if host:
             out, err, *_ = run(dest, [host, "debug", "--stage", "check", relative], expected=1)
-            require(diagnostic in err, (name, out[-500:], err[:1000]))
+            require((host_diagnostic or diagnostic) in err, (name, out[-500:], err[:1000]))
 
     main = "fun main(): i32 { 0 }\n"
-    for module in ("builtin.address.Raw", "builtin.io.Raw", "std.builtin.io.Raw", "std.prelude",
+    for module in ("runtime.abi.target.Core.Raw", "runtime.abi.host.Platform.Raw", "std.runtime.abi.io.Raw", "std.prelude",
                    "memory.target.lxr.Work", "std.core.mem.internal", "std.core.mem.INTERNAL.Arena",
                    "std.os.internal.process.Process", "std.fake.Missing"):
         reject(module, f"import {module}\n" + main, b"module not found",
@@ -547,13 +574,16 @@ import std.core.sort.Sort
     reject("indirect", "import Helper\n" + main, b"std/core/mem/internal/Bitmap.frond",
            extra={"Helper.frond": "import std.core.mem.internal.Bitmap\npub fun dummy(): i32 { 0 }"})
     reject("raw-call", 'fun main(): i32 { __stdout_write_raw("leak") }', b"'__stdout_write_raw' is @internal")
-    reject("helper", "import std.io.Dir.{__dir_create}\n" + main, b"'__dir_create' is @internal")
-    reject("alias", "import std.io.Dir.{__dir_create as bad}\n" + main, b"'__dir_create' is @internal")
+    private_helper = b"'std.io.Dir.__dir_create' is private or not exported"
+    reject("helper", "import std.io.Dir.{__dir_create}\n" + main, private_helper)
+    reject("alias", "import std.io.Dir.{__dir_create as bad}\n" + main, private_helper)
     reject("value", "import std.io.Dir\nfun main(): i32 { val f = Dir.__dir_create 0 }",
-           b"'__dir_create' is @internal")
-    reject("fake-internal", "@internal\n" + main, b"reserved for builtin", "builtin/io/Raw.frond")
+           b"'__dir_create' is @internal", host_diagnostic=private_helper)
+    reject("fake-internal", "@internal\n" + main, b"reserved for compiler-owned ABI",
+           "runtime/abi/host/Platform/Raw.frond", host_diagnostic=b"reserved for compiler-owned ABI")
     reject("fake-extern", '@extern("C")\nfun nope(): i32\n' + main,
-           b"only allowed in builtin", "builtin/io/Raw.frond")
+           b"only allowed in compiler-owned ABI", "runtime/abi/host/Platform/Raw.frond",
+           host_diagnostic=b"only allowed in compiler-owned ABI")
     print("prelude, explicit imports, raw contracts, shadowing and private modules passed", flush=True)
 
 
@@ -587,12 +617,12 @@ def batch(work, compiler):
             "cold/warm/uncached reports differ")
     require(all(file.stat().st_mtime == 1000000000 for file in files), "cache was rewritten")
     hidden = work / "Private.frond"
-    hidden.write_text("import builtin.io.Raw\nfun main(): i32 { 0 }\n", encoding="utf8")
+    hidden.write_text("import runtime.abi.host.Platform.Raw\nfun main(): i32 { 0 }\n", encoding="utf8")
     mixed = [compiler, "checkmany", "--std", STD, good, hidden, good]
     out, err, *_ = run(work, mixed, cache_env, expected=1)
     chunks = out.split(b"@@FRONDC_SPLIT_9Q7Z@@ ")
     require(len(chunks) == 4 and chunks[1] == chunks[3] == parts[1] and b"! errors 1" in chunks[2]
-            and b"builtin/io/Raw.frond" in err, (out[-500:], err[:1000]))
+            and b"runtime/abi/host/Platform/Raw.frond" in err, (out[-500:], err[:1000]))
     print(f"batch and retry passed, {len(files)} disk cache hits")
 
 
@@ -627,6 +657,11 @@ sys.exit(17)"""
 
 def copy_target(sources):
     shutil.copytree(STD, sources / "std")
+    # FRONDC_RUNTIME is a Frond checkout root. Runtime ABI declarations are
+    # available from the compiler's embedded table first, with this source tree
+    # providing development overrides and target-contract mutation fixtures.
+    (sources / "frondc/src").mkdir(parents=True, exist_ok=True)
+    shutil.copytree(RUNTIME_ABI, sources / "frondc/src/runtime/abi")
     shutil.copytree(SRC / "memory/target", sources / "frondc/src/memory/target")
 
 
@@ -655,7 +690,9 @@ def region_boundary(work, compiler):
         path = work / f"src/{module}.frond"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(f"pub fun {definition}(): void {{}}\n", encoding="utf8")
+        path.with_name("pack.frond").write_text(f"pub pack {path.stem}\n", encoding="utf8")
     (work / "src/memory").mkdir()
+    (work / "src/memory/pack.frond").write_text("pub pack Region\n", encoding="utf8")
     shutil.copyfile(SRC / "memory/Region.frond", work / "src/memory/Region.frond")
     entry = work / "src/Main.frond"
     entry.write_text("""import memory.Region

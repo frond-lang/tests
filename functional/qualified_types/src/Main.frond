@@ -1,7 +1,7 @@
 // qualified_types/Main.frond — 限定路径验收:注解位/trait 名位/模式位。
 // 覆盖:var/参数/返回值/字段/泛型实参/别名目标/std 全限定/自模块限定/
 // 撞名消歧(A.Point vs B.Point)/限定构造表达式/零参限定(带括号与不带)。
-import std.collections.List
+import std
 import A
 import B
 import std.io.Console.{println}
@@ -69,7 +69,7 @@ fun main(): void {
     var sb: A.Box<str> = A.Box("hey")
     check(sb.v == "hey", "qualified generic str")
 
-    var xs: std.collections.List<i64> = List.empty()
+    var xs: std.collections.List<i64> = std.collections.List.empty()
     xs.push(7)
     xs.push(8)
     check(xs.len() == 2 && (xs.get(0) ?? -1) == 7, "std.collections.List<i64>")

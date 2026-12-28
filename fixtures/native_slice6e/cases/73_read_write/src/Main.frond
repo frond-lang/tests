@@ -2,6 +2,7 @@
 import std.io.Buffered
 import std.io.File
 import std.io.Fs
+import std.io.IOError.{IOError, InvalidInput, UnexpectedEof}
 import std.io.Path
 
 async fun test(path: Path): Async<Throw<i32, IOError>> {

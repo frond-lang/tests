@@ -1,6 +1,7 @@
 // Test-only shutdown entry. The runner renames the production entry to
 // shutdown_heap in a temporary copy. No test symbols enter normal binaries.
-import builtin.address.Raw.{raw_load8, raw_store8, raw_fill, raw_os_putchar, raw_os_exit, raw_os___instant_now_ns}
+import runtime.abi.target.Core.Raw.{raw_load8, raw_store8, raw_fill, raw_os_putchar}
+import runtime.abi.target.Platform.Raw.{raw_os_exit, raw_os___instant_now_ns}
 import memory.target.heap.Immix.{copied_young, copied_mature, rt_frond_gc_alloc, rt_frond_gc_bytes}
 import memory.target.lxr.Parallel.{parallel_batches}
 import memory.target.lxr.Trace.{traces, cycle_bytes}
@@ -292,6 +293,41 @@ fun relocation(refs: u64, one: u64): void {
     drop_frame(f)
 }
 
+// Repeated references span trace chunks. Every alias must be fixed up when
+// its target moves, including those after a null slot and a different child.
+fun repeated_relocation(refs: u64): void {
+    val f = new_frame()
+    val a = ref_array(refs, 769)
+    raw_store(f + 64, a)
+    val x = rt_frond_gc_bytes(8)
+    val y = rt_frond_gc_bytes(8)
+    raw_store(x, 101)
+    raw_store(y, 202)
+    var i = 0u64
+    while i < 769 {
+        val value = if i == 256 { 0u64 } else if i == 511 { y } else { x }
+        raw_store(a + 16 + i * 8, value)
+        i = i + 1
+    }
+    collect(8)
+    val before = raw_load(a + 16)
+    collect(1)
+    val after = raw_load(a + 16)
+    require(after != before && raw_load(after) == 101, 54)
+    i = 0
+    while i < 769 {
+        val value = raw_load(a + 16 + i * 8)
+        if i == 256 { require(value == 0, 55) }
+        else if i == 511 { require(value != 0 && raw_load(value) == 202, 56) }
+        else { require(value == after, 57) }
+        i = i + 1
+    }
+    raw_store(f + 64, 0)
+    collect(1)
+    require(occupied == 0, 58)
+    drop_frame(f)
+}
+
 fun bulk_aliases(refs: u64): void {
     val f = new_frame()
     val n = 16391u64
@@ -507,6 +543,7 @@ fun rt_frond_gc_shutdown(): void {
     deep_chain(desc + 8)
     spanning_trace(desc, desc + 8)
     relocation(desc, desc + 8)
+    repeated_relocation(desc)
     bulk_aliases(desc)
     random_graph(desc)
     churn(desc)

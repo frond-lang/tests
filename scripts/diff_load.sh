@@ -23,6 +23,7 @@ if [ "$#" -eq 0 ]; then
         "$ROOT/tests/functional/name_resolution/src/Main.frond" \
         "$ROOT/tests/functional/expressiveness/src/Main.frond" \
         "$ROOT/tests/functional/loaddeps/src/Main.frond" \
+        "$ROOT/tests/functional/core_module/src/Main.frond" \
         "$ROOT/apps/checksum/src/Main.frond" \
         "$ROOT/apps/editor/src/Main.frond" \
         "$ROOT/apps/llvmfetch/src/Main.frond" \

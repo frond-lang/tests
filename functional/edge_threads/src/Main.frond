@@ -2,6 +2,7 @@ import std.io.Console.{println}
 import std.io.File
 import std.io.Path
 import std.os.Thread
+import std.os.Thread.{ThreadError}
 import std.time.Timer
 
 var failures: i32 = 0

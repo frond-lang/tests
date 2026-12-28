@@ -1,6 +1,7 @@
 // EXPECT-EXIT 0
 import std.io.File
 import std.io.Fs
+import std.io.IOError
 import std.io.Path
 import std.io.Buffered
 

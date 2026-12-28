@@ -2,6 +2,7 @@
 import std.io.Dir
 import std.io.File
 import std.io.Fs
+import std.io.IOError
 import std.io.Path
 import std.os.Proc
 

@@ -3,6 +3,7 @@
 // (A.TDK)下必须由 sema 唯一裁决并传导到 IR(ID 消费),不得走首胜
 // 字符串表拿错条目静默产 void(0 号案:frondc loadmany/check 崩溃)。
 import A
+import A.{TAdt, TRecord, TAlias, TNewtype}
 import B
 import std.io.Console.{println}
 

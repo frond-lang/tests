@@ -1,0 +1,6 @@
+// EXPECT: constructor 'Instant' has private fields
+import std.time.Instant
+
+fun main(): void {
+    val make: (i128) -> Instant = Instant.Instant
+}

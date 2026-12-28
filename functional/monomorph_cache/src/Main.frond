@@ -9,8 +9,10 @@
 // 共享于 SemaResult(std.math / std.core.hash 用例)。
 import CrossA
 import CrossB
-import std.math
-import std.core.hash
+import CrossA.{f as imported_a}
+import CrossB.{f as imported_b}
+import std.math.Math
+import std.core.hash.Hash
 import std.io.Console.{println}
 
 var failures: i32 = 0
@@ -66,6 +68,8 @@ fun main(): void {
     println("-- 跨模块同名泛型(声明解析/缓存键/实例体编译均需模块限定)--")
     check(CrossA.f(1) == 100, "CrossA.f runs A's body")
     check(CrossB.f(1) == 200, "CrossB.f runs B's body")
+    check(imported_a(1) == 100, "renamed generic import binds CrossA.f")
+    check(imported_b("x") == 200, "same-name renamed generic import binds CrossB.f")
     check(CrossA.f("x") == 100 && CrossB.f("x") == 200, "same-name generics per-type per-module")
     check(CrossA.f(1) == 100 && CrossB.f(1) == 200, "repeated calls stay module-correct")
     check(CrossA.g(1) == 10 && CrossB.g(1) == 20, "same-name non-generics stay module-correct")
